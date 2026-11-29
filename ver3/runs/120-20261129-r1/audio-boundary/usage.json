@@ -217,13 +217,34 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.0,
       "reserved_usd": 0.03198,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "301e1191f6a1cb50f7ea33d1e1cc745e8f094c4ed622acb8cbce3d332c724836"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_1c8435f13c9c488894850acf0ea8bf95",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 60,
+        "total_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 120,
+          "text_tokens": 322,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 60
+        }
+      },
+      "actual_usd": 0.005245
     }
   ],
   "cache": {
@@ -466,9 +487,11 @@
       "suggested_cut_seconds": null
     },
     "301e1191f6a1cb50f7ea33d1e1cc745e8f094c4ed622acb8cbce3d332c724836": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "למכרה בבגדו בה",
+      "evidence": "The ending words למכרה בבגדו בה are clearly audible before the transition to the next verse",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }

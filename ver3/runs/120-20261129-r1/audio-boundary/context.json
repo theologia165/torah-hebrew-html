@@ -1,0 +1,50 @@
+{
+  "run_id": "120-20261129-r1",
+  "input_sha256": "d80c91221788c05492eb03c7ae3ee1aca67b260ab3303071f70ed277a9434454",
+  "manifest_sha256": "4b957baf794e6b1e77f513ac88c9c16cca5b5020e71de66e9f00a1f64982ac5a",
+  "audio_sha256": {
+    "21:1": "c94f79976d32ea7b6029a04f1c3185d444437006b2b7e600d7032052ce469b2e",
+    "21:2": "21c0a6cac749d24a1d03db179aca8899c2b42e900c25577d8b47e6703a524cfd",
+    "21:3": "de1f024d0a5272f54ead7985ec8ae6395850d0ee50ccd98dbc6189ecf5d3e8b0",
+    "21:4": "9d7c0977cbae570b4a1f869c9c5a1d0e739cb261af4557e2f37b15d1ff0e4534",
+    "21:5": "7719589ba9f10c14249141743f3747c84befd25e71ec5df611fe43a04e8686c8",
+    "21:6": "bbe56b27b4f59cc425d1fc7d63d780ab6d6cbd419238e7d060a0860de3c7dc30",
+    "21:7": "2103778a0db1fca667daef106896d5c9fea8697b36d4b76412a1f2d002332485",
+    "21:8": "f558899dc68e806ed3c9cdc52c0db3b8bd19fc380f354abcb2d3b7f583655b80",
+    "21:9": "a6eb3d72ffb65b48ad6cb24a7253fc40c04cea95f28d2ecd830efd910f6d374d",
+    "21:10": "3b7c98290be767efb6fe7605ca211bbb24879afa4c0f21ead5c1495eb5f84752",
+    "21:11": "332555411ded0baa78f20ba653daa3df96bdb9cdc266003517af0d9698fc5067",
+    "21:12": "0f0e509bbd71c0e5dad1bb8301b6502d02e8de68049efccf8cdc20c2ce7e4432",
+    "21:13": "5854d068eab0c16d6ed6b8d9cf77f1a9711ca2d88fdff08efa5ae89fb1935a2f",
+    "21:14": "6c45167de2e29962a20f32393392e7d187841c964bf1b92ec83815072f876e26",
+    "21:15": "82bbd819f522d94ef27bc404f257df189287c9938ac98d334d5061e22b2dbcf1",
+    "21:16": "0b2de8d1ec3569b7683d5936f4ecdf26b8127088ea9905e042610c83dace2932",
+    "21:17": "ff9c4027d0433689cb6755d9935136416bc32b2dac0d8b5b10b03f5542f1e0f9",
+    "21:18": "11f75649f87f7c215f32a4409f93b940fd48990dfa6d36cd8e5be18784dd4d20",
+    "21:19": "e0932eac478e8238e3e5ac4795cbd8fbee7bce3257d3d8382eaf471261fed997"
+  },
+  "observations": [
+    {
+      "id": "21:8/tail/context",
+      "ref": "21:8",
+      "side": "context",
+      "audio_sha256": "19a5ba5e93d9845575b32b833a115055c5185bdba9a04f968cf0c888c94acfbe",
+      "start": 97.051429,
+      "end": 109.051429,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 103.051429,
+      "expected": "לְמָכְרָהּ בְּבִגְדוֹ בָֽהּ",
+      "other_edge": "וְאִם לִבְנוֹ יִֽיעָדֶנָּה",
+      "expected_order": "expected then other_edge",
+      "cache_key": "301e1191f6a1cb50f7ea33d1e1cc745e8f094c4ed622acb8cbce3d332c724836",
+      "observation": {
+        "status": "PASS",
+        "heard": "למכרה בבגדו בה",
+        "evidence": "The ending words למכרה בבגדו בה are clearly audible before the transition to the next verse",
+        "request_id": 7,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}
