@@ -214,6 +214,16 @@
         }
       },
       "actual_usd": 0.00883
+    },
+    {
+      "id": 7,
+      "status": "RESERVED",
+      "audio_seconds": 12.0,
+      "reserved_usd": 0.03198,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "301e1191f6a1cb50f7ea33d1e1cc745e8f094c4ed622acb8cbce3d332c724836"
+      ]
     }
   ],
   "cache": {
@@ -454,6 +464,11 @@
       "evidence": "The ending words are clearly audible and match the expected phrase.",
       "request_id": 6,
       "suggested_cut_seconds": null
+    },
+    "301e1191f6a1cb50f7ea33d1e1cc745e8f094c4ed622acb8cbce3d332c724836": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
