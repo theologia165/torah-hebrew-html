@@ -183,7 +183,7 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 15.999999999999998,
       "reserved_usd": 0.039755,
       "model": "gpt-audio-1.5",
@@ -192,7 +192,28 @@
         "c7507fc183a86225f5dd8a81a77bb017912c4d9c3ca9588952b8cce368dda357",
         "b4d76b8e25239b89ce60b705bda2bb4d02dbd3723ba0a4e51c0ea6c49123933f",
         "2725051a39b6e469f7a7692d2f133f7a3e8fd89d125e05e5eb55f17eb0e9a071"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_a5a11fd1b05d4d84bee46bca9fc52de2",
+      "usage": {
+        "prompt_tokens": 724,
+        "completion_tokens": 230,
+        "total_tokens": 954,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 160,
+          "text_tokens": 564,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 230
+        }
+      },
+      "actual_usd": 0.00883
     }
   ],
   "cache": {
@@ -407,24 +428,32 @@
       "suggested_cut_seconds": null
     },
     "bd0dd9b3a91d7c4979ee99f00c77966706f8223b52d55d37a8aa1e4a6e59e677": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְכִי יְרִיבֻן אֲנָשִׁים",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "c7507fc183a86225f5dd8a81a77bb017912c4d9c3ca9588952b8cce368dda357": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "יָמוּת וְנָפַל לְמִשְׁכָּב",
+      "evidence": "The ending words are clearly audible and match the expected phrase.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "b4d76b8e25239b89ce60b705bda2bb4d02dbd3723ba0a4e51c0ea6c49123933f": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אִם יָקוּם וְהִתְהַלֵּךְ",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "2725051a39b6e469f7a7692d2f133f7a3e8fd89d125e05e5eb55f17eb0e9a071": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "יִתֵּן וְרַפֹּא יְרַפֵּא",
+      "evidence": "The ending words are clearly audible and match the expected phrase.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }

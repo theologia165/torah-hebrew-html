@@ -1,0 +1,1091 @@
+{
+  "schema_version": "1.0-boundary-report",
+  "run_id": "120-20261129-r1",
+  "input_sha256": "d80c91221788c05492eb03c7ae3ee1aca67b260ab3303071f70ed277a9434454",
+  "manifest_sha256": "4b957baf794e6b1e77f513ac88c9c16cca5b5020e71de66e9f00a1f64982ac5a",
+  "audio_sha256": {
+    "21:1": "c94f79976d32ea7b6029a04f1c3185d444437006b2b7e600d7032052ce469b2e",
+    "21:2": "21c0a6cac749d24a1d03db179aca8899c2b42e900c25577d8b47e6703a524cfd",
+    "21:3": "de1f024d0a5272f54ead7985ec8ae6395850d0ee50ccd98dbc6189ecf5d3e8b0",
+    "21:4": "9d7c0977cbae570b4a1f869c9c5a1d0e739cb261af4557e2f37b15d1ff0e4534",
+    "21:5": "7719589ba9f10c14249141743f3747c84befd25e71ec5df611fe43a04e8686c8",
+    "21:6": "bbe56b27b4f59cc425d1fc7d63d780ab6d6cbd419238e7d060a0860de3c7dc30",
+    "21:7": "2103778a0db1fca667daef106896d5c9fea8697b36d4b76412a1f2d002332485",
+    "21:8": "f558899dc68e806ed3c9cdc52c0db3b8bd19fc380f354abcb2d3b7f583655b80",
+    "21:9": "a6eb3d72ffb65b48ad6cb24a7253fc40c04cea95f28d2ecd830efd910f6d374d",
+    "21:10": "3b7c98290be767efb6fe7605ca211bbb24879afa4c0f21ead5c1495eb5f84752",
+    "21:11": "332555411ded0baa78f20ba653daa3df96bdb9cdc266003517af0d9698fc5067",
+    "21:12": "0f0e509bbd71c0e5dad1bb8301b6502d02e8de68049efccf8cdc20c2ce7e4432",
+    "21:13": "5854d068eab0c16d6ed6b8d9cf77f1a9711ca2d88fdff08efa5ae89fb1935a2f",
+    "21:14": "6c45167de2e29962a20f32393392e7d187841c964bf1b92ec83815072f876e26",
+    "21:15": "82bbd819f522d94ef27bc404f257df189287c9938ac98d334d5061e22b2dbcf1",
+    "21:16": "0b2de8d1ec3569b7683d5936f4ecdf26b8127088ea9905e042610c83dace2932",
+    "21:17": "ff9c4027d0433689cb6755d9935136416bc32b2dac0d8b5b10b03f5542f1e0f9",
+    "21:18": "11f75649f87f7c215f32a4409f93b940fd48990dfa6d36cd8e5be18784dd4d20",
+    "21:19": "e0932eac478e8238e3e5ac4795cbd8fbee7bce3257d3d8382eaf471261fed997"
+  },
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "policy_sha256": "984d8bb9cb196764d8093a1e0df226a744fd9e69a4f3f721208dbf2e5f80244e",
+  "observations": [
+    {
+      "id": "21:1/whole",
+      "ref": "21:1",
+      "side": "whole",
+      "audio_sha256": "c94f79976d32ea7b6029a04f1c3185d444437006b2b7e600d7032052ce469b2e",
+      "start": 0,
+      "end": 6.298209,
+      "expected": "וְאֵלֶּה הַמִּשְׁפָּטִים אֲשֶׁר תָּשִׂים לִפְנֵיהֶֽם",
+      "other_edge": "כִּי תִקְנֶה עֶבֶד",
+      "boundary_start": 2.163772,
+      "boundary_end": 8.133158,
+      "boundary_start_meta": {
+        "candidate": 2.163772,
+        "refined": 2.163772,
+        "method": "first_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 8.133158,
+        "refined": 8.133158,
+        "method": "next_word_onset"
+      },
+      "cache_key": "96ca50d81aa2f5f9c59700ab9c51aafcf779a231d10e21db4b8948735528eb05",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְאֵלֶּה הַמִּשְׁפָּטִים אֲשֶׁר תָּשִׂים לִפְנֵיהֶם",
+        "evidence": "Both beginning and ending words are clearly present",
+        "request_id": 1,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:2/head",
+      "ref": "21:2",
+      "side": "head",
+      "audio_sha256": "21c0a6cac749d24a1d03db179aca8899c2b42e900c25577d8b47e6703a524cfd",
+      "start": 0,
+      "end": 4,
+      "expected": "כִּי תִקְנֶה עֶבֶד",
+      "other_edge": "אֲשֶׁר תָּשִׂים לִפְנֵיהֶֽם",
+      "boundary_start": 8.133158,
+      "boundary_end": 19.731991,
+      "boundary_start_meta": {
+        "candidate": 8.133158,
+        "refined": 8.133158,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 19.731991,
+        "refined": 19.731991,
+        "method": "next_word_onset"
+      },
+      "cache_key": "36c5cbb5272e2de4759a54dd6ee8fba0b5c8bc64cde4bdb693595bd683141ac4",
+      "observation": {
+        "status": "PASS",
+        "heard": "כִּי תִקְנֶה עֶבֶד",
+        "evidence": "The beginning words match the expected phrase",
+        "request_id": 1,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:2/tail",
+      "ref": "21:2",
+      "side": "tail",
+      "audio_sha256": "21c0a6cac749d24a1d03db179aca8899c2b42e900c25577d8b47e6703a524cfd",
+      "start": 9.85737,
+      "end": 13.85737,
+      "expected": "יֵצֵא לַֽחָפְשִׁי חִנָּֽם",
+      "other_edge": "אִם בְּגַפּוֹ יָבֹא",
+      "boundary_start": 8.133158,
+      "boundary_end": 19.731991,
+      "boundary_start_meta": {
+        "candidate": 8.133158,
+        "refined": 8.133158,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 19.731991,
+        "refined": 19.731991,
+        "method": "next_word_onset"
+      },
+      "cache_key": "3331ac7dd32d5c39abafbe7c5330267868216cc9ac2b1f3e132ded562fd376d6",
+      "observation": {
+        "status": "PASS",
+        "heard": "יֵצֵא לַחָפְשִׁי חִנָּם",
+        "evidence": "The ending words are clearly heard",
+        "request_id": 1,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:3/head",
+      "ref": "21:3",
+      "side": "head",
+      "audio_sha256": "de1f024d0a5272f54ead7985ec8ae6395850d0ee50ccd98dbc6189ecf5d3e8b0",
+      "start": 0,
+      "end": 4,
+      "expected": "אִם בְּגַפּוֹ יָבֹא",
+      "other_edge": "יֵצֵא לַֽחָפְשִׁי חִנָּֽם",
+      "boundary_start": 19.731991,
+      "boundary_end": 30.534973,
+      "boundary_start_meta": {
+        "candidate": 19.731991,
+        "refined": 19.731991,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 30.534973,
+        "refined": 30.534973,
+        "method": "next_word_onset"
+      },
+      "cache_key": "df3c7c5920d3ec8fb9437daccc5581db78f27954916c0ddbf9339e8f57efcc32",
+      "observation": {
+        "status": "PASS",
+        "heard": "אִם בְּגַפּוֹ יָבֹא",
+        "evidence": "The beginning words match the expected phrase",
+        "request_id": 1,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:3/tail",
+      "ref": "21:3",
+      "side": "tail",
+      "audio_sha256": "de1f024d0a5272f54ead7985ec8ae6395850d0ee50ccd98dbc6189ecf5d3e8b0",
+      "start": 11.119478,
+      "end": 15.119478,
+      "expected": "וְיָצְאָה אִשְׁתּוֹ עִמּֽוֹ",
+      "other_edge": "אִם אֲדֹנָיו יִתֶּן",
+      "boundary_start": 19.731991,
+      "boundary_end": 30.534973,
+      "boundary_start_meta": {
+        "candidate": 19.731991,
+        "refined": 19.731991,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 30.534973,
+        "refined": 30.534973,
+        "method": "next_word_onset"
+      },
+      "cache_key": "b565f2dc5295786cfa86cc1e7937a1f1a12aeed8f53c84b75720f306df59a1a7",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְיָצְאָה אִשְׁתּוֹ עִמּוֹ",
+        "evidence": "The ending words are clearly heard",
+        "request_id": 1,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:4/head",
+      "ref": "21:4",
+      "side": "head",
+      "audio_sha256": "9d7c0977cbae570b4a1f869c9c5a1d0e739cb261af4557e2f37b15d1ff0e4534",
+      "start": 0,
+      "end": 4,
+      "expected": "אִם אֲדֹנָיו יִתֶּן",
+      "other_edge": "וְיָצְאָה אִשְׁתּוֹ עִמּֽוֹ",
+      "boundary_start": 30.534973,
+      "boundary_end": 48.282848,
+      "boundary_start_meta": {
+        "candidate": 30.534973,
+        "refined": 30.534973,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 48.282848,
+        "refined": 48.282848,
+        "method": "next_word_onset"
+      },
+      "cache_key": "9c79d8b1284a8b346a622ac3acf9ee6e0d013ae322e70f3fbd25c4b334bbcd19",
+      "observation": {
+        "status": "PASS",
+        "heard": "אִם אֲדֹנָיו יִתֶּן",
+        "evidence": "The beginning words match the expected phrase",
+        "request_id": 1,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:4/tail",
+      "ref": "21:4",
+      "side": "tail",
+      "audio_sha256": "9d7c0977cbae570b4a1f869c9c5a1d0e739cb261af4557e2f37b15d1ff0e4534",
+      "start": 17.416168,
+      "end": 21.416168,
+      "expected": "וְהוּא יֵצֵא בְגַפּֽוֹ",
+      "other_edge": "וְאִם אָמֹר יֹאמַר",
+      "boundary_start": 30.534973,
+      "boundary_end": 48.282848,
+      "boundary_start_meta": {
+        "candidate": 30.534973,
+        "refined": 30.534973,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 48.282848,
+        "refined": 48.282848,
+        "method": "next_word_onset"
+      },
+      "cache_key": "02fe4729a9423bddc1f7c6aa9f76202f81056924ac5099783b8efd6a125f8254",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְהוּא יֵצֵא בְגַפּוֹ",
+        "evidence": "The ending words match the expected phrase clearly.",
+        "request_id": 2,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:5/head",
+      "ref": "21:5",
+      "side": "head",
+      "audio_sha256": "7719589ba9f10c14249141743f3747c84befd25e71ec5df611fe43a04e8686c8",
+      "start": 0,
+      "end": 4,
+      "expected": "וְאִם אָמֹר יֹאמַר",
+      "other_edge": "וְהוּא יֵצֵא בְגַפּֽוֹ",
+      "boundary_start": 48.282848,
+      "boundary_end": 61.439554,
+      "boundary_start_meta": {
+        "candidate": 48.282848,
+        "refined": 48.282848,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 61.439554,
+        "refined": 61.439554,
+        "method": "next_word_onset"
+      },
+      "cache_key": "5a7108e2d0faf100be77b84fed7baf707a01934b875d8548fcca83339b1b3a28",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְאִם אָמֹר יֹאמַר",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 2,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:5/tail",
+      "ref": "21:5",
+      "side": "tail",
+      "audio_sha256": "7719589ba9f10c14249141743f3747c84befd25e71ec5df611fe43a04e8686c8",
+      "start": 13.639864,
+      "end": 17.639864,
+      "expected": "לֹא אֵצֵא חָפְשִֽׁי",
+      "other_edge": "וְהִגִּישׁוֹ אֲדֹנָיו אֶל",
+      "boundary_start": 48.282848,
+      "boundary_end": 61.439554,
+      "boundary_start_meta": {
+        "candidate": 48.282848,
+        "refined": 48.282848,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 61.439554,
+        "refined": 61.439554,
+        "method": "next_word_onset"
+      },
+      "cache_key": "53eaf1daf95a4788e51caba0b4b7a1eb61bcc28d098ba9540a23084e39f3dd02",
+      "observation": {
+        "status": "PASS",
+        "heard": "לֹא אֵצֵא חָפְשִׁי",
+        "evidence": "The ending words match the expected phrase clearly.",
+        "request_id": 2,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:6/head",
+      "ref": "21:6",
+      "side": "head",
+      "audio_sha256": "bbe56b27b4f59cc425d1fc7d63d780ab6d6cbd419238e7d060a0860de3c7dc30",
+      "start": 0,
+      "end": 4,
+      "expected": "וְהִגִּישׁוֹ אֲדֹנָיו אֶל",
+      "other_edge": "לֹא אֵצֵא חָפְשִֽׁי",
+      "boundary_start": 61.439554,
+      "boundary_end": 78.382337,
+      "boundary_start_meta": {
+        "candidate": 61.439554,
+        "refined": 61.439554,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 78.382337,
+        "refined": 78.382337,
+        "method": "next_word_onset"
+      },
+      "cache_key": "93949d1ab539030edaf9cb28671e3532a848bbfa30bf111369a1f0916ce0f9ad",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְהִגִּישׁוֹ אֲדֹנָיו אֶל",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 2,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:6/tail",
+      "ref": "21:6",
+      "side": "tail",
+      "audio_sha256": "bbe56b27b4f59cc425d1fc7d63d780ab6d6cbd419238e7d060a0860de3c7dc30",
+      "start": 17.426848,
+      "end": 21.426848,
+      "expected": "בַּמַּרְצֵעַ וַעֲבָדוֹ לְעֹלָֽם",
+      "other_edge": "וְכִֽי יִמְכֹּר אִישׁ",
+      "boundary_start": 61.439554,
+      "boundary_end": 78.382337,
+      "boundary_start_meta": {
+        "candidate": 61.439554,
+        "refined": 61.439554,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 78.382337,
+        "refined": 78.382337,
+        "method": "next_word_onset"
+      },
+      "cache_key": "7072cc9a679aef8e49463bf0a896573c816d6a78022b4b2fdee3d7660b23feee",
+      "observation": {
+        "status": "PASS",
+        "heard": "בַּמַּרְצֵעַ וַעֲבָדוֹ לְעֹלָם",
+        "evidence": "The ending words match the expected phrase clearly.",
+        "request_id": 2,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:7/head",
+      "ref": "21:7",
+      "side": "head",
+      "audio_sha256": "2103778a0db1fca667daef106896d5c9fea8697b36d4b76412a1f2d002332485",
+      "start": 0,
+      "end": 4,
+      "expected": "וְכִֽי יִמְכֹּר אִישׁ",
+      "other_edge": "בַּמַּרְצֵעַ וַעֲבָדוֹ לְעֹלָֽם",
+      "boundary_start": 78.382337,
+      "boundary_end": 87.603355,
+      "boundary_start_meta": {
+        "candidate": 78.382337,
+        "refined": 78.382337,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 87.603355,
+        "refined": 87.603355,
+        "method": "next_word_onset"
+      },
+      "cache_key": "0a879e06c4c66ac4701109613b9f956bbe1b4004af5de0b095f36b6b3cc74b53",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְכִי יִמְכֹּר אִישׁ",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 2,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:7/tail",
+      "ref": "21:7",
+      "side": "tail",
+      "audio_sha256": "2103778a0db1fca667daef106896d5c9fea8697b36d4b76412a1f2d002332485",
+      "start": 8.594195,
+      "end": 12.594195,
+      "expected": "תֵצֵא כְּצֵאת הָעֲבָדִֽים",
+      "other_edge": "אִם רָעָה בְּעֵינֵי",
+      "boundary_start": 78.382337,
+      "boundary_end": 87.603355,
+      "boundary_start_meta": {
+        "candidate": 78.382337,
+        "refined": 78.382337,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 87.603355,
+        "refined": 87.603355,
+        "method": "next_word_onset"
+      },
+      "cache_key": "8f792c7a183c3957f8c51505ebae7c9291823dffa369aa671f22ff6028cc8000",
+      "observation": {
+        "status": "PASS",
+        "heard": "תֵצֵא כְּצֵאת הָעֲבָדִים",
+        "evidence": "The ending phrase matches the expected words clearly.",
+        "request_id": 3,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:8/head",
+      "ref": "21:8",
+      "side": "head",
+      "audio_sha256": "f558899dc68e806ed3c9cdc52c0db3b8bd19fc380f354abcb2d3b7f583655b80",
+      "start": 0,
+      "end": 4,
+      "expected": "אִם רָעָה בְּעֵינֵי",
+      "other_edge": "תֵצֵא כְּצֵאת הָעֲבָדִֽים",
+      "boundary_start": 87.603355,
+      "boundary_end": 103.051429,
+      "boundary_start_meta": {
+        "candidate": 87.603355,
+        "refined": 87.603355,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 103.051429,
+        "refined": 103.051429,
+        "method": "next_word_onset"
+      },
+      "cache_key": "4fad4c48cdac061c80601a8050c2f7b58145ec6b2a4db33a6a5438c30a9c79db",
+      "observation": {
+        "status": "PASS",
+        "heard": "אִם רָעָה בְּעֵינֵי",
+        "evidence": "The beginning phrase is clearly audible as expected.",
+        "request_id": 3,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:8/tail",
+      "ref": "21:8",
+      "side": "tail",
+      "audio_sha256": "f558899dc68e806ed3c9cdc52c0db3b8bd19fc380f354abcb2d3b7f583655b80",
+      "start": 14.899751,
+      "end": 18.899751,
+      "expected": "לְמָכְרָהּ בְּבִגְדוֹ בָֽהּ",
+      "other_edge": "וְאִם לִבְנוֹ יִֽיעָדֶנָּה",
+      "boundary_start": 87.603355,
+      "boundary_end": 103.051429,
+      "boundary_start_meta": {
+        "candidate": 87.603355,
+        "refined": 87.603355,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 103.051429,
+        "refined": 103.051429,
+        "method": "next_word_onset"
+      },
+      "cache_key": "9edd7df4095d68db131ffc9f3264cc198d746bcbd8c4aaaad5a12287431fe3f3",
+      "observation": {
+        "status": "FAIL",
+        "heard": "לְמָכְרָהּ",
+        "evidence": "Only the first word of the expected ending is heard; the rest is missing.",
+        "request_id": 3,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:9/head",
+      "ref": "21:9",
+      "side": "head",
+      "audio_sha256": "a6eb3d72ffb65b48ad6cb24a7253fc40c04cea95f28d2ecd830efd910f6d374d",
+      "start": 0,
+      "end": 4,
+      "expected": "וְאִם לִבְנוֹ יִֽיעָדֶנָּה",
+      "other_edge": "לְמָכְרָהּ בְּבִגְדוֹ בָֽהּ",
+      "boundary_start": 103.051429,
+      "boundary_end": 110.665653,
+      "boundary_start_meta": {
+        "candidate": 103.051429,
+        "refined": 103.051429,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 110.665653,
+        "refined": 110.665653,
+        "method": "next_word_onset"
+      },
+      "cache_key": "48757ab5c2e728156e38be576fb732da28fca9858e79eedf9808ef7f2db27925",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְאִם לִבְנוֹ יִיעָדֶנָּה",
+        "evidence": "The beginning phrase matches the expected words clearly.",
+        "request_id": 3,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:9/tail",
+      "ref": "21:9",
+      "side": "tail",
+      "audio_sha256": "a6eb3d72ffb65b48ad6cb24a7253fc40c04cea95f28d2ecd830efd910f6d374d",
+      "start": 4.817279,
+      "end": 8.817279,
+      "expected": "הַבָּנוֹת יַעֲשֶׂה לָּֽהּ",
+      "other_edge": "אִם אַחֶרֶת יִֽקַּֽח",
+      "boundary_start": 103.051429,
+      "boundary_end": 110.665653,
+      "boundary_start_meta": {
+        "candidate": 103.051429,
+        "refined": 103.051429,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 110.665653,
+        "refined": 110.665653,
+        "method": "next_word_onset"
+      },
+      "cache_key": "d4387354af57814458a1a2b6be2919129b241276305f14c1b02ba94e48368d59",
+      "observation": {
+        "status": "PASS",
+        "heard": "הַבָּנוֹת יַעֲשֶׂה לָּהּ",
+        "evidence": "The ending phrase matches the expected words clearly.",
+        "request_id": 3,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:10/head",
+      "ref": "21:10",
+      "side": "head",
+      "audio_sha256": "3b7c98290be767efb6fe7605ca211bbb24879afa4c0f21ead5c1495eb5f84752",
+      "start": 0,
+      "end": 4,
+      "expected": "אִם אַחֶרֶת יִֽקַּֽח",
+      "other_edge": "הַבָּנוֹת יַעֲשֶׂה לָּֽהּ",
+      "boundary_start": 110.665653,
+      "boundary_end": 119.465622,
+      "boundary_start_meta": {
+        "candidate": 110.665653,
+        "refined": 110.665653,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 119.465622,
+        "refined": 119.465622,
+        "method": "next_word_onset"
+      },
+      "cache_key": "5ecb5e3f7a6c3c53ce80c8d534fee861b95c21a1131204ff9a9043cef4639a33",
+      "observation": {
+        "status": "PASS",
+        "heard": "אִם אַחֶרֶת יִקַּח",
+        "evidence": "The beginning phrase matches the expected words clearly.",
+        "request_id": 3,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:10/tail",
+      "ref": "21:10",
+      "side": "tail",
+      "audio_sha256": "3b7c98290be767efb6fe7605ca211bbb24879afa4c0f21ead5c1495eb5f84752",
+      "start": 7.331406,
+      "end": 11.331406,
+      "expected": "וְעֹנָתָהּ לֹא יִגְרָֽע",
+      "other_edge": "וְאִם שְׁלָשׁ אֵלֶּה",
+      "boundary_start": 110.665653,
+      "boundary_end": 119.465622,
+      "boundary_start_meta": {
+        "candidate": 110.665653,
+        "refined": 110.665653,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 119.465622,
+        "refined": 119.465622,
+        "method": "next_word_onset"
+      },
+      "cache_key": "18200e44f9b4b0be4032f9ed6d0c8d5e233b661636fb2e316b0a6946444c21e8",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְעֹנָתָהּ לֹא יִגְרָע",
+        "evidence": "The ending words match the expected phrase clearly.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:11/head",
+      "ref": "21:11",
+      "side": "head",
+      "audio_sha256": "332555411ded0baa78f20ba653daa3df96bdb9cdc266003517af0d9698fc5067",
+      "start": 0,
+      "end": 4,
+      "expected": "וְאִם שְׁלָשׁ אֵלֶּה",
+      "other_edge": "וְעֹנָתָהּ לֹא יִגְרָֽע",
+      "boundary_start": 119.465622,
+      "boundary_end": 128.12005,
+      "boundary_start_meta": {
+        "candidate": 119.465622,
+        "refined": 119.465622,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 128.12005,
+        "refined": 128.12005,
+        "method": "next_word_onset"
+      },
+      "cache_key": "63347c76de781feb952b711510366f18a265b7b5802c46f8c424a858802348a2",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְאִם שְׁלָשׁ אֵלֶּה",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:11/tail",
+      "ref": "21:11",
+      "side": "tail",
+      "audio_sha256": "332555411ded0baa78f20ba653daa3df96bdb9cdc266003517af0d9698fc5067",
+      "start": 8.579093,
+      "end": 12.579093,
+      "expected": "חִנָּם אֵין כָּֽסֶף",
+      "other_edge": "מַכֵּה אִישׁ וָמֵת",
+      "boundary_start": 119.465622,
+      "boundary_end": 128.12005,
+      "boundary_start_meta": {
+        "candidate": 119.465622,
+        "refined": 119.465622,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 128.12005,
+        "refined": 128.12005,
+        "method": "next_word_onset"
+      },
+      "cache_key": "177399a87a813376361d1e226218ac85625a306ba13819539f521711424453be",
+      "observation": {
+        "status": "PASS",
+        "heard": "חִנָּם אֵין כָּֽסֶף",
+        "evidence": "The ending words match the expected phrase clearly.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:12/whole",
+      "ref": "21:12",
+      "side": "whole",
+      "audio_sha256": "0f0e509bbd71c0e5dad1bb8301b6502d02e8de68049efccf8cdc20c2ce7e4432",
+      "start": 0,
+      "end": 6.284671,
+      "expected": "מַכֵּה אִישׁ וָמֵת מוֹת יוּמָֽת",
+      "other_edge": "וַאֲשֶׁר לֹא צָדָה",
+      "boundary_start": 128.12005,
+      "boundary_end": 133.142401,
+      "boundary_start_meta": {
+        "candidate": 128.12005,
+        "refined": 128.12005,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 133.142401,
+        "refined": 133.142401,
+        "method": "next_word_onset"
+      },
+      "cache_key": "044aa34ea9bf0abe0b4079792250d3ecfedecc036e37a2d0b0c6da728e24e75c",
+      "observation": {
+        "status": "PASS",
+        "heard": "מַכֵּה אִישׁ וָמֵת מוֹת יוּמָֽת",
+        "evidence": "Both beginning and ending words match the expected phrase clearly.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:13/head",
+      "ref": "21:13",
+      "side": "head",
+      "audio_sha256": "5854d068eab0c16d6ed6b8d9cf77f1a9711ca2d88fdff08efa5ae89fb1935a2f",
+      "start": 0,
+      "end": 4,
+      "expected": "וַאֲשֶׁר לֹא צָדָה",
+      "other_edge": "וָמֵת מוֹת יוּמָֽת",
+      "boundary_start": 133.142401,
+      "boundary_end": 145.863771,
+      "boundary_start_meta": {
+        "candidate": 133.142401,
+        "refined": 133.142401,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 145.863771,
+        "refined": 145.863771,
+        "method": "next_word_onset"
+      },
+      "cache_key": "d9b85eea7991867f8b4541ea1cdaeeb59e326abff1494f89b97fb6375b01f620",
+      "observation": {
+        "status": "PASS",
+        "heard": "וַאֲשֶׁר לֹא צָדָה",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:13/tail",
+      "ref": "21:13",
+      "side": "tail",
+      "audio_sha256": "5854d068eab0c16d6ed6b8d9cf77f1a9711ca2d88fdff08efa5ae89fb1935a2f",
+      "start": 11.121383,
+      "end": 15.121383,
+      "expected": "אֲשֶׁר יָנוּס שָֽׁמָּה",
+      "other_edge": "וְכִֽי יָזִד אִישׁ",
+      "boundary_start": 133.142401,
+      "boundary_end": 145.863771,
+      "boundary_start_meta": {
+        "candidate": 133.142401,
+        "refined": 133.142401,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 145.863771,
+        "refined": 145.863771,
+        "method": "next_word_onset"
+      },
+      "cache_key": "997fa0ae406692d3251f29722ca41326d9520b62b976889a396db710c6328ca5",
+      "observation": {
+        "status": "PASS",
+        "heard": "אֲשֶׁר יָנוּס שָֽׁמָּה",
+        "evidence": "The ending words match the expected phrase clearly.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:14/head",
+      "ref": "21:14",
+      "side": "head",
+      "audio_sha256": "6c45167de2e29962a20f32393392e7d187841c964bf1b92ec83815072f876e26",
+      "start": 0,
+      "end": 4,
+      "expected": "וְכִֽי יָזִד אִישׁ",
+      "other_edge": "אֲשֶׁר יָנוּס שָֽׁמָּה",
+      "boundary_start": 145.863771,
+      "boundary_end": 159.40187,
+      "boundary_start_meta": {
+        "candidate": 145.863771,
+        "refined": 145.863771,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 159.40187,
+        "refined": 159.40187,
+        "method": "next_word_onset"
+      },
+      "cache_key": "d67468f186e8170740533931b46e58875a3c8df612d42d05794dcdf07c331418",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְכִֽי יָזִד",
+        "evidence": "The clip starts clearly with וְכִֽי יָזִד matching the expected beginning.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:14/tail",
+      "ref": "21:14",
+      "side": "tail",
+      "audio_sha256": "6c45167de2e29962a20f32393392e7d187841c964bf1b92ec83815072f876e26",
+      "start": 9.862744,
+      "end": 13.862744,
+      "expected": "מִזְבְּחִי תִּקָּחֶנּוּ לָמֽוּת",
+      "other_edge": "וּמַכֵּה אָבִיו וְאִמּוֹ",
+      "boundary_start": 145.863771,
+      "boundary_end": 159.40187,
+      "boundary_start_meta": {
+        "candidate": 145.863771,
+        "refined": 145.863771,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 159.40187,
+        "refined": 159.40187,
+        "method": "next_word_onset"
+      },
+      "cache_key": "b05488447d599434fecd37d42defa0f13a17752cd70dbcd2b68deed250d30f7f",
+      "observation": {
+        "status": "PASS",
+        "heard": "מִזְבְּחִי תִּקָּחֶנּוּ לָמֽוּת",
+        "evidence": "The clip ends with מִזְבְּחִי תִּקָּחֶנּוּ לָמֽוּת as expected.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:15/whole",
+      "ref": "21:15",
+      "side": "whole",
+      "audio_sha256": "82bbd819f522d94ef27bc404f257df189287c9938ac98d334d5061e22b2dbcf1",
+      "start": 0,
+      "end": 6.295465,
+      "expected": "וּמַכֵּה אָבִיו וְאִמּוֹ מוֹת יוּמָֽת",
+      "other_edge": "וְגֹנֵב אִישׁ וּמְכָרוֹ",
+      "boundary_start": 159.40187,
+      "boundary_end": 165.005843,
+      "boundary_start_meta": {
+        "candidate": 159.40187,
+        "refined": 159.40187,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 165.005843,
+        "refined": 165.005843,
+        "method": "next_word_onset"
+      },
+      "cache_key": "34b79fa844d12da4770f3b52619ed8b02880fbba6f21c7ca7444b3be3dc7f6d3",
+      "observation": {
+        "status": "PASS",
+        "heard": "וּמַכֵּה אָבִיו וְאִמּוֹ מוֹת יוּמָֽת",
+        "evidence": "Both the beginning and ending match the expected whole verse.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:16/head",
+      "ref": "21:16",
+      "side": "head",
+      "audio_sha256": "0b2de8d1ec3569b7683d5936f4ecdf26b8127088ea9905e042610c83dace2932",
+      "start": 0,
+      "end": 4,
+      "expected": "וְגֹנֵב אִישׁ וּמְכָרוֹ",
+      "other_edge": "וְאִמּוֹ מוֹת יוּמָֽת",
+      "boundary_start": 165.005843,
+      "boundary_end": 173.079021,
+      "boundary_start_meta": {
+        "candidate": 165.005843,
+        "refined": 165.005843,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 173.079021,
+        "refined": 173.079021,
+        "method": "next_word_onset"
+      },
+      "cache_key": "a0b9650791734cc979a57ca336dce2e6b4643d9eb7dd6f97d33d526b78612d6d",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְגֹנֵב אִישׁ וּמְכָרוֹ",
+        "evidence": "The clip starts with וְגֹנֵב אִישׁ וּמְכָרוֹ as expected.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:16/tail",
+      "ref": "21:16",
+      "side": "tail",
+      "audio_sha256": "0b2de8d1ec3569b7683d5936f4ecdf26b8127088ea9905e042610c83dace2932",
+      "start": 4.816485,
+      "end": 8.816485,
+      "expected": "בְיָדוֹ מוֹת יוּמָֽת",
+      "other_edge": "וּמְקַלֵּל אָבִיו וְאִמּוֹ",
+      "boundary_start": 165.005843,
+      "boundary_end": 173.079021,
+      "boundary_start_meta": {
+        "candidate": 165.005843,
+        "refined": 165.005843,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 173.079021,
+        "refined": 173.079021,
+        "method": "next_word_onset"
+      },
+      "cache_key": "1cdacbe1a4e0255881131de99f47abb3cc3fee78b171abd12af9f3a65cae3a73",
+      "observation": {
+        "status": "PASS",
+        "heard": "בְיָדוֹ מוֹת יוּמָֽת",
+        "evidence": "The clip ends with בְיָדוֹ מוֹת יוּמָֽת as expected.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:17/whole",
+      "ref": "21:17",
+      "side": "whole",
+      "audio_sha256": "ff9c4027d0433689cb6755d9935136416bc32b2dac0d8b5b10b03f5542f1e0f9",
+      "start": 0,
+      "end": 6.285329,
+      "expected": "וּמְקַלֵּל אָבִיו וְאִמּוֹ מוֹת יוּמָֽת",
+      "other_edge": "וְכִֽי יְרִיבֻן אֲנָשִׁים",
+      "boundary_start": 173.079021,
+      "boundary_end": 178.734562,
+      "boundary_start_meta": {
+        "candidate": 173.079021,
+        "refined": 173.079021,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 178.734562,
+        "refined": 178.734562,
+        "method": "next_word_onset"
+      },
+      "cache_key": "6966b025fbc5fe848d69531bfc2408ebd5626572ee7e7968f103f1d585cd6b73",
+      "observation": {
+        "status": "PASS",
+        "heard": "וּמְקַלֵּל אָבִיו וְאִמּוֹ מוֹת יוּמָֽת",
+        "evidence": "Both the beginning and ending match the expected whole verse.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:18/head",
+      "ref": "21:18",
+      "side": "head",
+      "audio_sha256": "11f75649f87f7c215f32a4409f93b940fd48990dfa6d36cd8e5be18784dd4d20",
+      "start": 0,
+      "end": 4,
+      "expected": "וְכִֽי יְרִיבֻן אֲנָשִׁים",
+      "other_edge": "וְאִמּוֹ מוֹת יוּמָֽת",
+      "boundary_start": 178.734562,
+      "boundary_end": 191.273481,
+      "boundary_start_meta": {
+        "candidate": 178.734562,
+        "refined": 178.734562,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 191.273481,
+        "refined": 191.273481,
+        "method": "next_word_onset"
+      },
+      "cache_key": "bd0dd9b3a91d7c4979ee99f00c77966706f8223b52d55d37a8aa1e4a6e59e677",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְכִי יְרִיבֻן אֲנָשִׁים",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 6,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:18/tail",
+      "ref": "21:18",
+      "side": "tail",
+      "audio_sha256": "11f75649f87f7c215f32a4409f93b940fd48990dfa6d36cd8e5be18784dd4d20",
+      "start": 13.637052,
+      "end": 17.637052,
+      "expected": "יָמוּת וְנָפַל לְמִשְׁכָּֽב",
+      "other_edge": "אִם יָקוּם וְהִתְהַלֵּךְ",
+      "boundary_start": 178.734562,
+      "boundary_end": 191.273481,
+      "boundary_start_meta": {
+        "candidate": 178.734562,
+        "refined": 178.734562,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 191.273481,
+        "refined": 191.273481,
+        "method": "next_word_onset"
+      },
+      "cache_key": "c7507fc183a86225f5dd8a81a77bb017912c4d9c3ca9588952b8cce368dda357",
+      "observation": {
+        "status": "PASS",
+        "heard": "יָמוּת וְנָפַל לְמִשְׁכָּב",
+        "evidence": "The ending words are clearly audible and match the expected phrase.",
+        "request_id": 6,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:19/head",
+      "ref": "21:19",
+      "side": "head",
+      "audio_sha256": "e0932eac478e8238e3e5ac4795cbd8fbee7bce3257d3d8382eaf471261fed997",
+      "start": 0,
+      "end": 4,
+      "expected": "אִם יָקוּם וְהִתְהַלֵּךְ",
+      "other_edge": "יָמוּת וְנָפַל לְמִשְׁכָּֽב",
+      "boundary_start": 191.273481,
+      "boundary_end": 207.85625,
+      "boundary_start_meta": {
+        "candidate": 191.273481,
+        "refined": 191.273481,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 207.85625,
+        "refined": 207.85625,
+        "method": "source_end"
+      },
+      "cache_key": "b4d76b8e25239b89ce60b705bda2bb4d02dbd3723ba0a4e51c0ea6c49123933f",
+      "observation": {
+        "status": "PASS",
+        "heard": "אִם יָקוּם וְהִתְהַלֵּךְ",
+        "evidence": "The beginning words match the expected phrase clearly.",
+        "request_id": 6,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    },
+    {
+      "id": "21:19/tail",
+      "ref": "21:19",
+      "side": "tail",
+      "audio_sha256": "e0932eac478e8238e3e5ac4795cbd8fbee7bce3257d3d8382eaf471261fed997",
+      "start": 12.57585,
+      "end": 16.57585,
+      "expected": "יִתֵּן וְרַפֹּא יְרַפֵּֽא",
+      "other_edge": "",
+      "boundary_start": 191.273481,
+      "boundary_end": 207.85625,
+      "boundary_start_meta": {
+        "candidate": 191.273481,
+        "refined": 191.273481,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 207.85625,
+        "refined": 207.85625,
+        "method": "source_end"
+      },
+      "cache_key": "2725051a39b6e469f7a7692d2f133f7a3e8fd89d125e05e5eb55f17eb0e9a071",
+      "observation": {
+        "status": "PASS",
+        "heard": "יִתֵּן וְרַפֹּא יְרַפֵּא",
+        "evidence": "The ending words are clearly audible and match the expected phrase.",
+        "request_id": 6,
+        "suggested_cut_seconds": null
+      },
+      "known_findings": []
+    }
+  ],
+  "problem_edges": [
+    "21:8/tail"
+  ],
+  "missing_audio_refs": [],
+  "status": "BOUNDARY_OBSERVATIONS_UNRESOLVED"
+}
