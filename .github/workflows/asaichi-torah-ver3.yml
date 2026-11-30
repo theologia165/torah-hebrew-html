@@ -48,10 +48,19 @@ jobs:
             ffprobe -version
             exit 0
           fi
-          # Use the HTTPS Ubuntu archive for Azure and region-specific EC2 mirrors.
+          # Select a reachable Ubuntu mirror without weakening APT signature checks.
+          . /etc/os-release
+          torah_apt_mirror=''
+          for torah_mirror_candidate in https://mirrors.kernel.org/ubuntu https://azure.archive.ubuntu.com/ubuntu https://archive.ubuntu.com/ubuntu; do
+            if curl --fail --silent --show-error --location --connect-timeout 5 --max-time 15 "$torah_mirror_candidate/dists/$VERSION_CODENAME/InRelease" -o /dev/null; then
+              torah_apt_mirror="$torah_mirror_candidate"
+              break
+            fi
+          done
+          test -n "$torah_apt_mirror"
           for apt_source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
             if [ -f "$apt_source" ]; then
-              sudo sed -i -E 's|http://([a-zA-Z0-9.-]*[.])?archive[.]ubuntu[.]com/ubuntu|https://archive.ubuntu.com/ubuntu|g' "$apt_source"
+              sudo sed -i -E "s|https?://([a-zA-Z0-9.-]*[.])?(archive|security)[.]ubuntu[.]com/ubuntu|$torah_apt_mirror|g" "$apt_source"
             fi
           done
           sudo timeout 150 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
