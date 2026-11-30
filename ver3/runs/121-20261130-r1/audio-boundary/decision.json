@@ -2,12 +2,8 @@
   "schema_version": "1.0-work-boundary-decision",
   "run_id": "121-20261130-r1",
   "report_sha256": "6196ad9a582119bc66b7f4003ea9e9da6353bf0a5d45cf0574ad49fc68125db2",
-  "action": "INSPECT_CONTEXT",
+  "action": "DELIVER_CURRENT",
   "reviewer": "Work",
-  "reviewed_at": "2026-11-30T13:34:50Z",
-  "evidence": "全42観察の期待語・聞こえた語・根拠を照合。21:29/headは4秒内にve'imのみで後続二語欠落との観察。ただし朗唱による遅延と真の頭切れを区別する必要がある。21:36/tailは最終句冒頭の接続詞だけ不足との観察で、抜粋の内側切断端の可能性があり原音境界の前後で確認する。21:26/headと22:1/headの第三語未完は抜粋内側であり頭の切断の根拠にはしない。全節内容のPASSとはしない。詳査はこの一回のみ、共通予算を厳守し、利用不能・予算到達時はDELIVER_CURRENTへ進む。",
-  "edges": [
-    "21:29/head",
-    "21:36/tail"
-  ]
+  "reviewed_at": "2026-11-30T13:41:33Z",
+  "evidence": "全21節42端点の初回観察を全件照合済み。疑義は21:29/head（最初4秒でve'imのみ、後続shor nagachを確認できない）と21:36/tail（最終句の接続詞不足との観察）。初回168秒・7要求、保守的予約費用合計0.374595 USD。詳査1回の両12秒原音抜粋は共通予算によりBOUNDARY_BUDGET_LIMITでAPI送信されずUNCERTAINとなった。正確な新境界を裏づける音響根拠がないため修復位置を捏造せず、切り直し・候補採用は行わない。現行の再生可能な当該RUN音声を配信し、この2箇所・予算到達・追加詳査未成立・修復なしを完了メールへ明記する。初回PASSの他40端点を全節内容PASSへ昇格しない。full_content_verified=falseを維持。"
 }
