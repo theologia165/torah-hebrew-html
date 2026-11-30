@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "121-20261130-r1",
+  "input_sha256": "cb86a8c8813d9909a6b61183b6340a714dee3213a87d1ed818bfbbbb69597a7c",
+  "manifest_sha256": "f767e5ff57adaf50eb38580e0e59707df77773eb4f4ade2906c621c13f40a520",
+  "audio_sha256": {
+    "21:20": "40d80117e312fd7f63952c1fcfa6c523a44281b301a1597594662c2ebf0769bb",
+    "21:21": "025adfc68d561562fb3093df7947b33d6948f4033b8d8db46a54e0b9df26a79d",
+    "21:22": "a2d7791d3e4ed5920260eb7c573e847a732320bebd2d89e5f5aa01f0bdf8d094",
+    "21:23": "43264c7619774edfff69a446823557c8c01e444c2de5c868898272b52870d2d5",
+    "21:24": "b8112b08a6ceeae9407ba1bf1915c49083da6ff2159e5adc1afa5220b0484a56",
+    "21:25": "1b49f3a9f4ede0dffe1a5549313bfd36637def25d574f247e8122dc543060d65",
+    "21:26": "616d6db0541b36117125f53e26ec0accf07e3e4d9d2885c04cf23a15119fa02b",
+    "21:27": "89b97686c8a5972f0ae39d341f2ff918e9802942e0c5c84cb6953a63b9536090",
+    "21:28": "435c73c0ec0b78b2f5e81af7139db91db0d369d501920199da2a0eeeafcc9305",
+    "21:29": "cb5ef26b5988488204f731aaf14517a540099f819f24c92a886ed89a594dfaca",
+    "21:30": "3e99a431514e03ffc5da373768ea5b21dc083d80b1255b5f8d600e3726ea5640",
+    "21:31": "9d22dbb47e8cdb02fdd9ce7cd12b306f256d6b699fa82ad76cdf8e74fe495024",
+    "21:32": "fece50b68d762de7dc6a27f028fca51525aaf0c1828e9c5efa34bef2e6b59644",
+    "21:33": "78462055e388aaffdd4f8bb0a5441a6bc19e5ef0b31de4d6990dab9c2594c300",
+    "21:34": "3e7748a4e06059fa6bfb9021e33102128b6a8d63c6897f30e5ee3097fc49772b",
+    "21:35": "0ee539c05189bd7ec90d78cfdc4cd5ab4ba0af03350a1c690c365392ac8ba351",
+    "21:36": "6310f750d277b894ad5c0bf98fa0d5e6bfc3891cdd2314522b5d3c205dc4167a",
+    "21:37": "396cdbff2e01fcac7849111760c37acaa25123ba2e6edb01c2084014d84b31fd",
+    "22:1": "3a499c2b9a33d3f7c542d8bde7fef5b36fe996343ace294435962d296cc0e2c8",
+    "22:2": "433f63bc05d0e71e968aee6d6c7341ed9c9cf6c13f48c0d864bcd5f06c463064",
+    "22:3": "1eec17a99212c58a7f69b70bf01adffff519e7a9178902c2a488706ce3102353"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "21:29/head",
+      "status": "FAIL",
+      "reason": "Only 've'im' is audible; 'shor nagach' is missing"
+    },
+    {
+      "edge": "21:36/tail",
+      "status": "FAIL",
+      "reason": "initial conjunction וְ missing at the end phrase"
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-11-30T13:41:33Z",
+  "evidence": "全21節42端点の初回観察を全件照合済み。疑義は21:29/head（最初4秒でve'imのみ、後続shor nagachを確認できない）と21:36/tail（最終句の接続詞不足との観察）。初回168秒・7要求、保守的予約費用合計0.374595 USD。詳査1回の両12秒原音抜粋は共通予算によりBOUNDARY_BUDGET_LIMITでAPI送信されずUNCERTAINとなった。正確な新境界を裏づける音響根拠がないため修復位置を捏造せず、切り直し・候補採用は行わない。現行の再生可能な当該RUN音声を配信し、この2箇所・予算到達・追加詳査未成立・修復なしを完了メールへ明記する。初回PASSの他40端点を全節内容PASSへ昇格しない。full_content_verified=falseを維持。",
+  "decision_sha256": "7c6c272a5e3cd85be1ba7042be7799f946b3f6734f7f8bc82a05889a92a5ca11",
+  "usage_sha256": "4d01eacc04c641ccd4cd8e170f6614ffb9f740da57c722751f9ad873707439e5",
+  "report_sha256": "6196ad9a582119bc66b7f4003ea9e9da6353bf0a5d45cf0574ad49fc68125db2",
+  "email_disclosure_required": true
+}
