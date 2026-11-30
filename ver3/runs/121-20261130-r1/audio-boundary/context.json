@@ -1,0 +1,69 @@
+{
+  "run_id": "121-20261130-r1",
+  "input_sha256": "cb86a8c8813d9909a6b61183b6340a714dee3213a87d1ed818bfbbbb69597a7c",
+  "manifest_sha256": "f767e5ff57adaf50eb38580e0e59707df77773eb4f4ade2906c621c13f40a520",
+  "audio_sha256": {
+    "21:20": "40d80117e312fd7f63952c1fcfa6c523a44281b301a1597594662c2ebf0769bb",
+    "21:21": "025adfc68d561562fb3093df7947b33d6948f4033b8d8db46a54e0b9df26a79d",
+    "21:22": "a2d7791d3e4ed5920260eb7c573e847a732320bebd2d89e5f5aa01f0bdf8d094",
+    "21:23": "43264c7619774edfff69a446823557c8c01e444c2de5c868898272b52870d2d5",
+    "21:24": "b8112b08a6ceeae9407ba1bf1915c49083da6ff2159e5adc1afa5220b0484a56",
+    "21:25": "1b49f3a9f4ede0dffe1a5549313bfd36637def25d574f247e8122dc543060d65",
+    "21:26": "616d6db0541b36117125f53e26ec0accf07e3e4d9d2885c04cf23a15119fa02b",
+    "21:27": "89b97686c8a5972f0ae39d341f2ff918e9802942e0c5c84cb6953a63b9536090",
+    "21:28": "435c73c0ec0b78b2f5e81af7139db91db0d369d501920199da2a0eeeafcc9305",
+    "21:29": "cb5ef26b5988488204f731aaf14517a540099f819f24c92a886ed89a594dfaca",
+    "21:30": "3e99a431514e03ffc5da373768ea5b21dc083d80b1255b5f8d600e3726ea5640",
+    "21:31": "9d22dbb47e8cdb02fdd9ce7cd12b306f256d6b699fa82ad76cdf8e74fe495024",
+    "21:32": "fece50b68d762de7dc6a27f028fca51525aaf0c1828e9c5efa34bef2e6b59644",
+    "21:33": "78462055e388aaffdd4f8bb0a5441a6bc19e5ef0b31de4d6990dab9c2594c300",
+    "21:34": "3e7748a4e06059fa6bfb9021e33102128b6a8d63c6897f30e5ee3097fc49772b",
+    "21:35": "0ee539c05189bd7ec90d78cfdc4cd5ab4ba0af03350a1c690c365392ac8ba351",
+    "21:36": "6310f750d277b894ad5c0bf98fa0d5e6bfc3891cdd2314522b5d3c205dc4167a",
+    "21:37": "396cdbff2e01fcac7849111760c37acaa25123ba2e6edb01c2084014d84b31fd",
+    "22:1": "3a499c2b9a33d3f7c542d8bde7fef5b36fe996343ace294435962d296cc0e2c8",
+    "22:2": "433f63bc05d0e71e968aee6d6c7341ed9c9cf6c13f48c0d864bcd5f06c463064",
+    "22:3": "1eec17a99212c58a7f69b70bf01adffff519e7a9178902c2a488706ce3102353"
+  },
+  "observations": [
+    {
+      "id": "21:29/head/context",
+      "ref": "21:29",
+      "side": "context",
+      "audio_sha256": "c753aa763ce4d44224b2d1e8796ebeab4191577c8d7569e503458d8c1834a838",
+      "start": 111.314684,
+      "end": 123.314684,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 117.314684,
+      "expected": "וְאִם שׁוֹר נַגָּח",
+      "other_edge": "וּבַעַל הַשּׁוֹר נָקִֽי",
+      "expected_order": "other_edge then expected",
+      "cache_key": "cf31a4fe65cdc8ea5fb6ec89884b2ffd4c66eaa645c616c53596f7b58624dea4",
+      "observation": {
+        "status": "UNCERTAIN",
+        "heard": "",
+        "evidence": "BOUNDARY_BUDGET_LIMIT"
+      }
+    },
+    {
+      "id": "21:36/tail/context",
+      "ref": "21:36",
+      "side": "context",
+      "audio_sha256": "c753aa763ce4d44224b2d1e8796ebeab4191577c8d7569e503458d8c1834a838",
+      "start": 232.981769,
+      "end": 244.981769,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 238.981769,
+      "expected": "וְהַמֵּת יִֽהְיֶה לּֽוֹ",
+      "other_edge": "כִּי יִגְנֹֽב אִישׁ",
+      "expected_order": "expected then other_edge",
+      "cache_key": "1cad55c8cdbd3b69499caee42834aada4961d772744698ffe98ec2ca95966863",
+      "observation": {
+        "status": "UNCERTAIN",
+        "heard": "",
+        "evidence": "BOUNDARY_BUDGET_LIMIT"
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}
