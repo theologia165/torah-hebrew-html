@@ -219,7 +219,7 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 20.0,
       "reserved_usd": 0.0465925,
       "model": "gpt-audio-1.5",
@@ -229,7 +229,28 @@
         "32a3fe20ccdbee91306216e1011d24c8489991d416c499271ce23477dfdbb3bc",
         "64cc2561465040499a855e33f9c3261598bdc70c09855dcc9b355ae2f712f43d",
         "458bab087e9552403a96aec4284892497658a0eb21faaa72bf41a02df3e0b4b8"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_fe5be393c1084b2c81a44953a8f2af74",
+      "usage": {
+        "prompt_tokens": 845,
+        "completion_tokens": 201,
+        "total_tokens": 1046,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 197,
+          "text_tokens": 648,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 201
+        }
+      },
+      "actual_usd": 0.009934
     }
   ],
   "cache": {
@@ -486,29 +507,39 @@
       "suggested_cut_seconds": null
     },
     "4196fc7fe031c688c36668a129507f31c1f0d56641f2ad83bb4ca350d084a16f": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "תשימון עליו נשך",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "ecbb79ff3e6489719d4869ea1c0bdf6c7a19aa6f33c66bf8c398539080014e68": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אם חבול תחבול",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "32a3fe20ccdbee91306216e1011d24c8489991d416c499271ce23477dfdbb3bc": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "השמש תשיבנו לו",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "64cc2561465040499a855e33f9c3261598bdc70c09855dcc9b355ae2f712f43d": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "כי היא כסותו",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "458bab087e9552403a96aec4284892497658a0eb21faaa72bf41a02df3e0b4b8": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "כי חנון אני",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }
