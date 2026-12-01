@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        timeout-minutes: 6
+        timeout-minutes: 10
         run: |
           python -m pip install --timeout 30 --retries 1 'psycopg[binary]==3.2.9' requests beautifulsoup4 boto3 pillow
           if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
@@ -48,23 +48,32 @@ jobs:
             ffprobe -version
             exit 0
           fi
-          # Select a reachable Ubuntu mirror without weakening APT signature checks.
+          # Try complete signed installs: an InRelease probe alone cannot prove package reachability.
           . /etc/os-release
-          torah_apt_mirror=''
-          for torah_mirror_candidate in https://mirrors.kernel.org/ubuntu https://azure.archive.ubuntu.com/ubuntu https://archive.ubuntu.com/ubuntu; do
-            if curl --ipv4 --fail --silent --show-error --location --connect-timeout 5 --max-time 15 "$torah_mirror_candidate/dists/$VERSION_CODENAME/InRelease" -o /dev/null; then
-              torah_apt_mirror="$torah_mirror_candidate"
-              break
-            fi
-          done
-          test -n "$torah_apt_mirror"
           for apt_source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
             if [ -f "$apt_source" ]; then
-              sudo sed -i -E "s#https?://([a-zA-Z0-9.-]*[.])?(archive|security)[.]ubuntu[.]com/ubuntu#$torah_apt_mirror#g" "$apt_source"
+              cp "$apt_source" "/tmp/torah-apt-$(basename "$apt_source")"
             fi
           done
-          sudo timeout 150 apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
-          sudo timeout 150 apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends ffmpeg
+          torah_apt_ready=false
+          for torah_apt_mirror in https://azure.archive.ubuntu.com/ubuntu https://mirrors.kernel.org/ubuntu https://archive.ubuntu.com/ubuntu; do
+            if ! curl --ipv4 --fail --silent --show-error --location --connect-timeout 5 --max-time 10 "$torah_apt_mirror/dists/$VERSION_CODENAME/InRelease" -o /dev/null; then
+              continue
+            fi
+            for apt_source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+              torah_apt_backup="/tmp/torah-apt-$(basename "$apt_source")"
+              if [ -f "$torah_apt_backup" ]; then
+                sed -E "s#https?://([a-zA-Z0-9.-]*[.])?(archive|security)[.]ubuntu[.]com/ubuntu#$torah_apt_mirror#g" "$torah_apt_backup" | sudo tee "$apt_source" >/dev/null
+              fi
+            done
+            if sudo timeout 60 apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=0 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update &&
+               sudo timeout 90 apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=0 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y --no-install-recommends ffmpeg; then
+              torah_apt_ready=true
+              break
+            fi
+            echo "Ubuntu package install failed for $torah_apt_mirror; trying the next bounded mirror."
+          done
+          test "$torah_apt_ready" = true
           ffmpeg -version
           ffprobe -version
       - name: Validate Python and browser script syntax
