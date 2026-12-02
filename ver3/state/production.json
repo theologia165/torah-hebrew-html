@@ -12,32 +12,38 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "122",
-    "run_id": "122-20261201-r1",
-    "page_id": "4298aa46-08ae-8120-887c-d01b303b181c",
-    "page_url": "https://app.notion.com/p/122-22-4-26-4298aa4608ae8120887cd01b303b181c",
+    "sequence": "123",
+    "run_id": "123-20261202-r1",
+    "page_id": "42a8aa46-08ae-8157-a9fc-c0ca6520838c",
+    "page_url": "https://app.notion.com/p/123-22-27-23-5-42a8aa4608ae8157a9fcc0ca6520838c",
     "status": "PASS",
-    "verse_count": 23,
-    "token_count": 288,
-    "reading_token_count": 286,
+    "verse_count": 9,
+    "token_count": 92,
+    "reading_token_count": 92,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a231cbadaea193e",
-    "gmail_subject": "122｜出エジプト記22:4–26",
+    "gmail_message_id": "1a236eb381e3bda6",
+    "gmail_subject": "123｜出エジプト記22:27–23:5",
     "gmail_sent_verified": true,
-    "completed_at": "2026-12-01T13:29:30Z",
+    "completed_at": "2026-12-02T13:22:15Z",
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "audio_boundary": {
-      "status": "BOUNDARY_PASS",
+      "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
       "full_content_verified": false,
       "candidate_adopted": false,
       "repair_attempted": false,
-      "unresolved": [],
+      "unresolved": [
+        {
+          "edge": "23:1/head",
+          "status": "UNCERTAIN",
+          "reason": "Only the start of the expected phrase is audible, insufficient to confirm the full expected words."
+        }
+      ],
       "workflow_notes": [],
-      "finalization_sha256": "947d35cf4c7ab51a0e35a97d08b6c4b0ea175f507433f55d25bc4e8fd7ddd0f0",
+      "finalization_sha256": "8e54c1fd1788978abf35f0655db470843672cbd77e785e1f20b1527d2ed95db8",
       "disclosed_in_email": true
     }
   },
@@ -46,15 +52,14 @@
   "next_passage": {
     "parasha": "Mishpatim",
     "parasha_jp": "ミシュパティム",
-    "aliyah": 4,
+    "aliyah": 5,
     "book": "Exodus",
-    "chapter": 22,
-    "end_chapter": 23,
-    "start_verse": 27,
-    "end_verse": 5,
-    "display": "ミシュパティム｜第4アリヤー｜出エジプト記22:27–23:5"
+    "chapter": 23,
+    "start_verse": 6,
+    "end_verse": 19,
+    "display": "ミシュパティム｜第5アリヤー｜出エジプト記23:6–19"
   },
-  "next_sequence": "123",
+  "next_sequence": "124",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
