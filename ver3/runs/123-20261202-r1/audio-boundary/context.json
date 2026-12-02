@@ -1,0 +1,40 @@
+{
+  "run_id": "123-20261202-r1",
+  "input_sha256": "8babee4dc3630800d748a33b608078e543fc71890743b7355cfdf0f37d7b0334",
+  "manifest_sha256": "de5ab471cf5e71753a59a954ef685e7a01eae9c3e02146bdfcec3acc14fb0a68",
+  "audio_sha256": {
+    "22:27": "c3626651a6b726faebb0fb134b37d1fb7ba41f677461590b3184df36393ca5e4",
+    "22:28": "c4cf70cb60941507cec7a818cb54f5a758efca6e5f41675f8894aeaf558e252b",
+    "22:29": "889375f1862c7f0cdfb043de39d72510cabf33f508d5ea9e984fc618b79dba23",
+    "22:30": "30736bd06ab134cfda8f859ae5013e02940316a7d04b251aaf5d53f29f87fd5e",
+    "23:1": "869a6765f8eae49904134ef9765f0a555bb14e1aba8853ba745d19d7f6ddade6",
+    "23:2": "a0c5e4644131ae9c32e3330405f41d004b46983eccbdd7d87e156db3d7f4dedb",
+    "23:3": "492f09caf6adb1405bb3987b00f65fee2db8b72278ef9d7d9574de3bb297c3f3",
+    "23:4": "5b3612aa098c4f8e4bace544df90282da46f22713d67e86cc92bb2993e50d220",
+    "23:5": "4bca45f7b897d38b7d5c9c84c05b5725ac3c4616c7764980a9492bb97ab3a64f"
+  },
+  "observations": [
+    {
+      "id": "23:1/head/context",
+      "ref": "23:1",
+      "side": "context",
+      "audio_sha256": "3ae8440d1e2f05d7e5f39dc8d7b19a08b4d9f7af8c6cceb2485a20e24c5f31d0",
+      "start": 34.577915,
+      "end": 46.577915,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 40.577915,
+      "expected": "לֹא תִשָּׂא שֵׁמַע",
+      "other_edge": "לַכֶּלֶב תַּשְׁלִכוּן אֹתֽוֹ",
+      "expected_order": "other_edge then expected",
+      "cache_key": "02517f0474f583cf60e0a27b11a781878c2b7f1f1d5ce56fb455e5e49c69156a",
+      "observation": {
+        "status": "PASS",
+        "heard": "לַכֶּלֶב תַּשְׁלִכוּן אֹתוֹ ... לֹא תִשָּׂא שֵׁמַע",
+        "evidence": "Both the ending of the previous verse and the beginning words לֹא תִשָּׂא שֵׁמַע are clearly audible around the cut",
+        "request_id": 4,
+        "suggested_cut_seconds": 6.0
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}

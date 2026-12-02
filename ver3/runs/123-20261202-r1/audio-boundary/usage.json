@@ -110,13 +110,34 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.0,
       "reserved_usd": 0.031945,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "02517f0474f583cf60e0a27b11a781878c2b7f1f1d5ce56fb455e5e49c69156a"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_284a0ea7e2914d2c8ed9d732b796bb8f",
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 111,
+        "total_tokens": 548,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 120,
+          "text_tokens": 317,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 111
+        }
+      },
+      "actual_usd": 0.0057425
     }
   ],
   "cache": {
@@ -240,9 +261,11 @@
       "suggested_cut_seconds": null
     },
     "02517f0474f583cf60e0a27b11a781878c2b7f1f1d5ce56fb455e5e49c69156a": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לַכֶּלֶב תַּשְׁלִכוּן אֹתוֹ ... לֹא תִשָּׂא שֵׁמַע",
+      "evidence": "Both the ending of the previous verse and the beginning words לֹא תִשָּׂא שֵׁמַע are clearly audible around the cut",
+      "request_id": 4,
+      "suggested_cut_seconds": 6.0
     }
   }
 }
