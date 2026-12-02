@@ -75,7 +75,7 @@
     },
     {
       "id": 3,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 21.32898,
       "reserved_usd": 0.048698868,
       "model": "gpt-audio-1.5",
@@ -85,7 +85,28 @@
         "b1da62ec613edc8ce3b7365038533190e0402a4aaeee67da774cc42c03b9d57b",
         "da7b792119b60e97885df8e133e2ff221021f4616872b469aceabb755766dfc9",
         "57abd99aac01cd6c0ace1f4c0b456bc045f1c135b395367fd95850da5baa4dd6"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_b9c5886364454592a6a8c8635b20a4f6",
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 277,
+        "total_tokens": 1139,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 210,
+          "text_tokens": 652,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 277
+        }
+      },
+      "actual_usd": 0.01112
     }
   ],
   "cache": {
@@ -174,29 +195,39 @@
       "suggested_cut_seconds": null
     },
     "5d0707714ffa57b059d6c0f92bedb08b60ddeb83da696c3bb4700502d86e4918": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְדָל לֹא תֶהְדַּר בְּרִיבוֹ",
+      "evidence": "Both beginning and ending words are clearly audible",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     },
     "8b13e859de58eec43a08a38eec76dc49022cfa194ae7054f73ef05c547e197ed": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "כִּי תִפְגַּע שׁוֹר",
+      "evidence": "The expected beginning words are clearly heard",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     },
     "b1da62ec613edc8ce3b7365038533190e0402a4aaeee67da774cc42c03b9d57b": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "הָשֵׁב תְּשִׁיבֶנּוּ לֽוֹ",
+      "evidence": "The expected ending words are clearly heard",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     },
     "da7b792119b60e97885df8e133e2ff221021f4616872b469aceabb755766dfc9": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "כִּֽי תִרְאֶה חֲמוֹר",
+      "evidence": "The expected beginning words are clearly heard",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     },
     "57abd99aac01cd6c0ace1f4c0b456bc045f1c135b395367fd95850da5baa4dd6": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "עָזֹב תַּעֲזֹב עִמּֽוֹ",
+      "evidence": "The expected ending words are clearly heard",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     }
   }
 }
