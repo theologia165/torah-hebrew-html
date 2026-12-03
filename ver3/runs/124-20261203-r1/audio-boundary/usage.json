@@ -111,7 +111,7 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.053645,
       "model": "gpt-audio-1.5",
@@ -122,6 +122,38 @@
         "0ed6c4be030f3d05139a914038dbd1b365e24c690f989d2cc63b17fbb1caedfc",
         "c0b5ae232b09c12993c9545c02d857841e7663545b203067672550c2721a2e2e",
         "549c6d56250c59d205a604e1704ada21e2afcabd8bb85f8a91ee3b0f97fb6b08"
+      ],
+      "http_status": 200,
+      "api_request_id": "req_6d6e49b32be5429ab5cbb3f7325c6cd5",
+      "usage": {
+        "prompt_tokens": 1000,
+        "completion_tokens": 425,
+        "total_tokens": 1425,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 763,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 425
+        }
+      },
+      "actual_usd": 0.0137415
+    },
+    {
+      "id": 5,
+      "status": "RESERVED",
+      "audio_seconds": 8.0,
+      "reserved_usd": 0.02588,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "d2d33471b69ae9464646a7cc918fe48eb4817b2aac3cdfab2bda5dbde27c26b8",
+        "491330e9ee7b96cd514726266d5b82feb2d879c44c776d8283743dd23b6877d4"
       ]
     }
   ],
@@ -253,31 +285,53 @@
       "suggested_cut_seconds": null
     },
     "b68d4adce287533375d7af09858aa998b8d3e045f7c8d35f526a735e8a02aca6": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְחַג הַקָּצִיר",
+      "evidence": "The clip starts clearly with וְחַג הַקָּצִיר matching the expected beginning.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "80dd6ac804ca394bb5fb7145686fea3adeba68ef5765a94f1e31ce8dcf67fcfc": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "מַעֲשֶׂיךָ מִן הַשָּׂדֶה",
+      "evidence": "The clip ends with מַעֲשֶׂיךָ מִן הַשָּׂדֶה as expected.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "f30f165ee6a2ecc0c8060ef5b4383fac07e222e320ffb2a364741262770f2dd4": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "שָׁלֹשׁ פְּעָמִים בַּשָּׁנָה",
+      "evidence": "The clip starts with שָׁלֹשׁ פְּעָמִים בַּשָּׁנָה as expected.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "0ed6c4be030f3d05139a914038dbd1b365e24c690f989d2cc63b17fbb1caedfc": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "פְּנֵי הָאָדֹן יְהוָֽה",
+      "evidence": "The clip ends with פְּנֵי הָאָדֹן יְהוָֽה as expected.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "c0b5ae232b09c12993c9545c02d857841e7663545b203067672550c2721a2e2e": {
+      "status": "PASS",
+      "heard": "לֹֽא תִזְבַּח עַל",
+      "evidence": "The clip starts with לֹֽא תִזְבַּח עַל as expected.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "549c6d56250c59d205a604e1704ada21e2afcabd8bb85f8a91ee3b0f97fb6b08": {
+      "status": "PASS",
+      "heard": "חַגִּי עַד בֹּֽקֶר",
+      "evidence": "The clip ends with חַגִּי עַד בֹּֽקֶר as expected.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "d2d33471b69ae9464646a7cc918fe48eb4817b2aac3cdfab2bda5dbde27c26b8": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     },
-    "549c6d56250c59d205a604e1704ada21e2afcabd8bb85f8a91ee3b0f97fb6b08": {
+    "491330e9ee7b96cd514726266d5b82feb2d879c44c776d8283743dd23b6877d4": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
