@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "125-20261204-r1",
+  "input_sha256": "e67685a8bb57ccf3ce8bdcc14eeedb29472a1801884970e91484dcf80fa5b633",
+  "manifest_sha256": "52a878f3d7df606cd960ea4a0d14fdd0117afe8cba859cd3121bf7beeb29f106",
+  "audio_sha256": {
+    "23:20": "585b1e325c2894dbdf0892d22ef096c781f26de96ccdf4b384a84360824f56df",
+    "23:21": "1d83531ae975445bc10e1e267cd79908d3d54e31d99e2e4f46c2f3e3feadea80",
+    "23:22": "fcdcd94505cb6271d49903e754a22ce5ed1029767ceb62072b6493f33f02514b",
+    "23:23": "1ec6b6845ac4a37bfc1db83ba8d77ae44a79e4bfed8e56180766cb655f5362d3",
+    "23:24": "5cc6212d01216b5dc11d5f32dba7ff1c351883c3baed2014ced4be995c4a7dea",
+    "23:25": "6f98edb975791c4fe6e3cc81b646c623134d58f5c1be450be15afe5b7428b7f9"
+  },
+  "status": "BOUNDARY_PASS",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-04T13:09:26Z",
+  "evidence": "全6節の冒頭・末尾各4秒、計12件について、期待語・heard・音響根拠と外側の節境界を全件照合した。全件に正しい開始・終端が確認され、前後節の混入や欠損を示す根拠はなく、problem_edgesとmissing_audio_refsは空。23:20/headと23:21/headでは期待3語中の開始2語が明瞭で、第三語が抜粋内側で切れることを外側の節冒頭欠損と読み替えない。その他10件は期待する外側の語と一致。2要求・合計48秒、保守的予約見積0.107475USDで上限内、API障害なし。追加詳査・切断点変更の根拠がないため詳査0回・修復0回でDELIVER_CURRENTを選ぶ。これは境界のみの判断で、全文の語順・中央部の脱落まで検品したとはせずfull_content_verified=falseを維持する。",
+  "decision_sha256": "8a288788e443a194e87641d6d4dc95129136894f84f2d6876b68386580bf7739",
+  "usage_sha256": "30b6561f9de9c580dd26099d70d85007eeb44ce6590e9bea310c42cf2dcdb83a",
+  "report_sha256": "45c67d9c84ef70a1b71d5ba146c2e7a453be74d898f81e0b8f5450bd7972c400",
+  "email_disclosure_required": false
+}
