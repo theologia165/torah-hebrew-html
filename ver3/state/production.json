@@ -12,49 +12,114 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "125",
-    "run_id": "125-20261204-r1",
-    "page_id": "42c8aa46-08ae-8142-9bfa-ec9ad2e7e2b3",
-    "page_url": "https://app.notion.com/p/125-23-20-25-42c8aa4608ae81429bfaec9ad2e7e2b3",
+    "sequence": "126",
+    "run_id": "126-20261205-r1",
+    "page_id": "42d8aa46-08ae-8150-8034-c05c1b35f79a",
+    "page_url": "https://app.notion.com/p/126-23-26-24-18-42d8aa4608ae81508034c05c1b35f79a",
     "status": "PASS",
-    "verse_count": 6,
-    "token_count": 80,
-    "reading_token_count": 80,
+    "verse_count": 26,
+    "token_count": 352,
+    "reading_token_count": 352,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a24134e7c88c44e",
-    "gmail_subject": "125｜出エジプト記23:20–25",
+    "gmail_message_id": "1a2465fc0c3d3df7",
+    "gmail_subject": "126｜出エジプト記23:26–24:18",
     "gmail_sent_verified": true,
-    "completed_at": "2026-12-04T13:18:59Z",
+    "completed_at": "2026-12-05T13:24:10Z",
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "audio_boundary": {
-      "status": "BOUNDARY_PASS",
+      "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
       "full_content_verified": false,
       "candidate_adopted": false,
       "repair_attempted": false,
-      "unresolved": [],
+      "unresolved": [
+        {
+          "edge": "24:1/head",
+          "status": "FAIL",
+          "reason": "The expected beginning וְאֶל מֹשֶׁה אָמַר is missing the initial וְאֶל"
+        },
+        {
+          "edge": "24:12/head",
+          "status": "FAIL",
+          "reason": "The beginning is clipped and does not start with expected words"
+        },
+        {
+          "edge": "24:13/tail",
+          "status": "FAIL",
+          "reason": "The final word האלקים is missing or clipped"
+        },
+        {
+          "edge": "24:14/head",
+          "status": "FAIL",
+          "reason": "The clip does not start with expected words and seems to begin mid-phrase"
+        },
+        {
+          "edge": "24:14/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:15/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:15/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:16/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:16/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:17/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:17/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:18/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "24:18/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        }
+      ],
       "workflow_notes": [],
-      "finalization_sha256": "ea7746fddc95b2e7fc08544b0931d738b7d077ecdf6783be281a0ca9ac7a94c6",
+      "finalization_sha256": "39a75d4b4ae99155c443ce52845b32ef84a939bfd725eb1defefcce54b64473d",
       "disclosed_in_email": true
     }
   },
   "mode": "ver3-production",
   "model_audio_default": false,
   "next_passage": {
-    "parasha": "Mishpatim",
-    "parasha_jp": "ミシュパティム",
-    "aliyah": 7,
+    "parasha": "Terumah",
+    "parasha_jp": "テルマ",
+    "aliyah": 1,
     "book": "Exodus",
-    "chapter": 23,
-    "end_chapter": 24,
-    "start_verse": 26,
-    "end_verse": 18,
-    "display": "ミシュパティム｜第7アリヤー｜出エジプト記23:26–24:18"
+    "chapter": 25,
+    "start_verse": 1,
+    "end_verse": 16,
+    "display": "テルマ｜第1アリヤー｜出エジプト記25:1–16"
   },
-  "next_sequence": "126",
+  "next_sequence": "127",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
