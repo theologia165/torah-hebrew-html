@@ -1,0 +1,83 @@
+{
+  "status": "CREATED",
+  "run_id": "126-20261205-r1",
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "24:1/head",
+        "status": "FAIL",
+        "reason": "The expected beginning וְאֶל מֹשֶׁה אָמַר is missing the initial וְאֶל"
+      },
+      {
+        "edge": "24:12/head",
+        "status": "FAIL",
+        "reason": "The beginning is clipped and does not start with expected words"
+      },
+      {
+        "edge": "24:13/tail",
+        "status": "FAIL",
+        "reason": "The final word האלקים is missing or clipped"
+      },
+      {
+        "edge": "24:14/head",
+        "status": "FAIL",
+        "reason": "The clip does not start with expected words and seems to begin mid-phrase"
+      },
+      {
+        "edge": "24:14/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:15/head",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:15/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:16/head",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:16/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:17/head",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:17/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:18/head",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "24:18/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "39a75d4b4ae99155c443ce52845b32ef84a939bfd725eb1defefcce54b64473d"
+  },
+  "page_id": "42d8aa46-08ae-8150-8034-c05c1b35f79a",
+  "page_url": "https://app.notion.com/p/126-23-26-24-18-42d8aa4608ae81508034c05c1b35f79a"
+}
