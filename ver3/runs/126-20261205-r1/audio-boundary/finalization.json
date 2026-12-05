@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "126-20261205-r1",
+  "input_sha256": "f17067f4f4eefcffeac7f34aa55a8255315bf862a662481237731568c3a8d7c6",
+  "manifest_sha256": "a33775fbb4b2b82817ced8c174a18f803d0bb931e11a1e658ea483f8b47c5768",
+  "audio_sha256": {
+    "23:26": "468fadc11b7cb13ab96b8594585876e1a74caebc07f4fd7afb6144ccd8ef160a",
+    "23:27": "87e441a7204649d061e0ecd0629c8bde1be6fcff4d83320cd8509bd7183f06d4",
+    "23:28": "0b40d12b9a4de67d7f6141fc8cef7f5c459a063b37a0b350ac771a9dbd1bfbe8",
+    "23:29": "54e14f9be8a3b6e45fa7661b977672843b78759a353b1e140eadc5ac5b1dd37c",
+    "23:30": "404ab2dcd7e955f67dc81fb965052591e8551cb11fe08aae31f43cf0431082f4",
+    "23:31": "516b957fa66fc1fa0a45b9f9c8d2455d6df2d002cb75000d0d20abb5a058dcfd",
+    "23:32": "9c64bad2f26ebb7812e7e5819bac9718130b180f720a289861537934ee7e8d74",
+    "23:33": "0d6b18a6189efa4ffe15be0a8bb9de615ba92634ead0720932ccc7f9ef0eba29",
+    "24:1": "39e630a7f052196f6f723ec224e942023802b6c9dbb75dc3a11f8643c019c7d6",
+    "24:2": "389f9ca0d47252664adae1b9f2d84c188e6366018bad90e6537b886269b3ad49",
+    "24:3": "2a969dbc1b537cfad4e821f010902764f9d4cca0f28d3f50347380dd81145320",
+    "24:4": "093031ce58c66663c18bd98c066b0c16b4292839ebe53b67f51f010f718ee9a8",
+    "24:5": "8dbb2de1f6319429de1c6e523de20a92bb839db4cf99b7957e0ffee098d726a5",
+    "24:6": "c8668cd5a090e05157cd83d47dd83d14f6b764946004e40746f415da3198b9c5",
+    "24:7": "87847c4b92913a217586ff6db844e6c1c6ec488f2a97e790636af1a1f61b791e",
+    "24:8": "90917d79a0169429d69808bf371e235ef832cec561de25c75824ae7171f0adeb",
+    "24:9": "17c1a5549eb19b2c428ed38ffa8c6993649ffd4fd152c2bcfb79f9217c2505ce",
+    "24:10": "4d39256280cb7279bfd74ac57469f4304720d4fafbbf1bf14ab066f8124d6b8c",
+    "24:11": "f723e7f3c3db25667960377d456284cd60cbc2aa92c946cf21d9c33edf6f0238",
+    "24:12": "14a0e7174dcceebc70a96e3977fc131b74e4d4806b9a79b5d3f11138ad59a70f",
+    "24:13": "af316ef042338bfd59502eeba02b6e6df7b45945e3027a9c954602b1f0e1d661",
+    "24:14": "1de19c5fbcfde92f66f38579e0e7c63002c228bacd8e00d5ee41e59f25f24200",
+    "24:15": "7a060a8520332e68d45adada829015792e5dcf413324b0798662b8e146692b75",
+    "24:16": "40f76861124a8c72d70577db34594c18a20ba67350e1bd30c1595ebcbf403f10",
+    "24:17": "60c38ed62ba3d381a9b0229b12628d5e4e3b00bd7367ac8bc3dbeda5cbab4c86",
+    "24:18": "119a56017edba969fdc46399124b292b3a767637b28b07718345321816c37b81"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "24:1/head",
+      "status": "FAIL",
+      "reason": "The expected beginning וְאֶל מֹשֶׁה אָמַר is missing the initial וְאֶל"
+    },
+    {
+      "edge": "24:12/head",
+      "status": "FAIL",
+      "reason": "The beginning is clipped and does not start with expected words"
+    },
+    {
+      "edge": "24:13/tail",
+      "status": "FAIL",
+      "reason": "The final word האלקים is missing or clipped"
+    },
+    {
+      "edge": "24:14/head",
+      "status": "FAIL",
+      "reason": "The clip does not start with expected words and seems to begin mid-phrase"
+    },
+    {
+      "edge": "24:14/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:15/head",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:15/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:16/head",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:16/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:17/head",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:17/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:18/head",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "24:18/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-05T13:14:25Z",
+  "evidence": "全26節の51観察（23:32は全体1件で冒頭・末尾を共に確認）を本文・聞こえた語・音響根拠と照合した。38件PASS。24:1/headは冒頭וְאֶל欠落疑い、24:12/headは冒頭の切れ疑い、24:13/tailはהָאֱלֹהִים欠落・切れ疑い、24:14/headは前節末語から始まる混入疑い。24:14/tailと24:15–18の各head/tail計9件はBOUNDARY_BUDGET_LIMITで未確認。7要求170.373878秒、保守的予約見積0.3800432048 USD／上限0.40 USD、実使用見積0.090696 USD。残り予約予算では6秒×2の詳査要求を賄えないため追加API要求を行わず、根拠ある修正秒数も未確定のまま推測修復しない。context=0、repair=0、候補採用なし、再生可能な現行全26節をDELIVER_CURRENT。13境界の未解決と予算到達、修復未完了、full_content_verified=falseをメールへ明記する。",
+  "decision_sha256": "7e2083b6733403e3c0b04eaa0ed6ddecb2c600bda0de872f4071433d02a004d9",
+  "usage_sha256": "538f5a9c388c3825147ca07b0cc5cb51741f71356ed44a7b936d907a5c8ecc77",
+  "report_sha256": "5d7826987a7eac4eabcd416e74c52fa0b66b913b96ee23c594c985c1b2d838ef",
+  "email_disclosure_required": true
+}
