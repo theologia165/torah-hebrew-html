@@ -219,7 +219,7 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.0538,
       "model": "gpt-audio-1.5",
@@ -230,7 +230,28 @@
         "6cf7f473fda8fa2c0ea292c1a105f8123f0eb6f80aea541a281b46f6b51ef79a",
         "689d0ceb3eb6336a3a04ea2a431106254b0ef34a2345c0e8ffb004780cf137a9",
         "18b8eac19b604ad6666da08348607dc963f3279a147a53ef2f3d41da67d461dd"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_ae4fe6481b2649f2bbf8f2e1438ff00d",
+      "usage": {
+        "prompt_tokens": 1037,
+        "completion_tokens": 250,
+        "total_tokens": 1287,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 800,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 250
+        }
+      },
+      "actual_usd": 0.012084
     }
   ],
   "cache": {
@@ -487,34 +508,91 @@
       "suggested_cut_seconds": null
     },
     "b36c694ee5b66597aee45783b247dea5eccc27fe56369c580bc69b6492419c6a": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "האלהים ויאכלו וישתו",
+      "evidence": "All expected ending words are clearly audible",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "b31d998ac40cea8dc2c1b72421413e84c860396930b7a337418848cb8a5f081e": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "...יהוה אלי...",
+      "evidence": "The beginning is clipped and does not start with expected words",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "729b1943df5b13c32ba51597dfc38ad26dddba640afcd990844267aa175530cc": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אשר כתבתי להורתם",
+      "evidence": "All expected ending words are clearly audible",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "6cf7f473fda8fa2c0ea292c1a105f8123f0eb6f80aea541a281b46f6b51ef79a": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "ויקם משה ויהושע",
+      "evidence": "All expected beginning words are clearly audible",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "689d0ceb3eb6336a3a04ea2a431106254b0ef34a2345c0e8ffb004780cf137a9": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "אל הר",
+      "evidence": "The final word האלקים is missing or clipped",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "18b8eac19b604ad6666da08348607dc963f3279a147a53ef2f3d41da67d461dd": {
+      "status": "FAIL",
+      "heard": "...האלהים",
+      "evidence": "The clip does not start with expected words and seems to begin mid-phrase",
+      "request_id": 7,
+      "suggested_cut_seconds": null
+    },
+    "83ac3ede635ed6f7c2dcec509a1f7699e0de633a1cee9c1b7cfc49a0e8b32bd8": {
       "status": "UNCERTAIN",
       "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "9aa00790dd08976c1a56062acd0310d20930cfb34e4f4989b1c3110ea730637e": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "c41503f2eb19fb3d49ec03b7804bf656e9efdbe6bfae55894f9ae382800e4b8d": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "bc856eb68f57b2d826320caa8aea66cf11c29f2d62b1b2efb5cfdf85d7918e2a": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "6e50043faf211779c8b65fb48fb7e381670ec736079106f1bf07ff73734d59a3": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "fb930098742e8546f11ad1a1e498b56ca6f87da12e294195ab256aae9c37b0d0": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "f9af8b481d6744f944d674e60752e02f3df8b5f6ca74c1f5af86a5ef56f0cba1": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "c6c80de527689235d3cae656036b6325e85dfd46b21b69de4e3e6b12eb5575de": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "ff7893d1cc081dfb84fd34fe99179ba47db0e87378cfd10e1a7f83e13c50607f": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
     }
   }
 }
