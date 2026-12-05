@@ -2,103 +2,21 @@
   "schema_version": "1.0-work-handoff",
   "run_id": "126-20261205-r1",
   "sequence": "126",
-  "phase": "EMAIL_AND_STATE",
-  "status": "WAITING_FOR_WORK",
-  "next_action": "SEND_SUCCESS_EMAIL_AND_ADVANCE_STATE",
+  "phase": "COMPLETE",
+  "status": "PASS",
+  "next_action": "NONE",
   "stage_spec": {
-    "path": "ver3/spec/email-delivery.md",
-    "sha256": "1028683e4c18db6da8cb52f70f7aa3b3c482b167ca33dc41019a73a6c1967907"
+    "path": "ver3/spec/work-entry.md",
+    "sha256": "bf08f3c980c4c79c597e6d1877d26578ae879fba6e800025298908dd1e6baa92"
   },
   "required_inputs": [
     "ver3/runs/126-20261205-r1/delivery.json",
-    "ver3/runs/126-20261205-r1/json2.json",
-    "ver3/runs/126-20261205-r1/cover-ready.json",
-    "ver3/runs/126-20261205-r1/audio-quality.json",
-    "ver3/runs/126-20261205-r1/audio-boundary/finalization.json",
-    "ver3/runs/126-20261205-r1/audio-boundary/usage.json"
-  ],
-  "expected_outputs": [
     "ver3/runs/126-20261205-r1/completion.json",
     "ver3/state/production.json"
   ],
+  "expected_outputs": [],
   "research_input_policy": "Use only this RUN json1.1 for research; never read an older RUN json2/json3, Notion page, image, or email as research input.",
   "details": {
-    "delivery_status": "PASS",
-    "page_url": "https://app.notion.com/p/126-23-26-24-18-42d8aa4608ae81508034c05c1b35f79a",
-    "missing_audio_refs": [],
-    "missing_html_refs": [],
-    "cover_status": "PASS",
-    "audio_quality_status": "CONTENT_REVIEW_PENDING",
-    "audio_content_verified": false,
-    "audio_boundary_status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
-    "audio_boundary_unresolved": [
-      {
-        "edge": "24:1/head",
-        "status": "FAIL",
-        "reason": "The expected beginning וְאֶל מֹשֶׁה אָמַר is missing the initial וְאֶל"
-      },
-      {
-        "edge": "24:12/head",
-        "status": "FAIL",
-        "reason": "The beginning is clipped and does not start with expected words"
-      },
-      {
-        "edge": "24:13/tail",
-        "status": "FAIL",
-        "reason": "The final word האלקים is missing or clipped"
-      },
-      {
-        "edge": "24:14/head",
-        "status": "FAIL",
-        "reason": "The clip does not start with expected words and seems to begin mid-phrase"
-      },
-      {
-        "edge": "24:14/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:15/head",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:15/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:16/head",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:16/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:17/head",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:17/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:18/head",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "24:18/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      }
-    ],
-    "audio_boundary_email_disclosure_required": true,
-    "completion_gate_reasons": []
+    "reason": "Delivery, Gmail Sent receipt, and production advancement are all verified."
   }
 }
