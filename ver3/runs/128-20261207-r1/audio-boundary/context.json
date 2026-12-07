@@ -1,0 +1,66 @@
+{
+  "run_id": "128-20261207-r1",
+  "input_sha256": "42d47fe94b39c196ef281646c8f8f59f596b91d5d7599e98b2599c59323960fd",
+  "manifest_sha256": "bae724cce106fd9b8087deda94fa03d71022923481c515c8daba7a73371e91b8",
+  "audio_sha256": {
+    "25:17": "c74ea20a0854ec31aca9c49b861af33cc0bf095b586d0fc6a259e68670d9a51a",
+    "25:18": "63543d837cdbafb7e8b0996217c9381ae5253ca07bada49e5acb1c663619d4b1",
+    "25:19": "a96802e1fb3dcb768285315e10babf9068f0eedbef00644a63169922f2106da1",
+    "25:20": "2485b0d84c17c2baf8edd35c2a4aeb7f643a3c6cff483bf783f7995aa373a944",
+    "25:21": "341a895e699ad94ba032d7f1704c65a2bd36a231c14c2768038daaea3b692734",
+    "25:22": "fedc52bc30ffa3602229be05bb91b7f85788ec0695ae8c0bdc554af275c1243d",
+    "25:23": "fe7ce00350d84f42835547c1eb910454ada6554cfc244b600281d3aa2471dbd8",
+    "25:24": "c0c2cf05bd7a609fad284258fc5f23a070e2f3a5fb29c0f0eab13ccb9ae0952b",
+    "25:25": "5da4f8a42351967f097a6a2e169eef92049c244043a5a67ea6e894e5ef11f8d8",
+    "25:26": "beda29dcf1c872afe250ccaee374df8a4b729a793d816d2f1e1af50832d4405c",
+    "25:27": "3ae86f5c2c8acca7462fc0c6400d29712111e4af913a4ab4a60f6f408ad8ffc9",
+    "25:28": "85834bd9eae5c6999a3faa684e1276fea44d6b21b311020821c566cafacc71d9",
+    "25:29": "d2c69edd21c432c2d624e69ce2d49a32e0e67cbf424ae9c3792c8aec8c027370",
+    "25:30": "3b9f8906daa99a09f65ef5eb984b369fec34cb6af4a16d99b1ba15bb0c9f9a0b"
+  },
+  "observations": [
+    {
+      "id": "25:21/head/context",
+      "ref": "25:21",
+      "side": "context",
+      "audio_sha256": "9161909fc6bc5595bcd06ce8f4c0be6e51a229e701211e5599189f237773dfbc",
+      "start": 71.067194,
+      "end": 83.067194,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 77.067194,
+      "expected": "וְנָתַתָּ אֶת הַכַּפֹּרֶת",
+      "other_edge": "יִהְיוּ פְּנֵי הַכְּרֻבִֽים",
+      "expected_order": "other_edge then expected",
+      "cache_key": "cbc4610219f086b2e4f8f47007262656ea0b094273bbdf1fdc9e1fa35775c90e",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְנָתַתָּ אֶת הַכַּפֹּרֶת",
+        "evidence": "Both 'פְּנֵי הַכְּרֻבִים' and 'וְנָתַתָּ אֶת הַכַּפֹּרֶת' are audible around the cut",
+        "request_id": 6,
+        "suggested_cut_seconds": null
+      }
+    },
+    {
+      "id": "25:28/tail/context",
+      "ref": "25:28",
+      "side": "context",
+      "audio_sha256": "9161909fc6bc5595bcd06ce8f4c0be6e51a229e701211e5599189f237773dfbc",
+      "start": 214.630411,
+      "end": 226.630411,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 220.630411,
+      "expected": "בָם אֶת הַשֻּׁלְחָֽן",
+      "other_edge": "וְעָשִׂיתָ קְּעָרֹתָיו וְכַפֹּתָיו",
+      "expected_order": "expected then other_edge",
+      "cache_key": "52a53f00527a4e0e56c394627c824cdab93ef28bcc7f50eb659aaa1fef76f377",
+      "observation": {
+        "status": "PASS",
+        "heard": "בָם אֶת הַשֻּׁלְחָן",
+        "evidence": "The ending 'בָם אֶת הַשֻּׁלְחָן' is clearly heard before the next verse begins",
+        "request_id": 6,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}

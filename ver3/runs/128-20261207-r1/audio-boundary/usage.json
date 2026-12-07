@@ -181,14 +181,35 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05181,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "cbc4610219f086b2e4f8f47007262656ea0b094273bbdf1fdc9e1fa35775c90e",
         "52a53f00527a4e0e56c394627c824cdab93ef28bcc7f50eb659aaa1fef76f377"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_e10844af37df463ebd81d38d92d3b9c0",
+      "usage": {
+        "prompt_tokens": 666,
+        "completion_tokens": 179,
+        "total_tokens": 845,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 240,
+          "text_tokens": 426,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 179
+        }
+      },
+      "actual_usd": 0.010535
     }
   ],
   "cache": {
@@ -389,14 +410,18 @@
       "suggested_cut_seconds": null
     },
     "cbc4610219f086b2e4f8f47007262656ea0b094273bbdf1fdc9e1fa35775c90e": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְנָתַתָּ אֶת הַכַּפֹּרֶת",
+      "evidence": "Both 'פְּנֵי הַכְּרֻבִים' and 'וְנָתַתָּ אֶת הַכַּפֹּרֶת' are audible around the cut",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "52a53f00527a4e0e56c394627c824cdab93ef28bcc7f50eb659aaa1fef76f377": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "בָם אֶת הַשֻּׁלְחָן",
+      "evidence": "The ending 'בָם אֶת הַשֻּׁלְחָן' is clearly heard before the next verse begins",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }
