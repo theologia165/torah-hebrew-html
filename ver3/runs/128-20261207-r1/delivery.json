@@ -1,0 +1,28 @@
+{
+  "status": "CREATED",
+  "run_id": "128-20261207-r1",
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "25:21/head",
+        "status": "FAIL",
+        "reason": "The clip does not contain the expected beginning וְנָתַתָּ אֶת הַכַּפֹּרֶת; the audio is unclear and does not match."
+      },
+      {
+        "edge": "25:28/tail",
+        "status": "FAIL",
+        "reason": "missing 'בָם' before 'אֶת הַשֻּׁלְחָֽן'"
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "30cfca2850d9cb2b7309aa9ffb9c08c3e119fcfcc7f72fef705cd6ae8c77f98b"
+  },
+  "page_id": "42f8aa46-08ae-8179-be99-ca8aa983ab4d",
+  "page_url": "https://app.notion.com/p/128-25-17-30-42f8aa4608ae8179be99ca8aa983ab4d"
+}
