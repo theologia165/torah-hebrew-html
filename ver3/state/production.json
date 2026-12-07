@@ -12,32 +12,44 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "127",
-    "run_id": "127-20261206-r1",
-    "page_id": "42e8aa46-08ae-8184-967f-de3e0f9b521c",
-    "page_url": "https://app.notion.com/p/127-25-1-16-42e8aa4608ae8184967fde3e0f9b521c",
+    "sequence": "128",
+    "run_id": "128-20261207-r1",
+    "page_id": "42f8aa46-08ae-8179-be99-ca8aa983ab4d",
+    "page_url": "https://app.notion.com/p/128-25-17-30-42f8aa4608ae8179be99ca8aa983ab4d",
     "status": "PASS",
-    "verse_count": 16,
-    "token_count": 151,
-    "reading_token_count": 151,
+    "verse_count": 14,
+    "token_count": 175,
+    "reading_token_count": 175,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a24b8767808fd55",
-    "gmail_subject": "127｜出エジプト記25:1–16",
+    "gmail_message_id": "1a250af6fd0c0acd",
+    "gmail_subject": "128｜出エジプト記25:17–30",
     "gmail_sent_verified": true,
-    "completed_at": "2026-12-06T13:25:24Z",
+    "completed_at": "2026-12-07T13:27:08.398Z",
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "audio_boundary": {
-      "status": "BOUNDARY_PASS",
+      "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
       "full_content_verified": false,
       "candidate_adopted": false,
       "repair_attempted": false,
-      "unresolved": [],
+      "unresolved": [
+        {
+          "edge": "25:21/head",
+          "status": "FAIL",
+          "reason": "The clip does not contain the expected beginning וְנָתַתָּ אֶת הַכַּפֹּרֶת; the audio is unclear and does not match."
+        },
+        {
+          "edge": "25:28/tail",
+          "status": "FAIL",
+          "reason": "missing 'בָם' before 'אֶת הַשֻּׁלְחָֽן'"
+        }
+      ],
       "workflow_notes": [],
-      "finalization_sha256": "e262844c078ad5726a4527bce2ad4a0871c831cd6d4de114432ddf825b70c4fc",
+      "email_disclosure_required": true,
+      "finalization_sha256": "30cfca2850d9cb2b7309aa9ffb9c08c3e119fcfcc7f72fef705cd6ae8c77f98b",
       "disclosed_in_email": true
     }
   },
@@ -46,14 +58,15 @@
   "next_passage": {
     "parasha": "Terumah",
     "parasha_jp": "テルマ",
-    "aliyah": 2,
+    "aliyah": 3,
     "book": "Exodus",
     "chapter": 25,
-    "start_verse": 17,
-    "end_verse": 30,
-    "display": "テルマ｜第2アリヤー｜出エジプト記25:17–30"
+    "end_chapter": 26,
+    "start_verse": 31,
+    "end_verse": 14,
+    "display": "テルマ｜第3アリヤー｜出エジプト記25:31–26:14"
   },
-  "next_sequence": "128",
+  "next_sequence": "129",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
