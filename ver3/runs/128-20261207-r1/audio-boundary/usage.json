@@ -111,7 +111,7 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.053875,
       "model": "gpt-audio-1.5",
@@ -122,6 +122,40 @@
         "d739c92921e39fe1368c54e58a41cbbfeffc45f285b4de9529bdf35c3923225c",
         "6f69bb8244109ab549fce4ca13a04221050c35285ec104a38971d711388352eb",
         "47b507fbf100c26b3085d99aae45713f79408c37ca7212529725ed9fe419554a"
+      ],
+      "http_status": 200,
+      "api_request_id": "req_6cc0462084634bc7afb4d460d7cea935",
+      "usage": {
+        "prompt_tokens": 1048,
+        "completion_tokens": 351,
+        "total_tokens": 1399,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 811,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 351
+        }
+      },
+      "actual_usd": 0.0131215
+    },
+    {
+      "id": 5,
+      "status": "RESERVED",
+      "audio_seconds": 16.0,
+      "reserved_usd": 0.03977,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "51ce7b2adabd88cd21d3cc28976178fd4ae59e3f72aa00a727c3d250b221166f",
+        "87b390c07abba53c11ea2a3177a956064198868d99bbfa9aeb1d056c6ba25d3f",
+        "636c58210a5ae16bcc1fdc7acac29457cea015b7384d2891f3fb20701cdf0509",
+        "77f464b3e78a8022ef2c7eac2ab3cb009d1c66248fe08b069b691d736d6e5db4"
       ]
     }
   ],
@@ -253,31 +287,63 @@
       "suggested_cut_seconds": null
     },
     "90df8f4490783bdbd5725f410444743bb9ed959134afdf37996362a87d879324": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְעָשִׂיתָ לּוֹ אַרְבַּע",
+      "evidence": "clear match to expected beginning",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "994a1e6de45af7361847276fd2504dfca8da6db56fae3ba7b86b2ece8219f0b0": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אֲשֶׁר לְאַרְבַּע רַגְלָֽיו",
+      "evidence": "ending words audible as expected",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "f03951564991c9b32f8bc0d4805072a24fbd2faa13102ccfb48a9605b4e837b3": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לְעֻמַּת הַמִּסְגֶּרֶת תִּהְיֶיןָ",
+      "evidence": "initial phrase matches expected",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "d739c92921e39fe1368c54e58a41cbbfeffc45f285b4de9529bdf35c3923225c": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לָשֵׂאת אֶת הַשֻּׁלְחָֽן",
+      "evidence": "final words match expected ending",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "6f69bb8244109ab549fce4ca13a04221050c35285ec104a38971d711388352eb": {
+      "status": "PASS",
+      "heard": "וְעָשִׂיתָ אֶת הַבַּדִּים",
+      "evidence": "beginning phrase clearly heard",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "47b507fbf100c26b3085d99aae45713f79408c37ca7212529725ed9fe419554a": {
+      "status": "FAIL",
+      "heard": "... אֶת הַשֻּׁלְחָֽן",
+      "evidence": "missing 'בָם' before 'אֶת הַשֻּׁלְחָֽן'",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "51ce7b2adabd88cd21d3cc28976178fd4ae59e3f72aa00a727c3d250b221166f": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     },
-    "47b507fbf100c26b3085d99aae45713f79408c37ca7212529725ed9fe419554a": {
+    "87b390c07abba53c11ea2a3177a956064198868d99bbfa9aeb1d056c6ba25d3f": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "636c58210a5ae16bcc1fdc7acac29457cea015b7384d2891f3fb20701cdf0509": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "77f464b3e78a8022ef2c7eac2ab3cb009d1c66248fe08b069b691d736d6e5db4": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
