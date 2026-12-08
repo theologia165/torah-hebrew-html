@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "129-20261208-r1",
+  "input_sha256": "cc9a0faa69439b8856be2b42ea7a31497dffd458530fb2b388d4afb8aec1ea8c",
+  "manifest_sha256": "69f60a91d75febc871a610facd23ce99849b2ab063a0a6fd9ae5085cce27ea70",
+  "audio_sha256": {
+    "25:31": "925a4400453430d2379c3bda935db0e2ac61ddf631c3bbc070aed7c5253ffe37",
+    "25:32": "9bbfc728bc39d2c385e04656637cb191ca355fabcd5f1da47866e652d1dc4f70",
+    "25:33": "e09b6ebb4efe490a971198cdbce1139a4da7c276b7020a0bda66f639984d4aa7",
+    "25:34": "34c0246110f9dab000ed12086027ed3ad6fa8d8f5a943db8b4b1b9b2321abed1",
+    "25:35": "f20a380110969a9b0e3b52c751df7c8f2888b380a8c02925a5bdbee7db83cc5c",
+    "25:36": "f1b8f1acd4ea7efc5fd7e046df1b79491ccff7d576a69349f1e85bffe793aa80",
+    "25:37": "60110c2448a5be4a673b219d9b35d9c5f6059f7e736b61aac81cb079016510bf",
+    "25:38": "d925c2a1090196bace80cbfd9b87fda52066a4588b2d8eff49fc5017d71a8cc2",
+    "25:39": "0a0a20af21a784fbe55f85ce78bdeaab67ceb4501595b2f1b65ecf1452ea82e1",
+    "25:40": "a6e95259f1ef79ac8167131fb07a10dad6abb346580e99025c8e1cdcd7b66ecc",
+    "26:1": "3263b25bc879221514002ec2665381f5101e81e9f3ff6bcdb8f9e275c8a6dca6",
+    "26:2": "d935283c20fca56cd31b461c48b4c1f6610c0da6b5c863aa76b82ea2e835bf49",
+    "26:3": "d0ca5a94d1cd9a15b787327705f3b1110999c726f688b014f14505372ba01ea1",
+    "26:4": "4bd8f8c993ea9241ee658cddbc5c8d59ded8151e76c91f237077108f5d1648f6",
+    "26:5": "b0fff55edc41d35e05a2070aec81b7a245aabae658df5982688ef09e9229afa4",
+    "26:6": "6cffe82ab7a8c26d145b1cd09bb0c7e1e4a04361eb1017e9f36e60ff542703dd",
+    "26:7": "e3093881301ef8ffd3f22da1ae9ad323328caddb6380fbf8524bc6f1d41d96e6",
+    "26:8": "d435f473810b63acb31da64c927ad4fe8b43b40dff1b39f82a2aab8a2c84725f",
+    "26:9": "196616713858b850d55ea4a7ae0d850eaf9160b1bdc02dd54ac502eeb9a0f7c7",
+    "26:10": "3a51df4d02ca4015630363904f4617de510ebb3c5660e4a066f4c11a623475f7",
+    "26:11": "1423a4b6443113dc572332092837cf2be5734acc63546eec9befcc4cca6d0ca3",
+    "26:12": "8b0e2fe33bdfc918c70d3c3bd2257790ef6e559a5f63d6a4c7b0ca4c26dd95b0",
+    "26:13": "f11d4f81629a2d6ba82d47808a60901bfad86da10395e01b9672a3f132bc5312",
+    "26:14": "56d707a283f682d42795b29ac065642fb4e12efed19480ef4150da743ed790e4"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "25:31/head",
+      "status": "UNCERTAIN",
+      "reason": "Only the first word וְעָשִׂיתָ is clearly audible; the rest is cut off."
+    },
+    {
+      "edge": "26:1/head",
+      "status": "FAIL",
+      "reason": "missing תַּעֲשֶׂה at the start"
+    },
+    {
+      "edge": "26:2/tail",
+      "status": "FAIL",
+      "reason": "extra word מִדָּה not in expected ending"
+    },
+    {
+      "edge": "26:4/head",
+      "status": "FAIL",
+      "reason": "Only the first word of the expected phrase is heard; the rest is missing."
+    },
+    {
+      "edge": "26:6/head",
+      "status": "FAIL",
+      "reason": "Only the first word of the expected phrase is heard; the rest is missing."
+    },
+    {
+      "edge": "26:8/head",
+      "status": "UNCERTAIN",
+      "reason": "Only the first word is clearly audible; rest is unclear"
+    },
+    {
+      "edge": "26:10/head",
+      "status": "UNCERTAIN",
+      "reason": "Only partial phrase heard; full expected phrase not fully audible"
+    },
+    {
+      "edge": "26:10/tail",
+      "status": "UNCERTAIN",
+      "reason": "Ending phrase partially heard but not complete"
+    },
+    {
+      "edge": "26:11/head",
+      "status": "UNCERTAIN",
+      "reason": "Only the first word of the expected phrase is audible"
+    },
+    {
+      "edge": "26:12/head",
+      "status": "UNCERTAIN",
+      "reason": "Partial phrase heard; full expected phrase not fully audible"
+    },
+    {
+      "edge": "26:12/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "26:13/head",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "26:13/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "26:14/head",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    },
+    {
+      "edge": "26:14/tail",
+      "status": "UNCERTAIN",
+      "reason": "BOUNDARY_BUDGET_LIMIT"
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-08T13:15:06.560Z",
+  "evidence": "全24節の47観察（25:38は短いため全体を一度）を全件照合。32PASSを維持。未解決15件を残す。25:31/head、26:1/head、26:4/head、26:6/head、26:8/head、26:10/head、26:11/head、26:12/headは冒頭の一部を聴取するが後続の期待語が4秒内で不十分な観察。抜粋内部の切断を原音欠落と断定できない。26:10/tailは期待末尾の一部未確認。26:2/tailのextra word מדהは当該節の実在する直前語であり別節混入の証拠ではないが初回reportは改変せず開示。26:12/tail、26:13/head・tail、26:14/head・tailはBOUNDARY_BUDGET_LIMITで未観察。保守見積合計0.380954684 USDで上限0.40の残余では1回の文脈詳査・再検品を収められず追加API要求を行わない。具体的な原音cut秒を確定できないため修復なし・候補なし。再生可能な現行音声を採用し、15件の節・位置・理由、予算上限、全節内容検品未実施をメールに報告する。",
+  "decision_sha256": "253413145c6c532254d965685d83f6c3e3d25dd6a8c01c52bae07fe41103f393",
+  "usage_sha256": "be18872e8f6b875488c57017dfd50dd345f0b81ebb95fd5621638ea79b93df67",
+  "report_sha256": "8c92f661e3dad37372058b8660331ad9dff9a799f0d6c875a2e04ac4b9e1bc2c",
+  "email_disclosure_required": true
+}
