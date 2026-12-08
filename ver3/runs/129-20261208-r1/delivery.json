@@ -1,0 +1,93 @@
+{
+  "status": "CREATED",
+  "run_id": "129-20261208-r1",
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "25:31/head",
+        "status": "UNCERTAIN",
+        "reason": "Only the first word וְעָשִׂיתָ is clearly audible; the rest is cut off."
+      },
+      {
+        "edge": "26:1/head",
+        "status": "FAIL",
+        "reason": "missing תַּעֲשֶׂה at the start"
+      },
+      {
+        "edge": "26:2/tail",
+        "status": "FAIL",
+        "reason": "extra word מִדָּה not in expected ending"
+      },
+      {
+        "edge": "26:4/head",
+        "status": "FAIL",
+        "reason": "Only the first word of the expected phrase is heard; the rest is missing."
+      },
+      {
+        "edge": "26:6/head",
+        "status": "FAIL",
+        "reason": "Only the first word of the expected phrase is heard; the rest is missing."
+      },
+      {
+        "edge": "26:8/head",
+        "status": "UNCERTAIN",
+        "reason": "Only the first word is clearly audible; rest is unclear"
+      },
+      {
+        "edge": "26:10/head",
+        "status": "UNCERTAIN",
+        "reason": "Only partial phrase heard; full expected phrase not fully audible"
+      },
+      {
+        "edge": "26:10/tail",
+        "status": "UNCERTAIN",
+        "reason": "Ending phrase partially heard but not complete"
+      },
+      {
+        "edge": "26:11/head",
+        "status": "UNCERTAIN",
+        "reason": "Only the first word of the expected phrase is audible"
+      },
+      {
+        "edge": "26:12/head",
+        "status": "UNCERTAIN",
+        "reason": "Partial phrase heard; full expected phrase not fully audible"
+      },
+      {
+        "edge": "26:12/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "26:13/head",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "26:13/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "26:14/head",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      },
+      {
+        "edge": "26:14/tail",
+        "status": "UNCERTAIN",
+        "reason": "BOUNDARY_BUDGET_LIMIT"
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "a524d8bde2edcdc8fad7f3eeeefd02eb0f424919056171a21e1b69eea3291c47"
+  },
+  "page_id": "4308aa46-08ae-81ab-a3a7-fa9a05b68c6a",
+  "page_url": "https://app.notion.com/p/129-25-31-26-14-4308aa4608ae81aba3a7fa9a05b68c6a"
+}
