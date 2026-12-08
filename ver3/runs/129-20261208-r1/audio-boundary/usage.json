@@ -219,7 +219,7 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.0538175,
       "model": "gpt-audio-1.5",
@@ -230,7 +230,28 @@
         "da9c59c54a55282cb2f715895ac1b49d6b1833530ab2acc2b7c8427b96a7dfd7",
         "f31c099bf84dd7078c98a7264e791cf129a2ef547a1a28695651cfbde4a05620",
         "dfc4f1003bbd8c006218c84b5026d880a863ec75d0eab2a6118cb40fa408b799"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_be1e754c35334cfa83f9ea42ebff7676",
+      "usage": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 312,
+        "total_tokens": 1351,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 802,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 312
+        }
+      },
+      "actual_usd": 0.012709
     }
   ],
   "cache": {
@@ -487,34 +508,71 @@
       "suggested_cut_seconds": null
     },
     "4021d59608dec826ccaacc6da64282ffaba5f8006da8e45272447bab8caad870": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "מוּל פְּנֵי הָאֹהֶל",
+      "evidence": "Clearly audible words match expected ending",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "5db8b86daf84f48c718c2aae0245ed6f3515663581c7e664a78d06b9a493dae6": {
       "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "heard": "וְעָשִׂיתָ חֲמִשִּׁים",
+      "evidence": "Only partial phrase heard; full expected phrase not fully audible",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "76e9cb82b0b76e5219d6dba8679bc41a83dab6ec52b46dba0eb83437fcf150db": {
       "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "heard": "הַיְרִיעָה הַחֹבֶרֶת",
+      "evidence": "Ending phrase partially heard but not complete",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "da9c59c54a55282cb2f715895ac1b49d6b1833530ab2acc2b7c8427b96a7dfd7": {
       "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "heard": "וְעָשִׂיתָ",
+      "evidence": "Only the first word of the expected phrase is audible",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "f31c099bf84dd7078c98a7264e791cf129a2ef547a1a28695651cfbde4a05620": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "הָאֹהֶל וְהָיָה אֶחָד",
+      "evidence": "Ending words clearly match expected",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "dfc4f1003bbd8c006218c84b5026d880a863ec75d0eab2a6118cb40fa408b799": {
       "status": "UNCERTAIN",
+      "heard": "וְסֶרַח הָעֹדֵף",
+      "evidence": "Partial phrase heard; full expected phrase not fully audible",
+      "request_id": 7,
+      "suggested_cut_seconds": null
+    },
+    "bd00ea37c7c55276a950d5eff6c66db2fccbfbbd6aef2b3f9ff4359beaad48fe": {
+      "status": "UNCERTAIN",
       "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "d73b883d4b04fadbacb2082a24f1d3d439ba47647df34dd95b9413d53de0b7e9": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "f9ced14d379719a7c42f78e42c324e23cf6fb6d4ddc5864a2ee7ac0d6277b2a6": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "733cc7da90879ef6184d743adb1023d49eb4738736bf95811e37c9aaecd7d1ed": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "d916bd5ed93c31e3c9ca87b95bd98127dca3a799b6b4906c915a1c33cd158faf": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
     }
   }
 }
