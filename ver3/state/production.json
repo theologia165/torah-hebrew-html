@@ -12,21 +12,21 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "128",
-    "run_id": "128-20261207-r1",
-    "page_id": "42f8aa46-08ae-8179-be99-ca8aa983ab4d",
-    "page_url": "https://app.notion.com/p/128-25-17-30-42f8aa4608ae8179be99ca8aa983ab4d",
+    "sequence": "129",
+    "run_id": "129-20261208-r1",
+    "page_id": "4308aa46-08ae-81ab-a3a7-fa9a05b68c6a",
+    "page_url": "https://app.notion.com/p/129-25-31-26-14-4308aa4608ae81aba3a7fa9a05b68c6a",
     "status": "PASS",
-    "verse_count": 14,
-    "token_count": 175,
-    "reading_token_count": 175,
+    "verse_count": 24,
+    "token_count": 315,
+    "reading_token_count": 315,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a250af6fd0c0acd",
-    "gmail_subject": "128｜出エジプト記25:17–30",
+    "gmail_message_id": "1a255d3509575771",
+    "gmail_subject": "129｜出エジプト記25:31–26:14",
     "gmail_sent_verified": true,
-    "completed_at": "2026-12-07T13:27:08.398Z",
+    "completed_at": "2026-12-08T13:24:28.203Z",
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "audio_boundary": {
@@ -37,19 +37,84 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "25:21/head",
-          "status": "FAIL",
-          "reason": "The clip does not contain the expected beginning וְנָתַתָּ אֶת הַכַּפֹּרֶת; the audio is unclear and does not match."
+          "edge": "25:31/head",
+          "status": "UNCERTAIN",
+          "reason": "Only the first word וְעָשִׂיתָ is clearly audible; the rest is cut off."
         },
         {
-          "edge": "25:28/tail",
+          "edge": "26:1/head",
           "status": "FAIL",
-          "reason": "missing 'בָם' before 'אֶת הַשֻּׁלְחָֽן'"
+          "reason": "missing תַּעֲשֶׂה at the start"
+        },
+        {
+          "edge": "26:2/tail",
+          "status": "FAIL",
+          "reason": "extra word מִדָּה not in expected ending"
+        },
+        {
+          "edge": "26:4/head",
+          "status": "FAIL",
+          "reason": "Only the first word of the expected phrase is heard; the rest is missing."
+        },
+        {
+          "edge": "26:6/head",
+          "status": "FAIL",
+          "reason": "Only the first word of the expected phrase is heard; the rest is missing."
+        },
+        {
+          "edge": "26:8/head",
+          "status": "UNCERTAIN",
+          "reason": "Only the first word is clearly audible; rest is unclear"
+        },
+        {
+          "edge": "26:10/head",
+          "status": "UNCERTAIN",
+          "reason": "Only partial phrase heard; full expected phrase not fully audible"
+        },
+        {
+          "edge": "26:10/tail",
+          "status": "UNCERTAIN",
+          "reason": "Ending phrase partially heard but not complete"
+        },
+        {
+          "edge": "26:11/head",
+          "status": "UNCERTAIN",
+          "reason": "Only the first word of the expected phrase is audible"
+        },
+        {
+          "edge": "26:12/head",
+          "status": "UNCERTAIN",
+          "reason": "Partial phrase heard; full expected phrase not fully audible"
+        },
+        {
+          "edge": "26:12/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "26:13/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "26:13/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "26:14/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "26:14/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "30cfca2850d9cb2b7309aa9ffb9c08c3e119fcfcc7f72fef705cd6ae8c77f98b",
+      "finalization_sha256": "a524d8bde2edcdc8fad7f3eeeefd02eb0f424919056171a21e1b69eea3291c47",
       "disclosed_in_email": true
     }
   },
@@ -58,15 +123,14 @@
   "next_passage": {
     "parasha": "Terumah",
     "parasha_jp": "テルマ",
-    "aliyah": 3,
+    "aliyah": 4,
     "book": "Exodus",
-    "chapter": 25,
-    "end_chapter": 26,
-    "start_verse": 31,
-    "end_verse": 14,
-    "display": "テルマ｜第3アリヤー｜出エジプト記25:31–26:14"
+    "chapter": 26,
+    "start_verse": 15,
+    "end_verse": 30,
+    "display": "テルマ｜第4アリヤー｜出エジプト記26:15–30"
   },
-  "next_sequence": "129",
+  "next_sequence": "130",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
