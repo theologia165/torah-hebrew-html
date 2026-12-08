@@ -2,113 +2,21 @@
   "schema_version": "1.0-work-handoff",
   "run_id": "129-20261208-r1",
   "sequence": "129",
-  "phase": "EMAIL_AND_STATE",
-  "status": "WAITING_FOR_WORK",
-  "next_action": "SEND_SUCCESS_EMAIL_AND_ADVANCE_STATE",
+  "phase": "COMPLETE",
+  "status": "PASS",
+  "next_action": "NONE",
   "stage_spec": {
-    "path": "ver3/spec/email-delivery.md",
-    "sha256": "1028683e4c18db6da8cb52f70f7aa3b3c482b167ca33dc41019a73a6c1967907"
+    "path": "ver3/spec/work-entry.md",
+    "sha256": "bf08f3c980c4c79c597e6d1877d26578ae879fba6e800025298908dd1e6baa92"
   },
   "required_inputs": [
     "ver3/runs/129-20261208-r1/delivery.json",
-    "ver3/runs/129-20261208-r1/json2.json",
-    "ver3/runs/129-20261208-r1/cover-ready.json",
-    "ver3/runs/129-20261208-r1/audio-quality.json",
-    "ver3/runs/129-20261208-r1/audio-boundary/finalization.json",
-    "ver3/runs/129-20261208-r1/audio-boundary/usage.json"
-  ],
-  "expected_outputs": [
     "ver3/runs/129-20261208-r1/completion.json",
     "ver3/state/production.json"
   ],
+  "expected_outputs": [],
   "research_input_policy": "Use only this RUN json1.1 for research; never read an older RUN json2/json3, Notion page, image, or email as research input.",
   "details": {
-    "delivery_status": "PASS",
-    "page_url": "https://app.notion.com/p/129-25-31-26-14-4308aa4608ae81aba3a7fa9a05b68c6a",
-    "missing_audio_refs": [],
-    "missing_html_refs": [],
-    "cover_status": "PASS",
-    "audio_quality_status": "CONTENT_REVIEW_PENDING",
-    "audio_content_verified": false,
-    "audio_boundary_status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
-    "audio_boundary_unresolved": [
-      {
-        "edge": "25:31/head",
-        "status": "UNCERTAIN",
-        "reason": "Only the first word וְעָשִׂיתָ is clearly audible; the rest is cut off."
-      },
-      {
-        "edge": "26:1/head",
-        "status": "FAIL",
-        "reason": "missing תַּעֲשֶׂה at the start"
-      },
-      {
-        "edge": "26:2/tail",
-        "status": "FAIL",
-        "reason": "extra word מִדָּה not in expected ending"
-      },
-      {
-        "edge": "26:4/head",
-        "status": "FAIL",
-        "reason": "Only the first word of the expected phrase is heard; the rest is missing."
-      },
-      {
-        "edge": "26:6/head",
-        "status": "FAIL",
-        "reason": "Only the first word of the expected phrase is heard; the rest is missing."
-      },
-      {
-        "edge": "26:8/head",
-        "status": "UNCERTAIN",
-        "reason": "Only the first word is clearly audible; rest is unclear"
-      },
-      {
-        "edge": "26:10/head",
-        "status": "UNCERTAIN",
-        "reason": "Only partial phrase heard; full expected phrase not fully audible"
-      },
-      {
-        "edge": "26:10/tail",
-        "status": "UNCERTAIN",
-        "reason": "Ending phrase partially heard but not complete"
-      },
-      {
-        "edge": "26:11/head",
-        "status": "UNCERTAIN",
-        "reason": "Only the first word of the expected phrase is audible"
-      },
-      {
-        "edge": "26:12/head",
-        "status": "UNCERTAIN",
-        "reason": "Partial phrase heard; full expected phrase not fully audible"
-      },
-      {
-        "edge": "26:12/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "26:13/head",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "26:13/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "26:14/head",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      },
-      {
-        "edge": "26:14/tail",
-        "status": "UNCERTAIN",
-        "reason": "BOUNDARY_BUDGET_LIMIT"
-      }
-    ],
-    "audio_boundary_email_disclosure_required": true,
-    "completion_gate_reasons": []
+    "reason": "Delivery, Gmail Sent receipt, and production advancement are all verified."
   }
 }
