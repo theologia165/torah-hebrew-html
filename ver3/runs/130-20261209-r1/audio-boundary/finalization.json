@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "130-20261209-r1",
+  "input_sha256": "e5f81103366a445275d21325d7402e1456b8674c184f6cccc5fe974d7999eb44",
+  "manifest_sha256": "e4947d4f7a12b0e270389c2dff8826504a7c7b7b3dcae21c6e5633f72dd57101",
+  "audio_sha256": {
+    "26:15": "1433d55c18150478f35df0ba817cabc0929b6a744d22aac346439ccdc78752ca",
+    "26:16": "7024910d2dacec58a7fb7ba7ab78195d45ab946b49f54dbfb86ad3598835c9b6",
+    "26:17": "8b17b525062d0d6ec5e1e5c2bca68e9b92bb0bd50cb4257f1008d288d8ca8894",
+    "26:18": "31b1bd8cae6ffbf9c33bfe0a21afd827e376c958eb92cc2be8069a45f59329c7",
+    "26:19": "6e47d2cef49b5465bfb8a44a6d0f4be903bf3a2d4ff56328c3779b0e0b7c207c",
+    "26:20": "80457fa46ff3f8c225703d371c211ec11bb8c09304b59f178104ed78af5a1ef7",
+    "26:21": "aa8042da83f25ce4e93976c402d2127f328c0957d3656608da00fa4b3cbbc47f",
+    "26:22": "d4a3e0091867b4e970e2f3477e70d8664812ee3fb8442b0f4155e003ea38da29",
+    "26:23": "6c3acf3637ea6546148317b58f81efd5ce51ac2913e19c6f82936ab23d8cafb8",
+    "26:24": "d686982b228750977c571cd894f1ac323235a400dbfede51286e58fc9947eca2",
+    "26:25": "ab590b9c65bbd8154b3678085e6b502873b6e190839bcca9ba0133a3a3eb2362",
+    "26:26": "ecc57e59728810c6e34fa591cbeec504e135d742a1c558c4295048d066330328",
+    "26:27": "f1f3e5d23559759f821f7fdef01ac59e4f6bb02d7c4b2db1ea7909036ed87b47",
+    "26:28": "f3b02e21946b3bd7f53bf77fdaf3785bf6c989d1fa2d0e57f56f3b6b57bd2a8a",
+    "26:29": "12c0311afc2fa447deea2d190f3a06d35e217d0af749f37bc406d2a62385d914",
+    "26:30": "7a330734331a1e18214d009b3a9d34537c49d091ce2cdac20662d5566bcde5e5"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "26:30/tail",
+      "status": "FAIL",
+      "reason": "The start of the expected phrase 'אֲשֶׁר הָרְאֵיתָ' is missing; only 'בָּהָר' is heard."
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-09T13:20:54.009Z",
+  "evidence": "全16節32端の観察を照合。31端の外側境界は期待する開始/終了語と一致。26:30/tail初回FAILは4秒内側の先行語不足のみ。一度の詳査で原音262.0685–268.0685秒にאֲשֶׁר הָרְאֵיתָ בָּהָרが切断位置まで明瞭に聞こえるとの観察PASSを確認し、外側切断の修復根拠はないと判断した。現音声を維持し修復0回。初回reportのFAILは書換えず、finalizationの未解決表示が残る場合は初回理由と詳査PASSを併記してメール開示する。7要求134秒、保守見積0.3176475USD。境界のみの判断で全内容検証を主張しない。",
+  "decision_sha256": "12aa692af5953cad1092d5a6e3b34e23555804e644c18b9d5f95f26fb5163d0c",
+  "usage_sha256": "0a5e39e2dfbe2466a7c8c3970354afe921caca0b8ad0354e75cd6a6186de90dd",
+  "report_sha256": "a4518f61b569466b321ee9b896bcbcfccdf130f6ec0d1495ed9e3fe894787539",
+  "email_disclosure_required": true
+}
