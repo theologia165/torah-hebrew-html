@@ -12,21 +12,21 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "129",
-    "run_id": "129-20261208-r1",
-    "page_id": "4308aa46-08ae-81ab-a3a7-fa9a05b68c6a",
-    "page_url": "https://app.notion.com/p/129-25-31-26-14-4308aa4608ae81aba3a7fa9a05b68c6a",
+    "sequence": "130",
+    "run_id": "130-20261209-r1",
+    "page_id": "4318aa46-08ae-81f3-b3c0-e9789b588921",
+    "page_url": "https://app.notion.com/p/130-26-15-30-4318aa4608ae81f3b3c0e9789b588921",
     "status": "PASS",
-    "verse_count": 24,
-    "token_count": 315,
-    "reading_token_count": 315,
+    "verse_count": 16,
+    "token_count": 179,
+    "reading_token_count": 179,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a255d3509575771",
-    "gmail_subject": "129｜出エジプト記25:31–26:14",
+    "gmail_message_id": "1a25b010e2d94d1b",
+    "gmail_subject": "130｜出エジプト記26:15–30",
     "gmail_sent_verified": true,
-    "completed_at": "2026-12-08T13:24:28.203Z",
+    "completed_at": "2026-12-09T13:32:36.619Z",
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "audio_boundary": {
@@ -37,84 +37,14 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "25:31/head",
-          "status": "UNCERTAIN",
-          "reason": "Only the first word וְעָשִׂיתָ is clearly audible; the rest is cut off."
-        },
-        {
-          "edge": "26:1/head",
+          "edge": "26:30/tail",
           "status": "FAIL",
-          "reason": "missing תַּעֲשֶׂה at the start"
-        },
-        {
-          "edge": "26:2/tail",
-          "status": "FAIL",
-          "reason": "extra word מִדָּה not in expected ending"
-        },
-        {
-          "edge": "26:4/head",
-          "status": "FAIL",
-          "reason": "Only the first word of the expected phrase is heard; the rest is missing."
-        },
-        {
-          "edge": "26:6/head",
-          "status": "FAIL",
-          "reason": "Only the first word of the expected phrase is heard; the rest is missing."
-        },
-        {
-          "edge": "26:8/head",
-          "status": "UNCERTAIN",
-          "reason": "Only the first word is clearly audible; rest is unclear"
-        },
-        {
-          "edge": "26:10/head",
-          "status": "UNCERTAIN",
-          "reason": "Only partial phrase heard; full expected phrase not fully audible"
-        },
-        {
-          "edge": "26:10/tail",
-          "status": "UNCERTAIN",
-          "reason": "Ending phrase partially heard but not complete"
-        },
-        {
-          "edge": "26:11/head",
-          "status": "UNCERTAIN",
-          "reason": "Only the first word of the expected phrase is audible"
-        },
-        {
-          "edge": "26:12/head",
-          "status": "UNCERTAIN",
-          "reason": "Partial phrase heard; full expected phrase not fully audible"
-        },
-        {
-          "edge": "26:12/tail",
-          "status": "UNCERTAIN",
-          "reason": "BOUNDARY_BUDGET_LIMIT"
-        },
-        {
-          "edge": "26:13/head",
-          "status": "UNCERTAIN",
-          "reason": "BOUNDARY_BUDGET_LIMIT"
-        },
-        {
-          "edge": "26:13/tail",
-          "status": "UNCERTAIN",
-          "reason": "BOUNDARY_BUDGET_LIMIT"
-        },
-        {
-          "edge": "26:14/head",
-          "status": "UNCERTAIN",
-          "reason": "BOUNDARY_BUDGET_LIMIT"
-        },
-        {
-          "edge": "26:14/tail",
-          "status": "UNCERTAIN",
-          "reason": "BOUNDARY_BUDGET_LIMIT"
+          "reason": "The start of the expected phrase 'אֲשֶׁר הָרְאֵיתָ' is missing; only 'בָּהָר' is heard."
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "a524d8bde2edcdc8fad7f3eeeefd02eb0f424919056171a21e1b69eea3291c47",
+      "finalization_sha256": "fbcfd976035044b0a3ea5c7199f114034710868cd0aecd19eb27039325a08214",
       "disclosed_in_email": true
     }
   },
@@ -123,14 +53,14 @@
   "next_passage": {
     "parasha": "Terumah",
     "parasha_jp": "テルマ",
-    "aliyah": 4,
+    "aliyah": 5,
     "book": "Exodus",
     "chapter": 26,
-    "start_verse": 15,
-    "end_verse": 30,
-    "display": "テルマ｜第4アリヤー｜出エジプト記26:15–30"
+    "start_verse": 31,
+    "end_verse": 37,
+    "display": "テルマ｜第5アリヤー｜出エジプト記26:31–37"
   },
-  "next_sequence": "130",
+  "next_sequence": "131",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,

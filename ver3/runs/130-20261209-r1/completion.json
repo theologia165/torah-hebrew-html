@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0-work-completion",
+  "run_id": "130-20261209-r1",
+  "sequence": "130",
+  "delivery_status": "PASS",
+  "page_id": "4318aa46-08ae-81f3-b3c0-e9789b588921",
+  "page_url": "https://app.notion.com/p/130-26-15-30-4318aa4608ae81f3b3c0e9789b588921",
+  "gmail": {
+    "message_id": "1a25b010e2d94d1b",
+    "subject": "130｜出エジプト記26:15–30",
+    "sent_verified": true
+  },
+  "completed_at": "2026-12-09T13:32:36.619Z",
+  "WORK_JSON2_QUALITY": "PASS",
+  "verse_count": 16,
+  "token_count": 179,
+  "reading_token_count": 179,
+  "cover_status": "PASS",
+  "audio_quality_status": "CONTENT_REVIEW_PENDING",
+  "audio_content_verified": false,
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "26:30/tail",
+        "status": "FAIL",
+        "reason": "The start of the expected phrase 'אֲשֶׁר הָרְאֵיתָ' is missing; only 'בָּהָר' is heard."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "fbcfd976035044b0a3ea5c7199f114034710868cd0aecd19eb27039325a08214",
+    "disclosed_in_email": true
+  },
+  "readback": {
+    "notion_text": "PASS: all 16 translations and commentaries, 32 sections, 4 chunks, 4 aliyah notes, summary and conclusion match",
+    "html_count": 16,
+    "audio_count": 16,
+    "cover_sha256": "abe15946d5a85d2e882fef9515e136f4ae807cd42e168e175854e488f8feeba6",
+    "cover_size": [
+      1200,
+      630
+    ],
+    "cover_bytes": 362118,
+    "gmail_html_body_matches": true,
+    "gmail_attachment_filename": "cover.jpg",
+    "gmail_attachment_bytes": 362118
+  }
+}
