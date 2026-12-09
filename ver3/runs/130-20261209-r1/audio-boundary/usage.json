@@ -215,13 +215,34 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 6.0,
       "reserved_usd": 0.0222425,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "579f6f8d239e149367c42203755bffbf5c533a392cabc3af476534f4b4a4d6f2"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_881f1ca21363453db36cd898e5314c13",
+      "usage": {
+        "prompt_tokens": 357,
+        "completion_tokens": 86,
+        "total_tokens": 443,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 60,
+          "text_tokens": 297,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 86
+        }
+      },
+      "actual_usd": 0.0035225
     }
   ],
   "cache": {
@@ -450,9 +471,11 @@
       "suggested_cut_seconds": null
     },
     "579f6f8d239e149367c42203755bffbf5c533a392cabc3af476534f4b4a4d6f2": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אֲשֶׁר הָרְאֵיתָ בָּהָר",
+      "evidence": "The ending words אֲשֶׁר הָרְאֵיתָ בָּהָר are clearly audible at the cut point.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }
