@@ -212,6 +212,16 @@
         }
       },
       "actual_usd": 0.004853
+    },
+    {
+      "id": 7,
+      "status": "RESERVED",
+      "audio_seconds": 6.0,
+      "reserved_usd": 0.0222425,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "579f6f8d239e149367c42203755bffbf5c533a392cabc3af476534f4b4a4d6f2"
+      ]
     }
   ],
   "cache": {
@@ -438,6 +448,11 @@
       "evidence": "The start of the expected phrase 'אֲשֶׁר הָרְאֵיתָ' is missing; only 'בָּהָר' is heard.",
       "request_id": 6,
       "suggested_cut_seconds": null
+    },
+    "579f6f8d239e149367c42203755bffbf5c533a392cabc3af476534f4b4a4d6f2": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
