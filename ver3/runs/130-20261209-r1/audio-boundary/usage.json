@@ -183,14 +183,35 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 8.0,
       "reserved_usd": 0.02589,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "840d4e3e027d3b254ffdc4c89435d201aefefe45f548c3d488632d48e9d01ba2",
         "639571d8326ee71963d453a2f62a4ca76828744d5b2cce5f27a810cdadf43570"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_8c0992b721ab44fe919cf84471785fea",
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 137,
+        "total_tokens": 598,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 79,
+          "text_tokens": 382,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 137
+        }
+      },
+      "actual_usd": 0.004853
     }
   ],
   "cache": {
@@ -405,14 +426,18 @@
       "suggested_cut_seconds": null
     },
     "840d4e3e027d3b254ffdc4c89435d201aefefe45f548c3d488632d48e9d01ba2": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וַהֲקֵמֹתָ אֶת הַמִּשְׁכָּן",
+      "evidence": "The beginning words match the expected phrase clearly without clipping.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "639571d8326ee71963d453a2f62a4ca76828744d5b2cce5f27a810cdadf43570": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "בָּהָר",
+      "evidence": "The start of the expected phrase 'אֲשֶׁר הָרְאֵיתָ' is missing; only 'בָּהָר' is heard.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }
