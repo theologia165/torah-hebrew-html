@@ -75,14 +75,35 @@
     },
     {
       "id": 3,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 8.0,
       "reserved_usd": 0.02593,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "cbc01b0b48efe04bd9a1a0c59c13c051c02c2b3469f5aca557ca3149cf2927bf",
         "bd2bb8687dc3731b1529220d16ff72329b6578fdd7dea4cc1febbad645eaf287"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_3a8e5b31a85b47a0ae4f9f61d49b88ac",
+      "usage": {
+        "prompt_tokens": 473,
+        "completion_tokens": 108,
+        "total_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 79,
+          "text_tokens": 394,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 108
+        }
+      },
+      "actual_usd": 0.004593
     }
   ],
   "cache": {
@@ -171,14 +192,18 @@
       "suggested_cut_seconds": null
     },
     "cbc01b0b48efe04bd9a1a0c59c13c051c02c2b3469f5aca557ca3149cf2927bf": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְעָשִׂיתָ לַמָּסָךְ",
+      "evidence": "clear articulation of the beginning words",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     },
     "bd2bb8687dc3731b1529220d16ff72329b6578fdd7dea4cc1febbad645eaf287": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "נְחֹֽשֶׁת",
+      "evidence": "ending word נְחֹֽשֶׁת is clearly audible",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     }
   }
 }
