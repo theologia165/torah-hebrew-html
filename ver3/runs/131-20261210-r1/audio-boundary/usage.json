@@ -39,7 +39,7 @@
     },
     {
       "id": 2,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05377,
       "model": "gpt-audio-1.5",
@@ -50,6 +50,38 @@
         "5d833235c42eee8e7eaf05ac132a0a1ae6b27512a5bc79c8bfb741c74df22e01",
         "d83e11e9782d988a7b298fb5f79010eb9b1c209dc5a6a8077ed9034cdc5677c2",
         "775cd0303e7e9d341a183ea0f8ef54b35a9e18e9973f7a4dd36db938a6948d7c"
+      ],
+      "http_status": 200,
+      "api_request_id": "req_c6cae254649c45149edb4eba3ad5f34c",
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 337,
+        "total_tokens": 1383,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 809,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 337
+        }
+      },
+      "actual_usd": 0.0129765
+    },
+    {
+      "id": 3,
+      "status": "RESERVED",
+      "audio_seconds": 8.0,
+      "reserved_usd": 0.02593,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "cbc01b0b48efe04bd9a1a0c59c13c051c02c2b3469f5aca557ca3149cf2927bf",
+        "bd2bb8687dc3731b1529220d16ff72329b6578fdd7dea4cc1febbad645eaf287"
       ]
     }
   ],
@@ -97,31 +129,53 @@
       "suggested_cut_seconds": null
     },
     "a04de800cbbc73b79486b695896a67696bbbf891ed3b8a21dd65e32494fc6dad": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְנָתַתָּ אֶת הַכַּפֹּרֶת",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     },
     "dde3061fa17bb967a1c2fc01a6bf5c8038986c4628b510d7f47c1b9289158b94": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "בְּקֹדֶשׁ הַקֳּדָשִׁים",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     },
     "3c0a1bf9b8e990b7ef557155642b0f45ddf62823eebd9ffcf840c65005e812cf": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְשַׂמְתָּ אֶת הַשֻּׁלְחָן",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     },
     "5d833235c42eee8e7eaf05ac132a0a1ae6b27512a5bc79c8bfb741c74df22e01": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "עַל צֶלַע צָפוֹן",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     },
     "d83e11e9782d988a7b298fb5f79010eb9b1c209dc5a6a8077ed9034cdc5677c2": {
+      "status": "PASS",
+      "heard": "וְעָשִׂיתָ מָסָךְ לְפֶתַח",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
+    },
+    "775cd0303e7e9d341a183ea0f8ef54b35a9e18e9973f7a4dd36db938a6948d7c": {
+      "status": "PASS",
+      "heard": "מָשְׁזָר מַעֲשֵׂה רֹקֵם",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
+    },
+    "cbc01b0b48efe04bd9a1a0c59c13c051c02c2b3469f5aca557ca3149cf2927bf": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     },
-    "775cd0303e7e9d341a183ea0f8ef54b35a9e18e9973f7a4dd36db938a6948d7c": {
+    "bd2bb8687dc3731b1529220d16ff72329b6578fdd7dea4cc1febbad645eaf287": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
