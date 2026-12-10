@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "131-20261210-r1",
+  "input_sha256": "247e4dc462f7736f93d1702680b1b9123832057501cef37f89b781d32da57f52",
+  "manifest_sha256": "77253c02f164edb784dac4a9a50ce779c62403c6e54984dacd73d154e67351e6",
+  "audio_sha256": {
+    "26:31": "4027477cdf35c35e200dcd410aa6d5da50201bb7d6de25598c3f8b5426f44b6f",
+    "26:32": "81ddac15cad2c7b7ce416c7bd9f43f2f600eed64163970d790617a1723b3f466",
+    "26:33": "28bb606293e79185b4ae7b9bad15b9e1cac762479456891adde80afffadb28d7",
+    "26:34": "b39924ba32af0bdb5ff743c13cf710a81441113775f75ea06111c7a945aed8fb",
+    "26:35": "f9470eac876c7fcbb17a329c7fe7359b362915213624c4deeb49b7239ee70f96",
+    "26:36": "360d192cd3f620a57fbbf6dcbd2e4c539dd934686dc5f76f940a2c32536bb756",
+    "26:37": "2775bfc3734f4b84c2e240eb05ce93663e9052a6b14757d3272fd8d2304951d6"
+  },
+  "status": "BOUNDARY_PASS",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-10T13:11:59.227Z",
+  "evidence": "全7節14端の期待語・heard・音響上の根拠を一件ずつ照合。冒頭は期待する開始語から始まり、末尾は各節の終止語まで聞こえる。26:31/head、26:34/tail、26:37/head/tailは4秒内で3語すべてを列挙していないが、これは抜粋内側の不足であって、外側境界の切断を示す根拠ではない。14端観察PASS、problem_edgesなし。現行r2を採用し詳査0・修復0・候補採用なし。3要求56秒、保守見積0.13332USDで予算内。全節中央の全語順・脱落までの通し検証を主張しない。",
+  "decision_sha256": "f15c13064b35dd63e4254cf8e01d6c887f40ce13222f8d8a20ad5e7a28fcf4b5",
+  "usage_sha256": "676cfbf4c2ffa29c7929016cc1bd47af059ffeb5d450a8e1fb65c30b3e5042dd",
+  "report_sha256": "977c112f7a988d2785166892b66f1e621e16325b433c885c6a987df4c3ad4538",
+  "email_disclosure_required": false
+}
