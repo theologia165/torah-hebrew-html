@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "132-20261211-r1",
+  "input_sha256": "7212750aacb8f0866d87b518492f926f511192cea066d4a6ac484c6dc32c9507",
+  "manifest_sha256": "05cbcbc844e6a696c881649f2992aa69e511b8a2ca22cf4272252f6bd79a29ed",
+  "audio_sha256": {
+    "27:1": "852e6e3d24e6fafc9f4c8cdae70b856de9fcd9d77e52bf36ae3f6113958b010a",
+    "27:2": "d8db7baf8ea5a3d5d5da89b7e6f7d34718557cea54a1a7f91859df57fe2db22a",
+    "27:3": "5b6942f2a9adc4e66dbb8c2345909c9110a2587c4cb23fc82864c46825d6b974",
+    "27:4": "d3eb05ba6bc88087b0847857ce097593784dfea4c82a579c821f36a08a26b020",
+    "27:5": "ec377490c915e2913cc689e42d64c57e7cbd3f8b39e11faf91b042f41c364d01",
+    "27:6": "e38ac1c05a2f59facb12ceac9b62f07cdf387cbf3da5d550bdedf95a63882882",
+    "27:7": "76722e854ec08d554aafd86ba02c897102e3535677ce8b3953c397e528ef2990",
+    "27:8": "cd7c68c64c05756d1fc43015470a1f3fd06c4bb5adcc790b2f1a3d1937ff0682"
+  },
+  "status": "BOUNDARY_PASS",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-11T13:14:23.696Z",
+  "evidence": "全8節の冒頭・末尾16件の期待語、heard、音響根拠を全件照合。各末尾は当該節終語で終わり次節混入の観察なし。27:1/headは4秒内に最初のוְעָשִׂיתָが明瞭であり、抜粋内側に残りの期待語がないことを配信用外側境界の欠落とは扱わない。その他15件は期待する3語と一致。problem_edgesとmissing_audio_refsは空。現行音声を採用し、詳査0回・修復0回。初回64秒/3要求、保守的見積合計0.147205 USD、API使用量見積0.036949 USD。境界のみ確認しfull_content_verified=falseを維持。",
+  "decision_sha256": "956e1c6d15b88e0fbed4669d3b5543680cb4ac22394751b9f4c5ea1b4b6d072b",
+  "usage_sha256": "8878b55651227354ebf78ed32798d442e85ab28ebedc7574033a900d4a77cf8a",
+  "report_sha256": "8218579b83edf56329b502122d1059416488d50e797bf14757a18843f603a1a4",
+  "email_disclosure_required": false
+}
