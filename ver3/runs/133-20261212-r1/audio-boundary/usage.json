@@ -111,7 +111,7 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 16.0,
       "reserved_usd": 0.039825,
       "model": "gpt-audio-1.5",
@@ -120,7 +120,28 @@
         "15f9d07e904cf0ab802156e0301c4a4bb51896373597714df7cb90765376c7ec",
         "4b2384f8fe29b2171022edf5833da73eab23a91635e58c1300b013cfbf4e1a57",
         "c83fa81f85d637e8cc2c70b9825a3be7306e71db37ed1b932c605351ea0663b2"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_edb140a9a67d4a89b8644eb3db4ff5ec",
+      "usage": {
+        "prompt_tokens": 740,
+        "completion_tokens": 199,
+        "total_tokens": 939,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 158,
+          "text_tokens": 582,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 199
+        }
+      },
+      "actual_usd": 0.008501
     }
   ],
   "cache": {
@@ -251,24 +272,32 @@
       "suggested_cut_seconds": null
     },
     "5842d41debeed942ed97b151e87c308eac1a261f7a054da70e8f9763154ed2f3": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אֹרֶךְ הֶחָצֵר",
+      "evidence": "clear start with expected words",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "15f9d07e904cf0ab802156e0301c4a4bb51896373597714df7cb90765376c7ec": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְאַדְנֵיהֶם נְחֹשֶׁת",
+      "evidence": "ending matches expected tail words",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "4b2384f8fe29b2171022edf5833da73eab23a91635e58c1300b013cfbf4e1a57": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לְכֹל כְּלֵי הַמִּשְׁכָּן",
+      "evidence": "beginning matches expected head words",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "c83fa81f85d637e8cc2c70b9825a3be7306e71db37ed1b932c605351ea0663b2": {
       "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "heard": "נְחֹשֶׁת",
+      "evidence": "only final word heard, insufficient to confirm full expected ending",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     }
   }
 }
