@@ -145,13 +145,34 @@
     },
     {
       "id": 5,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 6.0,
       "reserved_usd": 0.0222475,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "1ba7cfa68a91dfb023162dc29f1de597f48bf6398c87bccdc6549c0647ee4aa2"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_854336a99ec64ecab1fade3294774623",
+      "usage": {
+        "prompt_tokens": 356,
+        "completion_tokens": 57,
+        "total_tokens": 413,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 59,
+          "text_tokens": 297,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 57
+        }
+      },
+      "actual_usd": 0.0032005
     }
   ],
   "cache": {
@@ -310,9 +331,11 @@
       "suggested_cut_seconds": null
     },
     "1ba7cfa68a91dfb023162dc29f1de597f48bf6398c87bccdc6549c0647ee4aa2": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "הֶחָצֵר נְחֹשֶׁת",
+      "evidence": "The ending words match the expected tail phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     }
   }
 }
