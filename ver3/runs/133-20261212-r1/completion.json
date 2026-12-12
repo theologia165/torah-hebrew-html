@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0-work-completion",
+  "run_id": "133-20261212-r1",
+  "sequence": "133",
+  "delivery_status": "PASS",
+  "page_id": "4348aa46-08ae-81e9-a9fd-c80cba43e60d",
+  "page_url": "https://app.notion.com/p/133-27-9-19-4348aa4608ae81e9a9fdc80cba43e60d",
+  "gmail": {
+    "message_id": "1a26a72a789bd2ee",
+    "subject": "133｜出エジプト記27:9–19",
+    "sent_verified": true
+  },
+  "completed_at": "2026-12-12T13:30:56.217Z",
+  "WORK_JSON2_QUALITY": "PASS",
+  "verse_count": 11,
+  "token_count": 130,
+  "reading_token_count": 129,
+  "image_status": "PASS",
+  "cover_status": "PASS",
+  "audio_quality_status": "CONTENT_REVIEW_PENDING",
+  "audio_content_verified": false,
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "27:19/tail",
+        "status": "UNCERTAIN",
+        "reason": "only final word heard, insufficient to confirm full expected ending"
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "986f248900291482a0932ba0aa4b557481350455c6ed5c041dd5c716f67fb9d2",
+    "disclosed_in_email": true
+  },
+  "notion_readback": {
+    "status": "PASS",
+    "text_checks": 53,
+    "source_urls": 8,
+    "html_count": 11,
+    "audio_count": 11,
+    "cover_verification": "Actions R2取得・hash・寸法・Notion file cover反映PASS。Notion fetchのcover情報は省略されており、独立した画像バイナリ再取得は未実施。"
+  },
+  "gmail_readback": {
+    "html_body_exact": true,
+    "attachment_filename": "133-cover.jpg",
+    "attachment_bytes": 342560,
+    "to": "nishiharat@gmail.com",
+    "sent_search_message_id": "1a26a72a789bd2ee"
+  },
+  "work_audit": {
+    "json2_semantic": "全130tokenをsurface/lemma/morph_segmentsと逐語訳の対応でWork自身が照合。ケティーブ28072（単数解析）とケレー28073（複数）、read_aloud=false/reading_role=qereを保持。11節私訳・詳説・固有の受けとめ、連続3チャンク、4アリヤー研究の層を監査。全角度・素材・数・接尾辞・受動分詞・方向接尾辞を確認。亜麻を表すStrong8336は数の六ではなくlexemeと文脈を優先。lookup miss/仮文/表層転記/異常同文反復0。Rashiの不確実さ、現代訳の選択、Bede II.13の比喩を区別。閲覧した一次・著者本文のURLのみ8件。構造validator実行PASSは意味監査と別に記録。",
+    "structure_validator": "PASS: actual JSON2 validated by ver3/scripts/validate_json2.py before commit",
+    "audio_context": "原音200.498–206.498秒の1回詳査PASS。初回UNCERTAINを残しメール開示。切断修正根拠なし、修復0回。"
+  }
+}
