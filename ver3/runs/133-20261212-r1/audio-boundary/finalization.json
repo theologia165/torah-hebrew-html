@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "133-20261212-r1",
+  "input_sha256": "58dcb871590f6a084e5f771eab43eb2c6488111c7f3ee68d31cb5475a1a8610a",
+  "manifest_sha256": "fc3cb186a1c7f6b314572c124f769bb684fb9e852dfafa9b60a37ec00c320656",
+  "audio_sha256": {
+    "27:9": "22f9a9e466b890c0a9ffba76e1c59ba97a6433deeef8ad08e9c058213383f8d5",
+    "27:10": "35ef65d0b0cb4ce2921522ae59cf8f7cd88e6031ad917138e26a2d1a97db4511",
+    "27:11": "d0218d1e36236cd7b436c57c229960267b8ddc71e18802849e2282360338aef8",
+    "27:12": "3c8745a7b33bf8c0e891d04339b89814bbcb8ec26c467bdbd3d199fd96ab983a",
+    "27:13": "a0cb7dfdcbeaa98717091b1e49ddd56ba26a9132f67023df3767d74a2846d5d8",
+    "27:14": "d8814fee0e5b721940caf2bd7e8bbf4e354dcc6e6af1507b62eff7852a47a536",
+    "27:15": "852a9c2065049ea8ad1a398f9cdf103acf912252c3c25d447ad7ed60592c7c4f",
+    "27:16": "d7187ab67f914ce11d3fbd4fb0cff7b1d784983027477cc22c96fee4a472b28f",
+    "27:17": "354967c575a81245438e31037ce5e12d6e0fda4afb3da325637c049e423ecb6e",
+    "27:18": "d938a49d47ce5b88e3da8d7eb223328ec54a88783d0f5bd8798640c680f61df1",
+    "27:19": "a903e123df8f6b50d864c0543dd723f6e48ca483e313f51ee7e981ba69914948"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "27:19/tail",
+      "status": "UNCERTAIN",
+      "reason": "only final word heard, insufficient to confirm full expected ending"
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-12T13:17:27.864Z",
+  "evidence": "全11節22境界を全件照合。27:19/tailの初回4秒は終語נְחֹשֶׁתのみでUNCERTAIN。1回の原音詳査200.498–206.498秒ではהֶחָצֵר נְחֹשֶׁתが明瞭で末尾整合PASS、source_endまで保持され切断修正提案なし。期待先行語が抜粋の内側外にあることを配信外側境界の欠落とは扱わない。終語が聞こえる証拠から切り直しの必要は認めず現行音声で配信する。初回reportのUNCERTAIN記録は上書きせず、finalizationに未解決として残る場合は初回の観察制限と詳査PASSを併記してメールへ開示する。詳査1回・修復0回・候補採用なし。境界のみの判断でfull_content_verified=false。",
+  "decision_sha256": "c57208bb2458f5da38613f9559adac2367a139e453a9797cf83f6342c14748c5",
+  "usage_sha256": "6e9d31ec796efde97ff12fd493ce4de1aeb1cdd5d2fbe6c0c867380d52d20b8a",
+  "report_sha256": "1b3ee9144259a13230a90d6c8bd5aa8c535544a47b73a641d3d74b4fba8bd18d",
+  "email_disclosure_required": true
+}
