@@ -2,11 +2,8 @@
   "schema_version": "1.0-work-boundary-decision",
   "run_id": "133-20261212-r1",
   "report_sha256": "1b3ee9144259a13230a90d6c8bd5aa8c535544a47b73a641d3d74b4fba8bd18d",
-  "action": "INSPECT_CONTEXT",
+  "action": "DELIVER_CURRENT",
   "reviewer": "Work",
-  "reviewed_at": "2026-12-12T13:11:28.938Z",
-  "evidence": "全11節22境界の観察を全件照合。21件は外側の始語・終語と整合。27:19末尾は終語נְחֹשֶׁתだけが聞こえたためUNCERTAINだが、期待3語が4秒内に揃わないことだけを欠落とは扱わない。原音の最終外側境界であり、最終語の完結とその前後を1回だけ詳査して判断する。現段階で切断位置を変更する根拠はない。",
-  "edges": [
-    "27:19/tail"
-  ]
+  "reviewed_at": "2026-12-12T13:17:27.864Z",
+  "evidence": "全11節22境界を全件照合。27:19/tailの初回4秒は終語נְחֹשֶׁתのみでUNCERTAIN。1回の原音詳査200.498–206.498秒ではהֶחָצֵר נְחֹשֶׁתが明瞭で末尾整合PASS、source_endまで保持され切断修正提案なし。期待先行語が抜粋の内側外にあることを配信外側境界の欠落とは扱わない。終語が聞こえる証拠から切り直しの必要は認めず現行音声で配信する。初回reportのUNCERTAIN記録は上書きせず、finalizationに未解決として残る場合は初回の観察制限と詳査PASSを併記してメールへ開示する。詳査1回・修復0回・候補採用なし。境界のみの判断でfull_content_verified=false。"
 }
