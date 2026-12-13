@@ -178,6 +178,21 @@
         }
       },
       "actual_usd": 0.008831
+    },
+    {
+      "id": 6,
+      "status": "RESERVED",
+      "audio_seconds": 72.0,
+      "reserved_usd": 0.1309025,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "6356cf14e9923e152684b3de6ca81a9459fda7af4f5939394818bb71ae344ed0",
+        "9a09408b77f46f01ed4af8d03457e7305b996e08c494fe0ef48b3bfec8509a81",
+        "c2b682eaeb5cba4ed9aa6a7840344c934ca68399cb1f1c0ca90bb5b2f15fa77f",
+        "8f89d0bc900b8f0013ee205a848cf6cf396dc94d19c8af3834ed722c535c4cac",
+        "eaed975b3a63a250d18173acbd3650cffde11ae2820c32a6422413a185b79274",
+        "59659388ddfe99d8e8a56bfee1b2f9d6b86ddbadae8f46d540e091d97a916ed0"
+      ]
     }
   ],
   "cache": {
@@ -376,6 +391,36 @@
       "evidence": "All expected words are present",
       "request_id": 5,
       "suggested_cut_seconds": null
+    },
+    "6356cf14e9923e152684b3de6ca81a9459fda7af4f5939394818bb71ae344ed0": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "9a09408b77f46f01ed4af8d03457e7305b996e08c494fe0ef48b3bfec8509a81": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "c2b682eaeb5cba4ed9aa6a7840344c934ca68399cb1f1c0ca90bb5b2f15fa77f": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "8f89d0bc900b8f0013ee205a848cf6cf396dc94d19c8af3834ed722c535c4cac": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "eaed975b3a63a250d18173acbd3650cffde11ae2820c32a6422413a185b79274": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "59659388ddfe99d8e8a56bfee1b2f9d6b86ddbadae8f46d540e091d97a916ed0": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
