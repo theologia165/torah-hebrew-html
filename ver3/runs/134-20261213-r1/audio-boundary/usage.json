@@ -181,7 +181,7 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 72.0,
       "reserved_usd": 0.1309025,
       "model": "gpt-audio-1.5",
@@ -192,7 +192,28 @@
         "8f89d0bc900b8f0013ee205a848cf6cf396dc94d19c8af3834ed722c535c4cac",
         "eaed975b3a63a250d18173acbd3650cffde11ae2820c32a6422413a185b79274",
         "59659388ddfe99d8e8a56bfee1b2f9d6b86ddbadae8f46d540e091d97a916ed0"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_6096142a884741ca811295df98167ddf",
+      "usage": {
+        "prompt_tokens": 1553,
+        "completion_tokens": 466,
+        "total_tokens": 2019,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 720,
+          "text_tokens": 833,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 466
+        }
+      },
+      "actual_usd": 0.0297825
     }
   ],
   "cache": {
@@ -393,34 +414,46 @@
       "suggested_cut_seconds": null
     },
     "6356cf14e9923e152684b3de6ca81a9459fda7af4f5939394818bb71ae344ed0": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְהֵם יִקְחוּ אֶת",
+      "evidence": "The clip ends with 'וְהֵם יִקְחוּ אֶת' clearly audible.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "9a09408b77f46f01ed4af8d03457e7305b996e08c494fe0ef48b3bfec8509a81": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְעָשׂוּ אֶת הָאֵפֹד",
+      "evidence": "The transition to 'וְעָשׂוּ אֶת הָאֵפֹד' is clearly heard after the preceding verse.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "c2b682eaeb5cba4ed9aa6a7840344c934ca68399cb1f1c0ca90bb5b2f15fa77f": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְלָקַחְתָּ אֶת שְׁתֵּי",
+      "evidence": "The phrase 'וְלָקַחְתָּ אֶת שְׁתֵּי' is clearly audible at the end.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "8f89d0bc900b8f0013ee205a848cf6cf396dc94d19c8af3834ed722c535c4cac": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "מַעֲשֵׂה חָרַשׁ אֶבֶן",
+      "evidence": "The clip includes 'מַעֲשֵׂה חָרַשׁ אֶבֶן' after the previous verse segment.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "eaed975b3a63a250d18173acbd3650cffde11ae2820c32a6422413a185b79274": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "זָהָב תַּעֲשֶׂה אֹתָֽם",
+      "evidence": "The clip starts with 'זָהָב תַּעֲשֶׂה אֹתָֽם' clearly audible.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "59659388ddfe99d8e8a56bfee1b2f9d6b86ddbadae8f46d540e091d97a916ed0": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְשַׂמְתָּ אֶת שְׁתֵּי",
+      "evidence": "The phrase 'וְשַׂמְתָּ אֶת שְׁתֵּי' is clearly heard following the previous verse segment.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }
