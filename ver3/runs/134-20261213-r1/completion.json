@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0-work-completion",
+  "run_id": "134-20261213-r1",
+  "sequence": "134",
+  "delivery_status": "PASS",
+  "page_id": "4358aa46-08ae-8195-b4e6-e865902e6853",
+  "page_url": "https://app.notion.com/p/134-27-20-28-12-4358aa4608ae8195b4e6e865902e6853",
+  "gmail": {
+    "message_id": "1a26f94bfde36c21",
+    "subject": "134｜出エジプト記27:20–28:12",
+    "sent_verified": true,
+    "recipient": "nishiharat@gmail.com",
+    "attachment_filename": "cover-134.jpg",
+    "attachment_bytes": 375751
+  },
+  "completed_at": "2026-12-13T13:26:19.081Z",
+  "WORK_JSON2_QUALITY": "PASS",
+  "verse_count": 14,
+  "token_count": 211,
+  "reading_token_count": 211,
+  "image_status": "PASS",
+  "cover_status": "PASS",
+  "audio_quality_status": "CONTENT_REVIEW_PENDING",
+  "audio_content_verified": false,
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "28:5/head",
+        "status": "FAIL",
+        "reason": "Expected וְהֵם יִקְחוּ אֶת but heard וְאֶת הַזָּהָב"
+      },
+      {
+        "edge": "28:6/head",
+        "status": "FAIL",
+        "reason": "Expected start וְעָשׂוּ אֶת הָאֵפֹד but initial words missing"
+      },
+      {
+        "edge": "28:9/head",
+        "status": "FAIL",
+        "reason": "The clip starts with אֶת שְׁתֵּי אַבְנֵי שֹׁהַם, missing the initial וְלָקַחְתָּ."
+      },
+      {
+        "edge": "28:11/head",
+        "status": "FAIL",
+        "reason": "מַעֲשֵׂה at the start is missing"
+      },
+      {
+        "edge": "28:11/tail",
+        "status": "FAIL",
+        "reason": "Expected זָהָב תַּעֲשֶׂה אֹתָם but heard different words"
+      },
+      {
+        "edge": "28:12/head",
+        "status": "FAIL",
+        "reason": "Expected וְשַׂמְתָּ אֶת שְׁתֵּי but וְשַׂמְתָּ is missing"
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "c23223b0b24d26a72d101c491e6357fb3396883ba7696703e06a95811196f789",
+    "disclosed_in_email": true
+  },
+  "work_audit": {
+    "json2": {
+      "status": "WORK_JSON2_QUALITY=PASS",
+      "verse_count": 14,
+      "token_count": 211,
+      "checks": "All 211 token surfaces/lemmas/morph segments/glosses and all 14 translations, verse-specific sections/devotions; 4 contiguous chunks; 5 aliyah studies; verified sources; no fallback, past RUN research, internal-source URL or banned phrasing.",
+      "notes": [
+        "28879 raw Sp1cp is syncretic surface; contextual from-it/ephod reading supported by UBS 28:8; immutable source retained.",
+        "28861/28886 raw Acfsa annotation retained; strong_number8336b lexical linen used in material context.",
+        "Four prefix-only lexemes null retained; no Strong supplied.",
+        "MacDonald source public abstract only; Bede retrospective Christian allegory distinguished from peshat."
+      ],
+      "structure_validator": "PASS"
+    },
+    "notion": {
+      "status": "PASS",
+      "title": "134｜出エジプト記27:20–28:12",
+      "all_14_translations": true,
+      "all_28_sections": true,
+      "chunks": 4,
+      "aliyah_research": 5,
+      "sources": true,
+      "audio": 14,
+      "html": 14,
+      "cover": "Notion connector omitted cover metadata; Actions verified current R2 JPEG hash and installed file cover.",
+      "truncation": "No truncation or unknown-block warning in fetched page."
+    },
+    "gmail": "Sent search and full MIME readback: id/subject/to/body/attachment filename and bytes match",
+    "bootstrap_action": 49112772705,
+    "delivery_action": 49114844543
+  }
+}

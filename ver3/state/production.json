@@ -12,21 +12,21 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "133",
-    "run_id": "133-20261212-r1",
-    "page_id": "4348aa46-08ae-81e9-a9fd-c80cba43e60d",
-    "page_url": "https://app.notion.com/p/133-27-9-19-4348aa4608ae81e9a9fdc80cba43e60d",
+    "sequence": "134",
+    "run_id": "134-20261213-r1",
+    "page_id": "4358aa46-08ae-8195-b4e6-e865902e6853",
+    "page_url": "https://app.notion.com/p/134-27-20-28-12-4358aa4608ae8195b4e6e865902e6853",
     "status": "PASS",
-    "verse_count": 11,
-    "token_count": 130,
-    "reading_token_count": 129,
+    "verse_count": 14,
+    "token_count": 211,
+    "reading_token_count": 211,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a26a72a789bd2ee",
-    "gmail_subject": "133｜出エジプト記27:9–19",
+    "gmail_message_id": "1a26f94bfde36c21",
+    "gmail_subject": "134｜出エジプト記27:20–28:12",
     "gmail_sent_verified": true,
-    "completed_at": "2026-12-12T13:30:56.217Z",
+    "completed_at": "2026-12-13T13:26:19.081Z",
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "audio_boundary": {
@@ -37,14 +37,39 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "27:19/tail",
-          "status": "UNCERTAIN",
-          "reason": "only final word heard, insufficient to confirm full expected ending"
+          "edge": "28:5/head",
+          "status": "FAIL",
+          "reason": "Expected וְהֵם יִקְחוּ אֶת but heard וְאֶת הַזָּהָב"
+        },
+        {
+          "edge": "28:6/head",
+          "status": "FAIL",
+          "reason": "Expected start וְעָשׂוּ אֶת הָאֵפֹד but initial words missing"
+        },
+        {
+          "edge": "28:9/head",
+          "status": "FAIL",
+          "reason": "The clip starts with אֶת שְׁתֵּי אַבְנֵי שֹׁהַם, missing the initial וְלָקַחְתָּ."
+        },
+        {
+          "edge": "28:11/head",
+          "status": "FAIL",
+          "reason": "מַעֲשֵׂה at the start is missing"
+        },
+        {
+          "edge": "28:11/tail",
+          "status": "FAIL",
+          "reason": "Expected זָהָב תַּעֲשֶׂה אֹתָם but heard different words"
+        },
+        {
+          "edge": "28:12/head",
+          "status": "FAIL",
+          "reason": "Expected וְשַׂמְתָּ אֶת שְׁתֵּי but וְשַׂמְתָּ is missing"
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "986f248900291482a0932ba0aa4b557481350455c6ed5c041dd5c716f67fb9d2",
+      "finalization_sha256": "c23223b0b24d26a72d101c491e6357fb3396883ba7696703e06a95811196f789",
       "disclosed_in_email": true
     }
   },
@@ -53,15 +78,15 @@
   "next_passage": {
     "parasha": "Tetzaveh",
     "parasha_jp": "テツァヴェ",
-    "aliyah": 1,
+    "aliyah": 2,
     "book": "Exodus",
-    "chapter": 27,
+    "chapter": 28,
     "end_chapter": 28,
-    "start_verse": 20,
-    "end_verse": 12,
-    "display": "テツァヴェ｜第1アリヤー｜出エジプト記27:20–28:12"
+    "start_verse": 13,
+    "end_verse": 30,
+    "display": "テツァヴェ｜第2アリヤー｜出エジプト記28:13–30"
   },
-  "next_sequence": "134",
+  "next_sequence": "135",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
