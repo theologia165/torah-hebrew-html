@@ -147,7 +147,7 @@
     },
     {
       "id": 5,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 16.0,
       "reserved_usd": 0.03974,
       "model": "gpt-audio-1.5",
@@ -156,7 +156,28 @@
         "75e61a218ba46051e7c8cd2b6603e357a2e3ce72a67d214ab3df4935133a0404",
         "1f93040ffa44b984eb3494adea0f23e6a7c406b583b88aa675217b4b5fefe7c1",
         "2475c3bbebfeaa0493df6c42a6d9b5ac18b78b599099cb83fe39b3f3601ef5e4"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_71e8431c8a414ac09698d901f615e303",
+      "usage": {
+        "prompt_tokens": 736,
+        "completion_tokens": 233,
+        "total_tokens": 969,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 158,
+          "text_tokens": 578,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 233
+        }
+      },
+      "actual_usd": 0.008831
     }
   ],
   "cache": {
@@ -329,24 +350,32 @@
       "suggested_cut_seconds": null
     },
     "6780ec23dbce956fb2ae13be7fe17aaab57e06a70be73cb032391682a0bdf2cf": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "חָרַשׁ אֶבֶן",
+      "evidence": "מַעֲשֵׂה at the start is missing",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "75e61a218ba46051e7c8cd2b6603e357a2e3ce72a67d214ab3df4935133a0404": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "וְשַׂמְתָּ",
+      "evidence": "Expected זָהָב תַּעֲשֶׂה אֹתָם but heard different words",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "1f93040ffa44b984eb3494adea0f23e6a7c406b583b88aa675217b4b5fefe7c1": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "אֶת שְׁתֵּי הָאֲבָנִים",
+      "evidence": "Expected וְשַׂמְתָּ אֶת שְׁתֵּי but וְשַׂמְתָּ is missing",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "2475c3bbebfeaa0493df6c42a6d9b5ac18b78b599099cb83fe39b3f3601ef5e4": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "שְׁתֵּי כְתֵפָיו לְזִכָּרֹֽן",
+      "evidence": "All expected words are present",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     }
   }
 }
