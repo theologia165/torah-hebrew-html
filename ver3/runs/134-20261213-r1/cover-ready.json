@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0-work-cover-ready",
+  "run_id": "134-20261213-r1",
+  "status": "PASS",
+  "object_key": "covers/134-20261213-r1/cover.jpg",
+  "content_type": "image/jpeg",
+  "width": 1200,
+  "height": 630,
+  "bytes": 375751,
+  "sha256": "823f30f937972b7aea137c525757c3914cd6b74029eb291ff26ac259b65037cf",
+  "fresh_generation": true,
+  "qa": {
+    "status": "PASS",
+    "reviewer": "Work",
+    "reviewed_at": "2026-12-13T13:22:03.403Z",
+    "generation_attempts": 2,
+    "max_generation_attempts": 3,
+    "attempts": [
+      {
+        "status": "FAIL",
+        "scene": "One artisan's focused profile and hands engraving one of two stones are clearly readable; side/downward colleague viewpoint realized.",
+        "reason": "Stones contain prominent readable-looking repeated pseudo-Hebrew strings rather than credible name inscriptions. Textual fidelity uncertain; do not distribute.",
+        "anatomy": "Not adopted; detailed anatomy acceptance deferred after independent fidelity failure."
+      },
+      {
+        "attempt": 2,
+        "status": "PASS",
+        "fresh": true
+      }
+    ],
+    "text": "PASS: 朝一トーラー／134／テツァヴェ／第1アリヤー／出エジプト記27:20–28:12／名を刻む手。誤字・別回混入なし。補助コピーなし。縮小600×315で全必須文字を確認。",
+    "passage_fidelity": "PASS: 出28:3の熟達者、28:9–11の二つの石・各六行の小さい刻線・金の枠・彫刻の手仕事を視覚化。石面の微細な刻線は名の綴りや古代碑文の正確な復元と認定しない。製作命令のイメージとして描き、任職式や後続の胸当て12宝石・祭儀を混入しない。",
+    "theme": "熟達した職人が人々の名を石へ刻む慎重な接触（28:3、9–12）。",
+    "scene_only_observation": "一人の職人が石を左手で支え、右手の細い工具を石面へ当てている。顔は手元へ向き、集中している。別の石が布上にあり、二つで一組の仕事に見える。手元から顔へ視線が上がる。作業台を斜め上から近くで見ており、背景の暗い工房は手と石を妨げない。小さな刻線は碑文の正確な復元としては読めず、六行の加工痕として見える。",
+    "composition": "PASS: 机の側に立つ同僚の斜め上からの位置が表れ、石と工具の接触→右手→集中する横顔→対の石へ視線が流れる。主題の手・石・表情が読め、背景は暗く距離に応じ柔らかい。数値は見え方の意図で実測証明ではない。",
+    "anatomy": "PASS within framing: 全体で単独人物の頭・首・肩・胴・両腕の連続と前傾した姿勢を確認後、hands.pngとhead-arms.pngを実際に拡大表示。右は前腕から手首、甲、工具を挟む親指と曲げた人差し指、下側に曲がる他指の可視部を追い、工具の先端が石面へ接触。左は手首から甲、石の右側に立つ親指、左側へ回る人差し指と重なる他指の可視部を追い、革台上の石を支える接触に整合。隠れた指の全本数は認定しない。顔・耳・首・肩の連続、袖から両手への帰属、相対比率・短縮・遮蔽に矛盾なし。背景人物なし。骨盤・脚・足・接地は計画した胸上構図の画面外・未観察。",
+    "final_recheck": "PASS: 最終1200×630 JPEG全体へ戻り、600×315縮小も実表示。手の作業と顔の集中が一目で読め、本文の主題、人体、文字の合格を独立に確認。検品後の切断やぼけの追加なし。",
+    "dimensions": "PASS: JPEG RGB1200x630; sha256/bytes recorded after final conversion.",
+    "upload": "PASS: short-lived R2 PUT HTTP200; Actions to verify fetched bytes, hash, JPEG dimensions and Notion cover."
+  }
+}
