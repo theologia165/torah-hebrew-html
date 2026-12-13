@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "134-20261213-r1",
+  "input_sha256": "03b2f806f8515a53441113c28f6c1fc72466aa73c75fb166413fd61fafb866db",
+  "manifest_sha256": "1dff3e9cf255f2977ad6346a6f4cec7ab1d8c4a6641eef6c5f5a697ffad6b904",
+  "audio_sha256": {
+    "27:20": "c5e4fea9fae221737e8f2f0752286ce2dbdbd3445ca4bbe688a39a779d9e56c2",
+    "27:21": "e9087813447b516c15fff4b4e0ec7848f882fc44e53ac2c8baf48418834f2757",
+    "28:1": "d30d8b96973c8a1281b76598c69161b8313f644a174dfb0765e3f91ca0b2c8e9",
+    "28:2": "1c785cf74f08ec6073b19d8e6ccb32fdfb5dffb084cbf85bf5c609dd037c6c98",
+    "28:3": "557c11df64d94661f72f55d96735e75446b9f796613ff9305c7aa7ca111f4f13",
+    "28:4": "7b1ad37358e2483abf5cae985d91a41c6f507489805a44aca3faa8127fc1dabb",
+    "28:5": "14d812d7f11e493bac075a29bf6151175d2a5381d40da9701df0d2112defdf2b",
+    "28:6": "11a1715a15942e178e66b46f7826fd29f228bb57cb464c4d9f702628df110c02",
+    "28:7": "c40c6e2e93a87f9f449d244bdfb8a2b4a6a01b652de8b8eae91bbbada09d27eb",
+    "28:8": "11b08db8bba04fb797a207a3ce6b8fa0963cc1f6b8a01323179a3a8928e13d97",
+    "28:9": "1f92985361d7ed751bfe0a2c3ddf14a7f9a5d0204878ebeadb531e403c3f813b",
+    "28:10": "7dc3399e7ff010028915d9b2163b7be8a1ace16f2050591f9375c2b70bc76353",
+    "28:11": "034779279b668dc52791152f121de0a37f09424066636ea2d8184598ea5a268f",
+    "28:12": "c99fd0e089b56d358a9debaab094ca8ab9ee70ac10fabe84e9ee16ce65f6ba18"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "28:5/head",
+      "status": "FAIL",
+      "reason": "Expected וְהֵם יִקְחוּ אֶת but heard וְאֶת הַזָּהָב"
+    },
+    {
+      "edge": "28:6/head",
+      "status": "FAIL",
+      "reason": "Expected start וְעָשׂוּ אֶת הָאֵפֹד but initial words missing"
+    },
+    {
+      "edge": "28:9/head",
+      "status": "FAIL",
+      "reason": "The clip starts with אֶת שְׁתֵּי אַבְנֵי שֹׁהַם, missing the initial וְלָקַחְתָּ."
+    },
+    {
+      "edge": "28:11/head",
+      "status": "FAIL",
+      "reason": "מַעֲשֵׂה at the start is missing"
+    },
+    {
+      "edge": "28:11/tail",
+      "status": "FAIL",
+      "reason": "Expected זָהָב תַּעֲשֶׂה אֹתָם but heard different words"
+    },
+    {
+      "edge": "28:12/head",
+      "status": "FAIL",
+      "reason": "Expected וְשַׂמְתָּ אֶת שְׁתֵּי but וְשַׂמְתָּ is missing"
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-13T13:16:13.852Z",
+  "evidence": "全28境界を確認し、初回FAIL6件を原音前後各6秒で一度詳査した。原音では全6箇所の期待語が順序どおり観察されたが、suggested_cut_secondsは全件nullであり、配信MP3の切断位置の正しさ・修復秒数を特定する証拠にはならない。初回の28:5/head（וְהֵם יִקְחוּ欠落疑い）、28:6/head（וְעָשׂוּ אֶת欠落疑い）、28:9/head（וְלָקַחְתָּ欠落疑い）、28:11/head（מַעֲשֵׂה欠落疑い）、28:11/tail（次節וְשַׂמְתָּ混入疑い）、28:12/head（וְשַׂמְתָּ欠落疑い）は未解決として保持する。原音に語が存在することを境界PASSへ読み替えない。使用済み184秒/6要求、予約見積0.3853225USDで0.40USD上限まで0.0146775USDしか残らず、変更節と隣接節の再検品を伴う修復を予算内で確実に完遂できない。根拠のないcutを行わず、修復候補なし・修復0回で現在の再生可能音声を採用し、6残件と予算制約・詳査1回をメールで開示する。全節中央の語順や脱落は未検証でfull_content_verified=false。",
+  "decision_sha256": "a5078002699cfa7d4a3990bdb1007d82a2de1cf1c23f3f8e56a8a73ec639660a",
+  "usage_sha256": "f06d3e496aff61477279b773c9bf18db10825d73d7854288c7acfae5aa240734",
+  "report_sha256": "a3219151381c52e1a2d61aca6b62cbeb4b1ae812f6696d2805b1384e273c50a1",
+  "email_disclosure_required": true
+}
