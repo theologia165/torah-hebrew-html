@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0-work-completion",
+  "run_id": "135-20261214-r1",
+  "sequence": "135",
+  "delivery_status": "PASS",
+  "page_id": "4368aa46-08ae-81cd-9bbe-ec84a25d5705",
+  "page_url": "https://app.notion.com/p/135-28-13-30-4368aa4608ae81cd9bbeec84a25d5705",
+  "gmail": {
+    "message_id": "1a274b9cd8e996c0",
+    "subject": "135｜出エジプト記28:13–30",
+    "sent_verified": true,
+    "recipient": "nishiharat@gmail.com",
+    "attachment_filename": "cover-135.jpg",
+    "attachment_bytes": 474418
+  },
+  "completed_at": "2026-12-14T13:24:43.138Z",
+  "WORK_JSON2_QUALITY": "PASS",
+  "verse_count": 18,
+  "token_count": 240,
+  "reading_token_count": 239,
+  "image_status": "PASS",
+  "cover_status": "PASS",
+  "audio_quality_status": "CONTENT_REVIEW_PENDING",
+  "audio_content_verified": false,
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "28:13/whole",
+        "status": "FAIL",
+        "reason": "beginning word missing initial sound"
+      },
+      {
+        "edge": "28:15/tail",
+        "status": "FAIL",
+        "reason": "ending word mispronounced as אֹתָם instead of אֹתוֹ"
+      },
+      {
+        "edge": "28:21/head",
+        "status": "UNCERTAIN",
+        "reason": "Only the first word is clearly heard; the rest of the expected phrase is not audible."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "3d7bdcad15fb0abb2bc116a2c54654b68464c01ef2c0dc366e758ce7c5e049ff",
+    "disclosed_in_email": true
+  },
+  "work_audit": {
+    "json2": {
+      "WORK_JSON2_QUALITY": "PASS",
+      "verses": 18,
+      "tokens": 240,
+      "reading_tokens": 239,
+      "all_token_surface_lemma_morph_gloss_reviewed": true,
+      "translations_and_verse_sections_reviewed": true,
+      "devotions_unique": 18,
+      "chunks": 4,
+      "aliyah": 5,
+      "source_checks": "UBS28:13–14/30, Rashi28:14/26–28, BedeIII.5 read directly; peshat/reconstruction/reception distinguished.",
+      "notes": "Ketiv28563/read_aloud=false and qere28564 both retained. Stone proper names transliterated; no mineral identification invented. Null prefix-only lexeme28418 preserved; no Strong supplied. Raw linen Acfsa kept; lexical8336b/context used.",
+      "structure": "actual production validator PASS"
+    },
+    "notion": {
+      "status": "PASS",
+      "title": "135｜出エジプト記28:13–30",
+      "verses": 18,
+      "sections": 36,
+      "chunks": 4,
+      "aliyah_research": 5,
+      "source_links": true,
+      "html": 18,
+      "audio": 18,
+      "cover": "Connector omitted cover metadata; Actions confirms file cover with current JPEG hash.",
+      "truncation": "No truncation warning"
+    },
+    "gmail": "Full MIME body, subject, to, JPEG filename/byte size and Sent search ID verified.",
+    "audio_scope": "Boundary review only; original context results and initial unresolved records disclosed."
+  }
+}
