@@ -213,6 +213,17 @@
         }
       },
       "actual_usd": 0.007231
+    },
+    {
+      "id": 7,
+      "status": "RESERVED",
+      "audio_seconds": 24.0,
+      "reserved_usd": 0.05181,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "c520b09e2e019fb4c859046ede41bf841a8e160b1854de74eaf4bf7f1e9a7b7d",
+        "5f345e990561a536f34669b658bc16a4a0ed586931f1c7e61136bee6a3571784"
+      ]
     }
   ],
   "cache": {
@@ -446,6 +457,16 @@
       "evidence": "The ending words 'לִפְנֵי יְהוָה תָּמִיד' are clearly audible at the tail.",
       "request_id": 6,
       "suggested_cut_seconds": null
+    },
+    "c520b09e2e019fb4c859046ede41bf841a8e160b1854de74eaf4bf7f1e9a7b7d": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "5f345e990561a536f34669b658bc16a4a0ed586931f1c7e61136bee6a3571784": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
