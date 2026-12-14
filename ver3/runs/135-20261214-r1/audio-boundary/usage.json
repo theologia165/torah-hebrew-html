@@ -183,7 +183,7 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.0,
       "reserved_usd": 0.0327625,
       "model": "gpt-audio-1.5",
@@ -191,7 +191,28 @@
         "0ebda01342c78680f0648c317d98960ca30251d413f725468cb97f79adadb7fa",
         "a45d9d277f561dfb90a191be5e4f5398bbdf791ec5c02ea0f7724df63c256a31",
         "cf32adfd0175c99b8538f97760884fc28d473c159d17eaa3968364d314c71cba"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_1d504ba5602d498f99451222b8d91f95",
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 229,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 118,
+          "text_tokens": 466,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 229
+        }
+      },
+      "actual_usd": 0.007231
     }
   ],
   "cache": {
@@ -406,19 +427,25 @@
       "suggested_cut_seconds": null
     },
     "0ebda01342c78680f0648c317d98960ca30251d413f725468cb97f79adadb7fa": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לִפְנֵי יְהוָה תָּמִיד",
+      "evidence": "The ending words 'לִפְנֵי יְהוָה תָּמִיד' are clearly audible at the tail.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "a45d9d277f561dfb90a191be5e4f5398bbdf791ec5c02ea0f7724df63c256a31": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְנָתַתָּ אֶל חֹשֶׁן",
+      "evidence": "The beginning words 'וְנָתַתָּ אֶל חֹשֶׁן' are clearly audible at the head.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "cf32adfd0175c99b8538f97760884fc28d473c159d17eaa3968364d314c71cba": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לִפְנֵי יְהוָה תָּמִיד",
+      "evidence": "The ending words 'לִפְנֵי יְהוָה תָּמִיד' are clearly audible at the tail.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }
