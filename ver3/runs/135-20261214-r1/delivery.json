@@ -1,0 +1,33 @@
+{
+  "status": "CREATED",
+  "run_id": "135-20261214-r1",
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "28:13/whole",
+        "status": "FAIL",
+        "reason": "beginning word missing initial sound"
+      },
+      {
+        "edge": "28:15/tail",
+        "status": "FAIL",
+        "reason": "ending word mispronounced as אֹתָם instead of אֹתוֹ"
+      },
+      {
+        "edge": "28:21/head",
+        "status": "UNCERTAIN",
+        "reason": "Only the first word is clearly heard; the rest of the expected phrase is not audible."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "3d7bdcad15fb0abb2bc116a2c54654b68464c01ef2c0dc366e758ce7c5e049ff"
+  },
+  "page_id": "4368aa46-08ae-81cd-9bbe-ec84a25d5705",
+  "page_url": "https://app.notion.com/p/135-28-13-30-4368aa4608ae81cd9bbeec84a25d5705"
+}
