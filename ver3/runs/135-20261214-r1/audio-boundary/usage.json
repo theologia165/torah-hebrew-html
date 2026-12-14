@@ -216,14 +216,35 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05181,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "c520b09e2e019fb4c859046ede41bf841a8e160b1854de74eaf4bf7f1e9a7b7d",
         "5f345e990561a536f34669b658bc16a4a0ed586931f1c7e61136bee6a3571784"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_09d109900c6441628755c37ca859d8b9",
+      "usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 180,
+        "total_tokens": 850,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 240,
+          "text_tokens": 430,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 180
+        }
+      },
+      "actual_usd": 0.010555
     }
   ],
   "cache": {
@@ -459,14 +480,18 @@
       "suggested_cut_seconds": null
     },
     "c520b09e2e019fb4c859046ede41bf841a8e160b1854de74eaf4bf7f1e9a7b7d": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "מָשְׁזָר תַּעֲשֶׂה אֹתֽוֹ",
+      "evidence": "The ending words מָשְׁזָר תַּעֲשֶׂה אֹתֽוֹ are clearly audible before the cut.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "5f345e990561a536f34669b658bc16a4a0ed586931f1c7e61136bee6a3571784": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְהָאֲבָנִים תִּֽהְיֶיןָ עַל",
+      "evidence": "The beginning words וְהָאֲבָנִים תִּֽהְיֶיןָ עַל are clearly audible after the cut.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }

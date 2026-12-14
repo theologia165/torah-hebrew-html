@@ -1,0 +1,70 @@
+{
+  "run_id": "135-20261214-r1",
+  "input_sha256": "14d8c3a5857a24e0997b655743a68349a460f479dcebd1ba153a93e3841a77b8",
+  "manifest_sha256": "637ce7cf07c527a7472518451a2ab65cdc8b34f71c2b27bc19ee256d87b24272",
+  "audio_sha256": {
+    "28:13": "095f1abc12c147aae98bf49e990838db76cd26dfac0e218f3cdd6e418c284044",
+    "28:14": "060ab1f27879a134df650a7798789c60cd7e52ac63bc3cbff9bd6321771c2156",
+    "28:15": "0986ef9c0b4f3f353c914bc7aaa6205421b89d23c238a78755a165db4a1c8ff5",
+    "28:16": "7d2e084eb50d2db38ec942feac8432b48c06764f35aee24cc1c87c7d6047355d",
+    "28:17": "1a50048840320fdefa26c62c20d6fde4384c615abede299943215baef2b04746",
+    "28:18": "433479d0a1d209259bfa12c35fe2396206ee0cab79d00edbf352e1b332c8da62",
+    "28:19": "be2e92164a2b3435f6d7e738cb9e77de4c46402c18d944406b09098009704689",
+    "28:20": "c0ac5b03caa01bede75048a9f0b5e807baeae99cf4e4a538dc5ec1183dbe6225",
+    "28:21": "d866fea1ceedac442d545bdae1589bccba8d3b4d8f0ee643a6b3f9c2a973b2b4",
+    "28:22": "f7a22510b867b9c56f1497882bf78919284ad66feecadf5d26f779952790a650",
+    "28:23": "a71f13836532d09d5c958966fd90c7a1b8b9e47af80bd79bf990766ad8c12d18",
+    "28:24": "f9fdbd8018995d97ed2a6894eacbde8ed61ff4fb872dcefa46969a26c9bb7f76",
+    "28:25": "cb83a1889c3cc1e93d86d24ad52176aa3e7e0488db265f43412847c970933327",
+    "28:26": "f1a1a8a97d0bbd01635a77c0c4e390ffeb6b42770d224f717e86b3d4c675b6bd",
+    "28:27": "27c491c6225b2ed37fb6f26feee8cec5c07d9ce067ec8bc1a8df9886e663b651",
+    "28:28": "a4d01863662598a867922dc3e3e0f73dbe55e5109c22f5485695b92301bb01bd",
+    "28:29": "8d5ba0a9226ff46f381072c4bf4fb3b2aa4ac40a6204fd3dc66d59c4a6fd1bae",
+    "28:30": "c22fdb10367775996c54d036624f08f28a85e2743239cd461e37d6b622dc9e31"
+  },
+  "observations": [
+    {
+      "id": "28:15/tail/context",
+      "ref": "28:15",
+      "side": "context",
+      "audio_sha256": "7e4f5840f48fc654afedc9893d5592458c69d10ddd00e7fb7c88ae6e6cde2f52",
+      "start": 40.230741,
+      "end": 52.230741,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 46.230741,
+      "expected": "מָשְׁזָר תַּעֲשֶׂה אֹתֽוֹ",
+      "other_edge": "רָבוּעַ יִֽהְיֶה כָּפוּל",
+      "expected_order": "expected then other_edge",
+      "cache_key": "c520b09e2e019fb4c859046ede41bf841a8e160b1854de74eaf4bf7f1e9a7b7d",
+      "observation": {
+        "status": "PASS",
+        "heard": "מָשְׁזָר תַּעֲשֶׂה אֹתֽוֹ",
+        "evidence": "The ending words מָשְׁזָר תַּעֲשֶׂה אֹתֽוֹ are clearly audible before the cut.",
+        "request_id": 7,
+        "suggested_cut_seconds": null
+      }
+    },
+    {
+      "id": "28:21/head/context",
+      "ref": "28:21",
+      "side": "context",
+      "audio_sha256": "7e4f5840f48fc654afedc9893d5592458c69d10ddd00e7fb7c88ae6e6cde2f52",
+      "start": 89.9185,
+      "end": 101.9185,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 95.9185,
+      "expected": "וְהָאֲבָנִים תִּֽהְיֶיןָ עַל",
+      "other_edge": "זָהָב יִהְיוּ בְּמִלּוּאֹתָֽם",
+      "expected_order": "other_edge then expected",
+      "cache_key": "5f345e990561a536f34669b658bc16a4a0ed586931f1c7e61136bee6a3571784",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְהָאֲבָנִים תִּֽהְיֶיןָ עַל",
+        "evidence": "The beginning words וְהָאֲבָנִים תִּֽהְיֶיןָ עַל are clearly audible after the cut.",
+        "request_id": 7,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}
