@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "135-20261214-r1",
+  "input_sha256": "14d8c3a5857a24e0997b655743a68349a460f479dcebd1ba153a93e3841a77b8",
+  "manifest_sha256": "637ce7cf07c527a7472518451a2ab65cdc8b34f71c2b27bc19ee256d87b24272",
+  "audio_sha256": {
+    "28:13": "095f1abc12c147aae98bf49e990838db76cd26dfac0e218f3cdd6e418c284044",
+    "28:14": "060ab1f27879a134df650a7798789c60cd7e52ac63bc3cbff9bd6321771c2156",
+    "28:15": "0986ef9c0b4f3f353c914bc7aaa6205421b89d23c238a78755a165db4a1c8ff5",
+    "28:16": "7d2e084eb50d2db38ec942feac8432b48c06764f35aee24cc1c87c7d6047355d",
+    "28:17": "1a50048840320fdefa26c62c20d6fde4384c615abede299943215baef2b04746",
+    "28:18": "433479d0a1d209259bfa12c35fe2396206ee0cab79d00edbf352e1b332c8da62",
+    "28:19": "be2e92164a2b3435f6d7e738cb9e77de4c46402c18d944406b09098009704689",
+    "28:20": "c0ac5b03caa01bede75048a9f0b5e807baeae99cf4e4a538dc5ec1183dbe6225",
+    "28:21": "d866fea1ceedac442d545bdae1589bccba8d3b4d8f0ee643a6b3f9c2a973b2b4",
+    "28:22": "f7a22510b867b9c56f1497882bf78919284ad66feecadf5d26f779952790a650",
+    "28:23": "a71f13836532d09d5c958966fd90c7a1b8b9e47af80bd79bf990766ad8c12d18",
+    "28:24": "f9fdbd8018995d97ed2a6894eacbde8ed61ff4fb872dcefa46969a26c9bb7f76",
+    "28:25": "cb83a1889c3cc1e93d86d24ad52176aa3e7e0488db265f43412847c970933327",
+    "28:26": "f1a1a8a97d0bbd01635a77c0c4e390ffeb6b42770d224f717e86b3d4c675b6bd",
+    "28:27": "27c491c6225b2ed37fb6f26feee8cec5c07d9ce067ec8bc1a8df9886e663b651",
+    "28:28": "a4d01863662598a867922dc3e3e0f73dbe55e5109c22f5485695b92301bb01bd",
+    "28:29": "8d5ba0a9226ff46f381072c4bf4fb3b2aa4ac40a6204fd3dc66d59c4a6fd1bae",
+    "28:30": "c22fdb10367775996c54d036624f08f28a85e2743239cd461e37d6b622dc9e31"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "28:13/whole",
+      "status": "FAIL",
+      "reason": "beginning word missing initial sound"
+    },
+    {
+      "edge": "28:15/tail",
+      "status": "FAIL",
+      "reason": "ending word mispronounced as אֹתָם instead of אֹתוֹ"
+    },
+    {
+      "edge": "28:21/head",
+      "status": "UNCERTAIN",
+      "reason": "Only the first word is clearly heard; the rest of the expected phrase is not audible."
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-14T13:15:38.341Z",
+  "evidence": "全18節33観察を判断。30件PASS。28:13/wholeは全3語転記一致だが初音欠落指摘の矛盾が残る。28:15/tailは初回otamに対し原音詳査では正しいotoを切断前に確認し、音源の誤読と断定しない。28:21/headは初回第1語のみだが原音詳査で期待3語を切断後に確認し、4秒抜粋内側の不足である可能性が高い。いずれも原音詳査を配信MP3の再検品PASSへは読み替えず初回3件の未解決記録を保持して報告する。suggested_cut_seconds全件null、確定した移動秒数なし。詳査1回、修復0回・候補なしで現在の再生可能音声を配信。使用163.069387秒/7要求、予約見積0.3648035192USD。根拠なく切断を移動せず追加検品を終了。API障害・修復失敗なし。全文内容未検証。",
+  "decision_sha256": "ca941ddd430799fa3ff91d2dcab1c78ff3c877b965a3cc88d9dd50c63de7d59f",
+  "usage_sha256": "c06031e0f524a6295d62d983bc90cdcf96016bcf6f34e66da3fba1f5a6acf267",
+  "report_sha256": "407b4d0e547843db6d2c138e5d358b4381e2f7e69aac3106f1da159811accace",
+  "email_disclosure_required": true
+}
