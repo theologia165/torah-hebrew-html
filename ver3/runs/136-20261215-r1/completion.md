@@ -22,3 +22,18 @@ JSON1.1正規化SHA256: 30e39c486bb8b4f5a0201c3154bbf8e6dfd7c5f1f9182b97f15442eb
 - 修正: 空のjob一覧でも初回のrun_id/requests=[]/cache={}を保存し、既存使用量は保持。欠落音声もemail_disclosure_requiredへ含める。
 - 回帰: test_audio_boundary.py全15件合格。0節時API0回、報告はUNRESOLVED、full_content_verified=false、欠落refを保持し、DELIVER_CURRENT最終化を確認。既存予約・cacheの保持も確認。
 - 音声の対応不足の原因解明・修復は未完了のまま。配信工程の停止だけを修正し、同じRUNで再開。
+
+## 最終部分配信・Gmail証明
+- 確認時刻: 2026-12-15 13:30:28 UTC。
+- delivery=PARTIAL。page_id=4378aa46-08ae-8128-8478-db3d32236cb9
+- ページ: https://app.notion.com/p/136-28-31-43-4378aa4608ae81288478db3d32236cb9
+- 正常成果: 本文13/13、HTML13/13、cover PASS。音声0/13、欠落28:31–43全節。
+- Notion実読戻し: 私訳13・簡易説明13・節section26・chunk3・aliyah研究4・表題/要約/結論・外部出典5URLを当該JSON2と一致確認。embed13、audio0、内部JSON1.1への読者リンク0。表紙metadataはコネクタでは省略されるため、欠如とは断定せずActionsのR2/Notion表紙監査を根拠とする。
+- cover: 2回のfresh生成。1回目は鈴の取付けという主題の未達で不採用、参照入力として再利用なし。2回目は場面のみの観察→意図照合→顔/両腕/両手/輪と紐の接触を実拡大→全体/縮小再確認でPASS。画面外の脚足は未観察。JPEG1200×630・370829 bytes・SHA256=1a8701e14a4487b9e3356802bee38eb0fb3dda411eeb0591cc6338fc2b3b72d6。PUT200、Actionsが同じhashを読戻し確認しNotion表紙に設定。画像binaryをGitHubへ追加せず、一時検品crop削除済み。
+- 音声: AUDIO_QUALITY=BLOCKED、machine_status=PASSは未実装計上の整合のみ。全内容検品PASSではない。境界観察0、API0要求・0秒・見積0USD。修復試行・候補採用・採用音声なし。境界PASSへ昇格せず全13節欠落をメール報告。
+- finalization raw file SHA256=22a238c07e06d3fa4468ab33dd1b24b78c6816998323866005bcbe8876c24fc4（実UTF-8 bytesで計算しdeliveryと一致）。
+- Gmail: to: me（実宛先 nishiharat@gmail.com）、件名「【未完了】136｜出エジプト記28:31–43」、message_id=1a279e4fb7fff044。
+- 送信: 2026-12-15T13:29:39Z（JST22:29:39）。送信前の当日・同件名Sent0件、送信後同message_idを当日Sentで確認。SENTラベルあり。実メールHTML本文は送信内容と完全一致、136-cover.jpg添付・image/jpeg・370829 bytesを確認。音声の確定原因/未確定事項、2件の停止と修正、代替不実施理由、全欠落ref、境界/内容未合格、残作業を実送信済み。
+- 成功到達Actions: 49550621823 completed/success、PARTIAL配信の監査完了。
+- 完全配信・音声修復は未完了。PASS completion.jsonは作成せず、production.jsonのnext_sequence=136、next_passage=テツァヴェ第3（出28:31–43）、last_completed=135を維持。
+- 残作業は上記ラベル対応の実音声検証と合格音声の同一ページ追加。既存正常成果物を再生成/複製せず再開すること。
