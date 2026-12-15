@@ -103,6 +103,40 @@ class BoundaryTest(unittest.TestCase):
     def advance(self):
         return process(self.run, lambda *_: None)
 
+    def test_no_implemented_audio_keeps_zero_usage_and_missing_media_disclosure(self):
+        manifest = read(self.audio / 'audio_manifest.json')
+        manifest.update(status='PARTIAL',
+            failed_verses=[{'ref': v['ref'], 'chapter': v['chapter'],
+                           'verse': v['verse'],
+                           'FAILURE_CODE': 'POCKETTORAH_LABEL_COUNT_MISMATCH'}
+                          for v in manifest['verses']], verses=[])
+        write_json_atomic(self.audio / 'audio_manifest.json', manifest)
+        self.assertFalse(self.advance())
+        desk = self.run / 'audio-boundary'
+        ledger = read(desk / 'usage.json')
+        self.assertEqual(ledger, {'run_id': self.run.name, 'requests': [], 'cache': {}})
+        self.post.assert_not_called()
+        current = read(desk / 'report.json')
+        self.assertEqual(current['observations'], [])
+        self.assertEqual(current['missing_audio_refs'], ['1:1', '1:2', '1:3'])
+        self.assertEqual(current['status'], 'BOUNDARY_OBSERVATIONS_UNRESOLVED')
+        self.decide()
+        self.assertTrue(self.advance())
+        final = read(desk / 'finalization.json')
+        self.assertEqual(final['status'], 'DELIVER_WITH_UNRESOLVED_BOUNDARIES')
+        self.assertEqual(final['missing_audio_refs'], ['1:1', '1:2', '1:3'])
+        self.assertTrue(final['email_disclosure_required'])
+        self.assertFalse(final['full_content_verified'])
+        self.assertEqual(final['usage_sha256'], file_sha(desk / 'usage.json'))
+        self.assertTrue(self.advance())
+        self.post.assert_not_called()
+        # Existing reservations/cache must survive even a later empty job list.
+        ledger.update(api_disabled='LISTENING_REQUEST_FAILED',
+                      requests=[{'id': 1, 'reserved_usd': .01, 'audio_seconds': 1}])
+        write_json_atomic(desk / 'usage.json', ledger)
+        self.assertEqual(observe(self.run, [], self.settings), [])
+        self.assertEqual(read(desk / 'usage.json'), ledger)
+
     def test_all_edges_cache_and_byte_change_rechecks_only_changed_verse(self):
         first = report(self.run)
         self.assertEqual(len(first['observations']), 6)

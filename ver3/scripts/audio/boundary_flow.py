@@ -181,7 +181,7 @@ def finish(run, state, decision, adopted=False):
         'evidence': decision['evidence'], 'decision_sha256': digest(decision),
         'usage_sha256': file_sha(desk / 'usage.json'),
         'report_sha256': file_sha(desk / 'report.json'),
-        'email_disclosure_required': bool(unresolved or state.get('notes')),
+        'email_disclosure_required': bool(unresolved or current['missing_audio_refs'] or state.get('notes')),
     }
     write_json_atomic(desk / 'finalization.json', receipt)
     return True

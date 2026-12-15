@@ -16,3 +16,9 @@ JSON1.1正規化SHA256: 30e39c486bb8b4f5a0201c3154bbf8e6dfd7c5f1f9182b97f15442eb
 - 検証: test_audio_primary_module.py（不足181/過剰184とも全13節計上・音声生成なし・fallback禁止）、test_audio_quality.py全11件、test_audio_fallback_policy.py、test_handoff_contract.py合格。
 - 再開: この修正後、同じRUNのActionsでPARTIAL配信へ進む。現時点でNotion・画像・Gmailは未完了。production next_sequence=136を維持。
 - 残作業: 原音の実音声と全語の照合、ラベル対応の特定、hash固定の補正と再検品。合格した節別音声のみ同じRUN・同じNotionページへ後日追加。画像生成・目視QA・R2、正常媒体のNotion配信、未完了Gmailの実送信とSent確認。
+
+## 再開時の追加障害と修正
+- Actions 49549002452: FileNotFoundError、audio-boundary/usage.json。実装音声0節のためobserve()が使用量台帳を保存せず、finish()でhashを取れなかった。
+- 修正: 空のjob一覧でも初回のrun_id/requests=[]/cache={}を保存し、既存使用量は保持。欠落音声もemail_disclosure_requiredへ含める。
+- 回帰: test_audio_boundary.py全15件合格。0節時API0回、報告はUNRESOLVED、full_content_verified=false、欠落refを保持し、DELIVER_CURRENT最終化を確認。既存予約・cacheの保持も確認。
+- 音声の対応不足の原因解明・修復は未完了のまま。配信工程の停止だけを修正し、同じRUNで再開。

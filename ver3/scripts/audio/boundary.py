@@ -151,6 +151,9 @@ def observe(run, jobs, settings=None):
     ledger = read(ledger_path, {'run_id': Path(run).name, 'requests': [], 'cache': {}})
     if ledger['run_id'] != Path(run).name:
         raise ValueError('Boundary budget belongs to another RUN')
+    # Zero implemented clips still need a durable zero-request receipt.
+    if not ledger_path.exists():
+        write_json_atomic(ledger_path, ledger)
     cache = ledger['cache']
     pending, seen = [], set()
     for job in jobs:
