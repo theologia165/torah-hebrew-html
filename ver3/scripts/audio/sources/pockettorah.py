@@ -290,9 +290,43 @@ def build(data, output):
     word_counts = [len(verse['words']) for verse in data['verses']]
     total_words = sum(word_counts)
     if len(labels) not in (total_words, total_words + 1):
-        fail(
-            f'MAPPING: label count {len(labels)} incompatible with '
-            f'word count {total_words}')
+        # An unresolved label mapping is not a physical-source defect. Do
+        # not guess an offset or trigger replacement speech. Account for
+        # every unavailable verse so healthy independent media can proceed.
+        reason = (f'MAPPING: label count {len(labels)} incompatible with '
+                  f'word count {total_words}; word correspondence unresolved')
+        failed = [
+            _failed_record(
+                int(v.get('chapter', default_chapter)), int(v['verse']),
+                len(v['words']), 'FAILED', 'NOT_RUN', 'NONE',
+                'POCKETTORAH_LABEL_COUNT_MISMATCH', reason)
+            for v in data['verses']
+        ]
+        manifest = {
+            'schema_version': 'audio-1.3', 'status': 'PARTIAL',
+            'sequence': data['sequence'], 'passage': passage,
+            'expected_refs': [v['ref'] for v in failed],
+            'source': {
+                **source_meta, 'pockettorah_commit': POCKETTORAH_SHA,
+                'source_file': source.name, 'source_duration': duration(source),
+                'label_count': len(labels), 'word_count': total_words,
+                'out_of_audio_label_count': None,
+                'mapping_error': reason,
+            },
+            'qa': {
+                'MAPPING_CONFIRMED': False, 'SIGNAL_CHECKED': False,
+                'MODEL_AUDIO_CHECKED': False,
+                'AUDIO_DELIVERY_COMPLETE': False,
+                'AUDIO_VERIFICATION_COMPLETE': False,
+                'target_wps': TARGET_WPS, 'max_atempo': MAX_ATEMPO,
+                'speed_policy': 'SLOWDOWN_ONLY_NO_ACCELERATION',
+            },
+            'verses': [], 'failed_verses': failed,
+        }
+        from audio.manifest import write_json_atomic
+        write_json_atomic(output / 'audio_manifest.json', manifest)
+        print(f'PARTIAL: {reason}; no verse audio generated')
+        return manifest
     source_duration = duration(source)
     word_onsets, explicit_end = normalize_labels(
         labels, total_words, source_duration, source_meta,

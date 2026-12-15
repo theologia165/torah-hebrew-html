@@ -196,6 +196,56 @@ def main():
             str(output),
         ], text=True, capture_output=True)
         assert verify.returncode == 0, verify.stderr
+
+    # 136: incompatible labels must not abort independent-media delivery,
+    # invent onsets, or become physical-missing/TTS failures.
+    from audio.policy import choose_fallback
+    from audio.quality import inspect
+    counts = [6, 16, 15, 10, 14, 10, 13, 24, 10, 12, 17, 11, 24]
+    unmapped = {
+        'sequence': '136',
+        'passage': {'book': 'Exodus', 'chapter': 28,
+                    'start_verse': 31, 'end_verse': 43},
+        'verses': [{'chapter': 28, 'verse': 31 + i,
+                    'words': [{'id': i * 100 + n, 'surface': 'א'} for n in range(count)]}
+                   for i, count in enumerate(counts)],
+    }
+    for label_count in (181, 184):
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory) / '136-fixture'
+            output = run / 'audio'
+            labels = ','.join(str(i / 10) for i in range(label_count)).encode()
+            with patch.object(pockettorah, 'resolve_source', return_value=dict(source_meta)), \
+                    patch.object(pockettorah, 'get_bytes', side_effect=[b'fixture', labels]), \
+                    patch.object(pockettorah, 'duration', return_value=30), \
+                    patch.object(pockettorah, 'normalize_labels') as normalize, \
+                    patch.object(pockettorah, 'split_mp3') as split:
+                result = pockettorah.build(unmapped, output)
+            assert not normalize.called and not split.called
+            assert result['status'] == 'PARTIAL' and result['verses'] == []
+            assert result['source']['label_count'] == label_count
+            assert result['source']['word_count'] == 182
+            assert result['expected_refs'] == ['28:' + str(n) for n in range(31, 44)]
+            assert len(result['failed_verses']) == 13
+            assert all(v['FAILURE_CODE'] == 'POCKETTORAH_LABEL_COUNT_MISMATCH'
+                       and v['MAPPING_STATUS'] == 'FAILED'
+                       and v['SIGNAL_STATUS'] == 'NOT_RUN'
+                       for v in result['failed_verses'])
+            assert not list(output.glob('*_r*.mp3'))
+            verify = subprocess.run([sys.executable,
+                str(Path(__file__).with_name('verify_audio.py')), str(output)],
+                text=True, capture_output=True)
+            assert verify.returncode == 0, verify.stderr
+            (run / 'audio-input.json').write_text(json.dumps(unmapped))
+            report = inspect(run, machine_status='PASS')
+            assert report['current_input_covered'] and report['machine_status'] == 'PASS'
+            assert report['status'] == 'BLOCKED' and not report['AUDIO_VERIFICATION_COMPLETE']
+            for failure, verse in zip(result['failed_verses'], unmapped['verses']):
+                choice = choose_fallback('Exodus.28.' + str(verse['verse']),
+                    failure, verse,
+                    {'eligible_pockettorah_failure_codes': ['POCKETTORAH_SOURCE_TRUNCATED']})
+                assert choice['status'] == 'BLOCKED' and choice['selected_source'] is None
+
     print('PASS: separated PocketTorah adapter and shared processing')
 
 

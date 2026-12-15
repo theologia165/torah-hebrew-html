@@ -218,6 +218,24 @@
       "verification_status": "118_MAPPING_FIX_DELIVERED_SENT_VERIFIED",
       "regression": "test_audio_primary_module.py: exact23verse265word mapping to Yitro6; omitted/reordered verses and changedwordcount rejected; unrelated range unchanged; existing source fingerprint, silence, slowdown andffmpeg regression retained",
       "remaining": "番号対応障害は復旧・配信済み。境界の神名慣用読みの自動FAILはメール開示済み。全語内容検品は別途PENDING。Yitro7は番号検索・範囲の回帰検証済みで次RUNの実ラベル数検証は未実施。"
+    },
+    {
+      "id": "AUDIO-136-LABEL-COUNT",
+      "sequences": [
+        "136"
+      ],
+      "symptom": "Tetzaveh-3のラベル181個に対し、当該RUN WLC朗読対象は182語。全節分割前に停止した。",
+      "cause": "ラベル数と本文語数の非互換は確定。どの語の対応が不足するか、原音に欠損があるかは原因未確定。",
+      "evidence_level": "CURRENT_INPUT_AND_ACTIONS_LOG",
+      "evidence": [
+        "Actions 49547503788 / job 152552564050: FAIL: MAPPING: label count 181 incompatible with word count 182",
+        "136-20261215-r1/json1.1.json: Exod.28.31–43, 13 verses, 182 read-aloud tokens"
+      ],
+      "failure_code": "POCKETTORAH_LABEL_COUNT_MISMATCH",
+      "implementation_status": "PARTIAL_MANIFEST_PRESERVES_INDEPENDENT_MEDIA",
+      "verification_status": "MAPPING_UNRESOLVED_NO_VERSE_AUDIO_PUBLISHED",
+      "regression": "test_audio_primary_module.py: deficient/excess label counts account for all 13 verses without splitting, normalization or replacement; verify_audio accepts honest PARTIAL; policy blocks TTS for mapping failure.",
+      "remaining": "原音と全語の実音声照合、ラベル対応の特定、必要なら音源hash固定の対応profileを実装・再検品。同じRUN・Notionページへ合格音声だけを追加する。"
     }
   ],
   "excluded_incidents": [
