@@ -37,3 +37,12 @@ JSON1.1正規化SHA256: 30e39c486bb8b4f5a0201c3154bbf8e6dfd7c5f1f9182b97f15442eb
 - 成功到達Actions: 49550621823 completed/success、PARTIAL配信の監査完了。
 - 完全配信・音声修復は未完了。PASS completion.jsonは作成せず、production.jsonのnext_sequence=136、next_passage=テツァヴェ第3（出28:31–43）、last_completed=135を維持。
 - 残作業は上記ラベル対応の実音声検証と合格音声の同一ページ追加。既存正常成果物を再生成/複製せず再開すること。
+
+
+## 2026-12-16 再開監査・停止報告
+本番入口とproduction stateから同じ136 RUNを継続。新RUN/新Notion/研究/画像を生成しない。実行中Actionsなし、既存delivery PARTIAL、HTML13、audio0、cover PASS。Notion既存ページ4378aa46-08ae-8128-8478-db3d32236cb9を本日読戻し、当該JSON2の私訳/簡易説明13、節section26、chunk3、aliyah4と一致、embed13/audio0を確認。
+残る障害はPOCKETTORAH_LABEL_COUNT_MISMATCH: labels181 / read-aloud words182。全13節のMAPPING未確定。物理欠損は未確定で、承認方針外のTTSや推測cutを使わない。本日音声再生成・有償観察・境界修復は0回。
+音声対応の根拠が更新されないため通常実行は進行不能。原音全語照合→対応特定→hash固定補正→再生成/検品→同一ページ音声追加が必要。production136・第3アリヤー・last135を維持し、PASS completion.jsonは作成しない。
+2026-12-16当日同件名Sent0件を確認後、to:me「【未完了】136｜出エジプト記28:31–43」を実送信。message_id=1a27ef2a40841a82。SENTラベルと当日Sent検索で一致、HTML本文完全一致、136-cover.jpg 370829 bytes添付を確認。添付は当該RUN合格hashと一致した既存JPEG。原因/未確定事項/媒体数/未実装全節/境界観察0/修復なし/残作業を報告。
+持続する固定データ不一致で先へ進めず、同じ未完了報告の反復を避けるため、朝一トーラーVer.3の自動実行を一時停止（is_enabled=false確認）。日課全体が完了したための停止ではない。ラベル対応修復と検品後に再開する。
+本記録コミット後に指定Ver.3 Actionsを同じRUNで再実行し、同一page_idのPARTIALとstate不進行を確認する。
