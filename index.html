@@ -1014,9 +1014,9 @@ for(const ref of refs){
   }
 }
 const chapterRefs=ref=>byChapter.get(chID(ref))||[];
-const editionFamily=ref=>isLxx(ref)?'lh':isNT(ref)?ntFamily:'hljeotpnm';
-const editions=ref=>pack(ids(editionFamily(ref)).filter(v=>v==='l'||(v==='h'&&isLxx(ref))||recorded(v,ref)));
-const selectable=ref=>isNT(ref)?pack(ids(ntFamily).filter(v=>greek(v)||hasData(v,ref))):editions(ref);
+const editionFamily=ref=>isLxx(ref)?'lhjeotpnm':isNT(ref)?ntFamily:'hljeotpnm';
+const editions=ref=>pack(ids(editionFamily(ref)).filter(v=>v==='l'||(isLxx(ref)?v==='h'||versesFor(v,ref).length:recorded(v,ref))));
+const selectable=ref=>isLxx(ref)?editionFamily(ref):isNT(ref)?pack(ids(ntFamily).filter(v=>greek(v)||hasData(v,ref))):editions(ref);
 const filterEditions=(order,allowed)=>{
   const keep=new Set(ids(allowed));
   return pack(ids(order).filter(v=>keep.has(v)));
@@ -1049,6 +1049,7 @@ for(const [ref,[,,targets]] of Object.entries(greekRows)){
 function versesFor(v,ref){
   if(v==='l'&&!isLxx(ref))return greekByWlc.get(ref)||[];
   if(v==='h'&&isLxx(ref))return greekRows[ref][2];
+  if(v!=='l'&&isLxx(ref)&&containsEdition(editionFamily(ref),v))return greekRows[ref][2].filter(r=>hasData(v,r));
   return hasData(v,ref)?[ref]:[];
 }
 function adjacentRef(ref,delta){
@@ -1192,7 +1193,7 @@ const initial={
   ref:'Gen.1.1',mode:'parallel',list:'hlje',single:'h',word:'h.Gen.1.1.1',
   dh:'dt',dg:'dt',da:'dt',dm:'dt',pin:0,size:100,split:0,height:0,pane:'reader',
   via:'h.Gen.1.1.1',type:'lemma',q:'',src:'h',scope:'all',order:'asc',
-  readAt:'',hitsAt:'',lexAt:0
+  readAt:'',hitsAt:'',lexAt:0,wlcList:''
 };
 const dictKey=v=>v==='h'?'dh':v==='m'?'dm':annotated(v)?'da':'dg';
 const dictOptions=v=>v==='h'?{dt:'DT 簡易辞書',bdb:'BDB',strong:'Strong’s',index:'OSHB 索引',halot:'HALOT'}:
@@ -1348,6 +1349,8 @@ function parseState(hash){
   const defaultList=isNT(s.ref)?ntDefault(s.ref):isLxx(s.ref)?'lh':allowed.filter(x=>initial.list.includes(x)||x===original(s.ref)).join('');
   if((isLxx(s.ref)||isNT(s.ref))&&!p.has('list'))s.list=defaultList;
   s.list=pack(uniq(ids(s.list).filter(x=>allowed.includes(x))))||defaultList;
+  s.wlcList=isLxx(s.ref)?pack(uniq(ids(filterEditions(s.wlcList,editionFamily('Gen.1.1'))))):'';
+  if(isLxx(s.ref))s.list=pack(uniq(['l',...ids(s.list)]));
   if(!allowed.includes(s.single))s.single=ids(s.list)[0];
   if(isNT(s.ref)&&!p.has('word')){
     const selected=s.mode==='single'?s.single:ids(s.list).find(v=>ancient(v)&&hasData(v,s.ref));
@@ -1823,7 +1826,7 @@ function paintHeader(){
 }
 function paintReadingHead(){
   const parallel=s.mode==='parallel';
-  const readable=ids(editions(s.ref)).filter(v=>versesFor(v,s.ref).length);
+  const readable=ids(isLxx(s.ref)?'lh':editions(s.ref)).filter(v=>versesFor(v,s.ref).length);
   if(!parallel&&!readable.includes(s.single))readable.push(s.single);
   $('#readingHead').innerHTML=heading('BookOpen','聖書本文','readingTitle')+
     `<div class="controls">
@@ -1860,6 +1863,7 @@ const grip=()=>'<span class="grip">'+ic('GripHorizontal',16)+'</span>';
 const moveAttrs=v=>'data-move-edition="'+v+'" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"';
 function editionLabel(v,title){
   const label=badge(v)+'<span>'+esc(title)+'</span>';
+  if(v==='l'&&isLxx(s.ref))return label;
   return btn('reorder',grip()+label,'edition-label',versions[v].code+' '+title+' を並べ替え（ドラッグ、または Alt＋↑↓）',moveAttrs(v));
 }
 function rowMeta(v,r,showRef=false,basis=false,parallel=false){
@@ -1872,7 +1876,7 @@ function rowMeta(v,r,showRef=false,basis=false,parallel=false){
 function parallelEdition(v,ref){
   const targets=versesFor(v,ref);
   const aligned=(v==='h'&&isLxx(ref))||(v==='l'&&!isLxx(ref));
-  const missing=targets.length?'':isNT(ref)?missingNt(v,ref,true):isLxx(ref)?({
+  const missing=targets.length?'':isNT(ref)?missingNt(v,ref,true):isLxx(ref)&&greekRows[ref][2].length?'対応するWLCの節に、この版の本文は未収録です。':isLxx(ref)?({
     2:'節対応表でWLC側の対応なしとされています。',
     3:'章節対応表の対象外です。七十人訳の本文は読めます。',
     4:'英語式の中間番号からWLCへの接続を確認できていません。',
@@ -1882,7 +1886,7 @@ function parallelEdition(v,ref){
     const review=(aligned||v==='l')&&greekRows[greekRef]?.[1]===1;
     const note=review&&!(v==='h'&&isLxx(ref))
       ?'<p class="alignment-note">対応は要確認（一部対応・複数候補・原資料の注意を含む） '+href(pairSource(greekRef),'節対応表')+'</p>':'';
-    return '<div class="parallel-verse">'+rowMeta(v,r,v==='l'||aligned,aligned,true)+note+makeVerse(v,r)+ntTranscript(v,r)+'</div>';
+    return '<div class="parallel-verse">'+rowMeta(v,r,v==='l'||isLxx(ref),aligned,true)+note+makeVerse(v,r)+ntTranscript(v,r)+'</div>';
   }).join(''):`<div class="meta">${editionLabel(v,versionName(v))}${isWitness(v)?btn('ntCoverage:'+v,'収録箇所','link nt-neighbor'):''}</div>${isNT(ref)?missing:'<p class="missing">'+missing+'</p>'}`;
   return `<article class="translation" data-edition="${v}">${content}</article>`;
 }
@@ -2847,7 +2851,7 @@ function reorderEdition(handle,target,keyboard=false){
 }
 function editionRows(handle){
   return popup.contains(handle)?[...popup.querySelectorAll('[data-move-edition]')]:
-    [...$('#reading').querySelectorAll('[data-edition]')];
+    [...$('#reading').querySelectorAll('[data-edition]')].filter(row=>!isLxx(s.ref)||row.dataset.edition!=='l');
 }
 const rowVersion=row=>row.dataset.edition||row.dataset.moveEdition;
 document.addEventListener('keydown',e=>{
@@ -3663,20 +3667,25 @@ function chooseWord(t){
 function readingPatch(ref,forced='',index=0){
   const choices=selectable(ref),changeFamily=editionFamily(s.ref)!==editionFamily(ref);
   const profile=editionProfile(ref);
-  const ordered=filterEditions(changeFamily?profile.order:currentOrder(),choices);
+  const carry=isLxx(ref)?filterEditions(s.list,choices)||'l':isLxx(s.ref)&&!isNT(ref)?s.wlcList:'';
+  const ordered=filterEditions(carry?editionOrder(editionFamily(ref),carry,profile.order):changeFamily?profile.order:currentOrder(),choices);
   const previous=editions(s.ref);
   let enabled=s.list;
-  if(changeFamily){
+  if(carry){
+    enabled=carry;
+  }else if(changeFamily){
     enabled=profile.enabled||(isNT(ref)?ntDefault(ref):isLxx(s.ref)?'hl':choices);
   }else if(!isNT(ref)){
     enabled+=[...profile.enabled].filter(v=>!previous.includes(v)).join('');
     if(!profile.enabled&&previous===original(s.ref)&&choices.length>1)enabled=choices;
   }
-  const list=filterEditions(ordered,[...ids(enabled),forced])||(isNT(ref)?ntDefault(ref):ordered);
+  const selectedList=filterEditions(ordered,[...ids(enabled),forced])||(isNT(ref)?ntDefault(ref):carry?original(ref):ordered);
+  const list=isLxx(ref)?pack(uniq(['l',...ids(selectedList)])):selectedList;
+  const wlcList=isLxx(ref)?(isLxx(s.ref)?s.wlcList:isNT(s.ref)?'':s.list):'';
   const single=forced||((isNT(ref)&&greek(s.single)&&s.single!=='l')||hasData(s.single,ref)?s.single:original(ref));
   const v=forced||(s.mode==='single'?single:ids(list).find(v=>ancient(v)&&versesFor(v,ref).length));
   const word=firstWord(v,ref,index);
-  return {ref,list,single,word:s.pin&&!forced?s.word:word,pin:forced?0:s.pin,pane:'reader'};
+  return {ref,list,wlcList,single,word:s.pin&&!forced?s.word:word,pin:forced?0:s.pin,pane:'reader'};
 }
 function showReading(patch,jumpToEdition=false){
   update({...patch,readAt:''});
@@ -3800,6 +3809,7 @@ function editionMenu(node){
   const rows=ids(order).map(v=>{
     const on=containsEdition(s.list,v);
     const check=`<span class="box ${on?'checked':''}">${on?ic('Check',14):''}</span>`;
+    if(v==='l'&&isLxx(s.ref))return btn('edition:l',check+badge(v)+versionName(v)+'（先頭に固定）','menu-line','','disabled aria-pressed="true"');
     return btn('edition:'+v,grip()+check+badge(v)+versionName(v),'menu-line','',moveAttrs(v)+' aria-pressed="'+on+'"');
   }).join('');
   pop(`<div class="caption">聖書を選択　·　ドラッグで並べ替え</div>${btn('ntLibrary',ic('LibraryBig',16)+'新約本文・写本を探す','menu-line link')}<hr>${rows}<hr>${btn('close','完了','solid full')}`,node,'edition-menu');
