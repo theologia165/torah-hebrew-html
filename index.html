@@ -2383,6 +2383,47 @@ const personalKey='private-septuagint-v1';
 function personalCipher(iv){
   return {name:'AES-GCM',iv,additionalData:new TextEncoder().encode(personalKey)};
 }
+
+// The original two-column OCR stored every printed line as a newline.
+// Reflow the reading copy only, including previously encrypted imports.
+function reflowMuraoka(text,compounds){
+  const lines=text.trim().split(/\r\n?|\n/).map(line=>line.trim());
+  const marker=/^(?:[*†‡]\s*)?(?:[1-9]\d?|[IVX]+|[A-Ha-h]|Cf)\.\s/u;
+  const paragraphs=[];
+  let paragraph='';
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i],prev=lines[i-1];
+    if(!line){
+      if(paragraph)paragraphs.push(paragraph);
+      paragraph='';
+      continue;
+    }
+    if(!paragraph){paragraph=line;continue}
+    // OCR also renders the dagger after a grammatical heading as f, [ or |.
+    const heading=i===1&&prev.length<40&&/(?:\.\s*f?|[†‡*|\[])$/u.test(prev);
+    const range=/\d[-–]$/.test(prev)&&/^\d/.test(line);
+    if(heading||(!range&&marker.test(line))){
+      paragraphs.push(paragraph);
+      paragraph=line;
+      continue;
+    }
+    const left=prev.match(/([\p{L}\p{M}]+)([-\u00ad])$/u);
+    const right=left&&line.match(/^[\p{L}\p{M}]+/u);
+    if(right){
+      const word=(left[1]+'-'+right[0]).toLowerCase();
+      const compound=left[2]==='-'&&(compounds.has(word)||
+        /^(?:(?:well|self|non|half|all)-|so-called$|(?:long|short)-term$|one-sided$)/.test(word)||
+        /^[A-Z][a-z]+$/.test(left[1])&&/^[A-Z][a-z]/.test(line));
+      if(!compound)paragraph=paragraph.slice(0,-1);
+      paragraph+=line;
+    }else{
+      const tight=range||/^[,.;:!?%)\]]/.test(line)||/[(\[]$/.test(prev);
+      paragraph+=(tight?'':' ')+line;
+    }
+  }
+  if(paragraph)paragraphs.push(paragraph);
+  return paragraphs.join('\n');
+}
 function personalLexicons(raw){
   const input=JSON.parse(raw);
   if(input.format!=='dtworks-lxx-personal-1')throw Error();
@@ -2397,6 +2438,12 @@ function personalLexicons(raw){
       return [head,text,[],[],p===q?p:p+'–'+q];
     });
   }
+  // Retain hyphens attested inside words elsewhere in the same private book.
+  const compounds=new Set();
+  for(const [,text] of result.mur){
+    for(const word of text.match(/[A-Za-z]+-[A-Za-z]+/g)||[])compounds.add(word.toLowerCase());
+  }
+  for(const row of result.mur)row[1]=reflowMuraoka(row[1],compounds);
   return result;
 }
 async function restorePersonalLexicons(key){
