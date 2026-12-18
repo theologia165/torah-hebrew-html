@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src 'self'; img-src https://archive.org/download/ https://*.archive.org; base-uri 'none'; form-action 'none'">
   <title>DTWorks ｜ 聖書研究</title>
   <style>:root{
   --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;
@@ -428,6 +428,52 @@ dialog::backdrop{background:#112d2a5c}
   .nt-input input::placeholder{font-size:12px}
   .nt-dialog{height:90dvh;max-height:90dvh}
 }
+
+#dictHead{flex-wrap:wrap;gap:6px 12px;padding-block:8px}
+#dictHead .segment button{padding-inline:10px}
+#dictTitle{flex:1;gap:0}
+.reference-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#dictHead .controls{gap:6px;min-width:0}
+#dictHead .pick{max-width:min(25vw,225px)}
+#dictHead .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dictHead.holding h2:after{margin-left:5px}
+.reference-volume{padding-top:8px}
+.scan-page{overflow:auto}
+.scan-page img{width:100%;cursor:zoom-in}
+.scan-page .actual{width:auto;max-width:none;cursor:zoom-out}
+.ref-tools,.ref-source,.book-line,.ref-links{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font:500 13px/1.6 var(--sans)}
+.ref-tools{padding:2px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.ref-tools bdi,.book-line bdi{font-size:18px;color:var(--teal)}
+.ref-tools .outline,.ref-tools .link{padding:0 8px;min-width:26px;height:28px}
+.ref-tools button:disabled{opacity:.4}
+#volumeSearch{border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;padding:0 2px 0 8px;flex:1 1 132px;max-width:285px}
+#volumeSearch input{min-width:0;flex:1;height:28px;border:none;background:transparent}
+.ref-note,.ref-related,.ref-source{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:4px}
+.ref-source{margin:12px 0 2px;border-top:1px solid var(--line);padding-top:8px}
+.ref-source summary,.ref-related summary{cursor:pointer}
+.reference-volume h3{font:600 20px/1.35 var(--latin);margin:6px 0;color:var(--teal)}
+.reference-text{white-space:pre-line;font:calc(var(--s) + 4px)/1.58 var(--latin);unicode-bidi:plaintext}
+.ref-links{margin:8px 0}
+.citation,.chapter-link{color:#8d450e;background:#fff3db;border:1px solid #f1d4aa;padding:3px 10px;border-radius:5px;font-weight:600;font-size:13px;white-space:nowrap}
+.chapter-link{display:inline;padding:0 2px;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.citation:hover,.chapter-link:hover{background:#f9e1b6}
+#readingHead:has(#bookReturn){flex-wrap:wrap}
+#readingHead:has(#bookReturn) h2{display:none}
+.ref-occurrence{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:flex-start;white-space:normal;height:auto;border-bottom:1px solid var(--line);text-align:start;padding:8px 2px}
+.ref-occurrence span{color:var(--teal);font:600 13px/1.5 var(--sans);flex-shrink:0}
+.ref-occurrence bdi{font:19px/1.5 var(--latin)}
+@media(max-width:840px){
+  #dictHead{padding:6px 10px}
+  #dictHead .segment button{padding-inline:7px}
+  #dictHead .pick{max-width:50vw}
+  #dictHead .controls{margin-left:auto}
+  #dictForm{max-width:42vw}
+  #dictTitle{flex:1 1 64px}
+  #readingHead:has(#bookReturn){padding-block:5px}
+  #bookReturn{margin-inline:auto}
+  .ref-tools{gap:6px}
+  .ref-tools .link{padding:0 4px}
+}
 .search:has(#studyTabs){position:relative}
 .study-switch,.classic-heading,.classic-verses{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .study-switch{padding:12px var(--pad);background:#f7faf9;border-bottom:1px solid var(--line)}
@@ -602,10 +648,11 @@ dialog::backdrop{background:#112d2a5c}
   <div id="popup" hidden></div>
   <input id="bdagFile" type="file" accept=".json,application/json" hidden>
   <input id="halotFile" type="file" accept=".json,application/json" hidden disabled>
+  <input id="personalLexicons" type="file" accept=".json,application/json" hidden disabled>
   <dialog aria-labelledby="dialogTitle"></dialog>
   <div id="toast" role="status" hidden></div>
   <script>'use strict';
-const pristineShell="\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  \u003cmeta name=\"color-scheme\" content=\"light\">\n  \u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'\">\n  \u003ctitle>DTWorks ｜ 聖書研究\u003c/title>\n  \u003cstyle>:root{\n  --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;\n  --line:#dce4e2;--muted:#617371;--dim:#738380;--gold:#f4c878;--mark:#ffebad;--pad:clamp(16px,1.55vw,30px);\n  --sans:\"Segoe UI\",\"Noto Sans JP\",\"Yu Gothic UI\",\"Hiragino Kaku Gothic ProN\",Meiryo,sans-serif;\n  --jp:\"Yu Mincho\",\"Noto Serif JP\",\"Hiragino Mincho ProN\",serif;\n  --latin:Georgia,\"Times New Roman\",serif;--he:\"Noto Serif Hebrew\",\"Times New Roman\",serif;\n  --gr:\"Times New Roman\",\"Noto Serif\",serif;\n  --gap:16px;--s:clamp(13px,.98vw,15px);--title:clamp(16px,1.2vw,19px);\n}\n*{box-sizing:border-box}\nhtml,body,h1,h2,h3,p{margin:0}\nbody{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:var(--s)/1.55 var(--sans);-webkit-font-smoothing:antialiased}\nbutton,select,input,textarea{font:inherit;color:inherit}\nbutton,select,summary{cursor:pointer}\nbutton{border:0;padding:0;background:none;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:560;border-radius:6px;transition:background-color .13s,color .13s}\nbutton:hover{color:var(--teal);background:var(--hover)}\nbutton:disabled{opacity:.35;cursor:default}\nbutton:focus-visible,a:focus-visible,summary:focus-visible,.bar:focus-visible,.pick:focus-within{outline:2px solid #c38e36;outline-offset:2px}\nsvg{flex-shrink:0;display:block}\na{color:var(--teal);text-decoration:none;display:inline-flex;gap:4px;align-items:center}\na:hover{text-decoration:underline;text-underline-offset:3px}\n[hidden]{display:none!important}\n[lang=he],[lang=arc]{font-family:var(--he)}\n[lang=grc]{font-family:var(--gr)}\nbdi{unicode-bidi:isolate}\ninput,textarea{min-width:0;border:1px solid #c9d5d1;border-radius:6px;outline:0;padding:8px 10px}\ninput:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 2px #12675f1c}\nhr{border:0;border-top:1px solid var(--line);margin:6px 0}\nsmall{font-weight:500}\n.icon{width:32px;height:32px;color:var(--muted);flex-shrink:0}\n.outline,.solid{border:1px solid #d0dbd7;min-height:34px;padding:6px 11px;line-height:1.4;white-space:nowrap;background:white;box-shadow:0 1px 2px #17393205}\n.outline:hover{background:#f3f8f6;border-color:#9ab9b2}\n.solid,.submit{background:var(--teal);color:white;border-color:transparent}\n.solid:hover,.submit:hover{background:#0f524c;color:white}\n.full{width:100%}\n.pick{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;font-weight:540;white-space:nowrap;min-width:0;border-radius:6px}\n.pick span{overflow:hidden;text-overflow:ellipsis}\n.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0}\n.pick select option{color:var(--ink);background:white}\n.pick svg:last-of-type{opacity:.8}\n.divider{display:inline-block;height:21px;width:1px;background:var(--line);margin:0 5px}\n.topbar{flex:none;height:68px;background:var(--deep);display:flex;align-items:center;padding:0 clamp(18px,1.9vw,38px);color:#f8fcfa;gap:clamp(24px,3vw,55px)}\nh1{font:600 28px/1 var(--latin);letter-spacing:-.7px;display:flex;gap:11px;align-items:center}\n.symbol{width:39px;height:36px;color:#f2ce89}\n.topbar nav,.ref-group,.controls,.segment,.panel-head,.meta,.filters,.font-line,.modal-head,.modal-end,.copy-field,#summary,#summary>div,footer,footer>div{display:flex;align-items:center}\n.topbar button{color:#f8fcfa}\n.topbar button:enabled:hover,.ref-group .pick:hover{background:#ffffff20;color:#fff}\n.topbar .divider{background:#ffffff38}\n#passage{gap:6px}\n.ref-group{border:1px solid #ffffff38;border-radius:7px;background:#ffffff0e}\n.ref-group .pick{min-width:76px;gap:13px;padding:0 12px 1px;height:36px;font-size:calc(var(--s) + 1px);border-radius:0}\n.ref-group .pick+.pick{border-left:1px solid #ffffff36}\n.ref-group .book{min-width:124px}\n.ref-group .basis{min-width:74px}\n.ref-group .book span{max-width:clamp(105px,18vw,235px)}\n#actions{margin-left:auto;gap:12px}\n#actions .bare{padding:8px 9px;gap:8px;font-size:calc(var(--s) + .5px);font-weight:520}\n#actions .account{display:inline-flex;align-items:center;border-radius:7px;color:inherit;text-decoration:none;white-space:nowrap}\n#actions .account:hover{background:#ffffff20}\n#actions .share{padding:8px 16px;background:#f5faf8;color:#134d46;gap:8px;font-weight:660}\n#actions .share:hover{background:#daede7}\nmain{display:grid;grid-template-columns:clamp(465px,calc(var(--width) - var(--gap)/2),calc(100% - 350px - var(--gap))) var(--gap) minmax(0,1fr);flex:1;min-height:0;margin:var(--gap) var(--gap) 0}\n.left{display:grid;grid-template-rows:clamp(205px,calc(var(--height) - var(--gap)/2),calc(100% - 175px - var(--gap))) var(--gap) minmax(0,1fr);container-type:inline-size;min-height:0;min-width:0}\n.pane{background:#fff;display:flex;flex-direction:column;border:1px solid #d5dfdc;box-shadow:0 2px 4px #183b3611,0 1px 1px #183b3603;border-radius:12px;overflow:hidden;min-height:0;min-width:0}\n.bar{display:grid;place-items:center;touch-action:none;border-radius:4px}\n.bar:after{content:\"\";background:#b7c6c1;width:30px;height:3px;border-radius:3px}\n.bar:hover:after,.bar:focus-visible:after{background:var(--teal)}\n.horizontal{cursor:row-resize}\n.vertical{cursor:col-resize}\n.vertical:after{height:30px;width:3px}\n.dragging{user-select:none}\n.scroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#ccd8d4 transparent}\n.panel-head{justify-content:space-between;gap:8px;min-height:59px;padding:10px var(--pad);border-bottom:1px solid var(--line);flex:none}\nh2{font-size:var(--title);display:flex;align-items:center;gap:10px;letter-spacing:.03em;line-height:1.4;font-weight:670;white-space:nowrap}\nh2 svg{color:var(--teal);stroke-width:2}\n.controls{gap:11px}\n.segment{padding:3px;gap:2px;background:#edf2f0;border-radius:7px}\n.segment button{height:30px;padding:0 13px;color:#526663;font-weight:550}\n.segment button:hover{background:#dee7e4}\n.segment .on,.segment .on:hover{color:white;background:var(--teal);box-shadow:0 1px 3px #0f3a321c;border-radius:5px}\n.size{font:600 21px/1 var(--latin);letter-spacing:-.6px;gap:0;color:#3d5450}\n.size small{font-size:17px;font-weight:600;margin-top:3px}\n#reading{padding:0 calc(var(--pad) + 5px);display:flex;flex-direction:column}\n#verseNav{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:4px var(--pad);border-top:1px solid var(--line)}\n#verseNav button:disabled{pointer-events:none}\n.translation{flex:none;padding:4px 0 5px}\n.translation+.translation,.line+.line{border-top:1px solid #e1e8e5}\n.parallel-verse+.parallel-verse{margin-top:4px;padding-top:4px;border-top:1px solid #e1e8e5}\n.parallel .version-h,.parallel .version-j{line-height:1.45}\n.parallel .version-l,.parallel .version-g,.parallel .version-e{line-height:1.38}\n.edition-label{gap:7px;text-align:left;font:inherit;letter-spacing:inherit;min-height:25px;padding-right:5px;touch-action:none}\n.grip{display:grid;place-items:center;color:#768d88;touch-action:none}\n.grip svg{transform:rotate(90deg)}\n[data-move-edition]{cursor:grab;user-select:none;-webkit-touch-callout:none}\n.edition-menu{width:max-content}\n.edition-menu .menu-line{gap:9px;text-align:left;padding:8px}\n.edition-menu .box{flex:none;cursor:pointer}\n.edition-menu .grip{width:24px;min-height:26px}\n.moving-edition,.moving-edition *{cursor:grabbing!important;user-select:none}\n.moving-edition .word:hover{background:transparent;color:inherit}\n.moving-edition .moving-row{background:var(--selected);opacity:.6}\n.insert-before{box-shadow:inset 0 3px var(--teal)}\n.insert-after{box-shadow:inset 0 -3px var(--teal)}\n.move-preview{position:fixed;z-index:15;pointer-events:none;padding:6px 10px;background:white;border:1px solid #8bbab0;border-radius:7px;box-shadow:0 3px 12px #143d3a38}\n.alignment-note{font-size:.85em;color:#785c35;margin:3px 0}\n.basis-link{font-size:.82em;white-space:nowrap;color:var(--teal);padding:3px 6px}\n.meta{gap:10px;color:#536865;font-size:calc(var(--s) - .5px);letter-spacing:.02em;font-weight:550;line-height:1.4;min-height:23px}\n.badge{display:inline-flex;justify-content:center;align-items:center;min-width:43px;height:22px;font:700 12px/1 \"Segoe UI\",var(--sans);letter-spacing:.035em;border-radius:4px;padding:0 7px;flex-shrink:0}\n.b-h{background:#dcefe8;color:#176355}\n.b-l,.b-g{background:#e2e9fa;color:#405b96}\n.b-j{background:#f8ebd8;color:#905721}\n.b-e{background:#eee8f8;color:#65528a}\n.b-o,.b-t,.b-p,.b-n,.b-m{background:#f3e6db;color:#764b32}\n.version-o,.version-t,.version-p,.version-n,.version-m{font-family:var(--he);font-size:calc(24px * var(--size));line-height:1.75}\n.meta .copy{margin-left:auto;height:25px;width:26px;color:#849592}\n.copy:hover,.save:hover{color:var(--teal)}\n.script{font-weight:400;color:#162624;line-height:1.55;letter-spacing:0;overflow-wrap:anywhere}\n.version-h{font-size:calc(var(--size) * clamp(29px,2.42vw,42px));line-height:1.68;word-spacing:.045em}\n.version-l,.version-g{font-size:calc(var(--size) * clamp(22px,1.8vw,32px));line-height:1.45}\n.version-j{font-family:var(--jp);font-weight:520;font-size:calc(var(--size) * clamp(18px,1.38vw,25px));letter-spacing:.04em;line-height:1.7}\n.version-e{font:400 calc(var(--size) * clamp(18px,1.42vw,26px))/1.55 var(--latin)}\n.word{display:inline;font:inherit;line-height:1.31;letter-spacing:inherit;background:transparent;border-radius:4px;padding:0 .035em;margin:0 -.035em;cursor:pointer;-webkit-touch-callout:none;transition:none}\n.word.match{background:#fff3cc;box-shadow:inset 0 -1px #f0d58d}\n.word:hover,.word:focus-visible{background:#d9efe9;color:#12483e}\nmark,.word.chosen{border-radius:4px;background:var(--mark);color:#32270e;padding:0 .095em;margin:0 -.095em;box-shadow:0 1px 0 #e7ba62}\n.word.chosen:hover{background:#ffe18a}\n.sticky{background:white;position:sticky;top:0;z-index:1;flex:none;padding:12px 0;border-bottom:1px solid var(--line)}\n.line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 8px;align-items:baseline;flex:none}\n.line.active{background:#f2f8f5;box-shadow:inset 3px 0 var(--teal)}\n.number{font-size:14px;color:var(--teal);height:30px}\n.line .version-h{font-size:calc(var(--size) * clamp(25px,2.04vw,37px));line-height:1.8}\n.line .version-l,.line .version-g{font-size:calc(var(--size) * clamp(20px,1.66vw,30px));line-height:1.65}\n#dictHead{min-height:55px}\n#dictHead.holding h2:after{content:\"保持中\";background:var(--selected);color:var(--teal);font:600 12px/1.6 var(--sans);padding:1px 6px;border-radius:4px}\n#dictHead .pick{min-width:78px}\n#dictTitle{min-width:0}\n#dictForm{min-width:0;max-width:32vw;color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 clamp(19px,2vw,27px)/1.15 var(--latin)}\n#dictForm:empty{display:none}\n#dictForm[dir=rtl]{font-family:var(--he)}\n.pressed,.marked svg{color:var(--teal);fill:#d3ebe5}\n.pressed{background:var(--hover)}\n.dictionary-content{padding:14px var(--pad) 22px;font-size:calc(var(--s) + 2px);line-height:1.7;overflow-wrap:anywhere}\n.dictionary-note{margin-top:7px;color:var(--muted);font-size:13px}\n.muted{color:var(--muted);font-size:var(--s);font-weight:550;white-space:nowrap}\n.analysis-origin,.menu-origin,.supplement,.raw-parse,.usage{font-size:13px;line-height:1.6;color:var(--muted)}\n.analysis-origin{margin-top:3px;color:var(--teal);font-weight:550}\n.analysis-origin a,.supplement a{color:inherit}\n.analysis-origin.uncertain,.menu-origin,.supplement{color:#85571c}\n.context-note{max-width:100%;font-size:13px;line-height:1.55;color:#52625e;overflow-wrap:anywhere}\n.context-note strong,.result-ref small.context-result{color:#85571c;font-weight:600}\n.context-note bdi{font-size:19px;line-height:1.35}\n.context-note mark{border-radius:3px;background:#faeacf;color:#574022}\n.context-note a{color:var(--teal)}\n.context-dictionary mark{color:#15594b;background:#def2ea;padding:1px 4px;border-radius:3px}\n.context-dictionary details{font-size:14px;color:var(--muted);line-height:1.6}\n.context-dictionary summary{font-size:13px;color:var(--teal)}\n.raw-parse{margin-top:5px;overflow-wrap:anywhere}\n.menu-origin{padding:0 12px 5px}\n.usage p{margin:0 0 7px}\n.usage>div{margin-bottom:5px}\n.usage .link{display:block;max-width:100%;text-align:left;white-space:normal;line-height:1.7}\n.usage bdi{font-size:19px;font-weight:400}\n.usage mark{padding-inline:2px}\n.result-pages{display:flex;align-items:center;justify-content:space-between;padding:2px 12px;border-bottom:1px solid var(--line);color:var(--muted)}\n.bdag-entries{display:grid;gap:14px;min-width:0}\n.bdag-entry header,.bdb-entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:3px}\n.bdag-entry header bdi,.bdb-entry header bdi{font-weight:650}\n.bdag-entry header small,.bdb-entry header small{color:#627b75;font-size:12px}\n.bdag-text{white-space:pre-line}\n.bdb-entry header a{font-size:12px;color:var(--teal)}\n.bdb-entry header a svg{margin-left:4px;vertical-align:middle}\n.bdb-entry bdi[dir=rtl]{font-size:1.13em}\n.notice{color:#856023;font-size:var(--s)}\n.link{color:var(--teal);font-weight:600;padding:3px 4px;margin:0 -4px}\n.search{container-type:inline-size}\n#searchHead{border-bottom:0;padding-bottom:6px}\n.reset,.sort,.quiet{color:var(--muted);padding:5px 4px;font-size:calc(var(--s) - 1px);font-weight:510}\n#conditions{padding:7px var(--pad) 18px}\n#query{display:flex;gap:8px}\n.field{border:1px solid #bccdc8;border-radius:7px;display:flex;align-items:stretch;min-width:0;flex:1;height:44px;overflow:hidden}\n.field:focus-within{box-shadow:0 0 0 2px #1872671c;border-color:var(--teal)}\n.method{border-radius:0;padding:0 11px;background:#f7f9f8;border-right:1px solid var(--line);min-width:100px}\n#query input{flex:1;border:0;box-shadow:none;height:100%;padding:0 13px 3px;background:none;border-radius:0;font-size:18px;font-family:var(--gr),var(--sans)}\n#query input:dir(rtl){font-size:25px;font-family:var(--he)}\n#query input::placeholder{font:400 14px var(--sans);color:#82918e}\n.submit{width:44px;border-radius:7px}\n.filters{gap:10px;margin-top:13px}\n.filters>span{white-space:nowrap;color:var(--muted);font-weight:530}\n.scope{flex:1}\n.version{min-width:87px}\n#summary{flex:none;justify-content:space-between;padding:7px var(--pad);min-height:44px;background:#f6f8f7;border-block:1px solid var(--line);color:#506561;font-weight:550;font-size:var(--s)}\n#summary strong{font-size:17px;color:var(--teal);font-weight:700;margin:0 4px 0 10px}\n#summary>div{flex-wrap:wrap}\n.estimate-count{flex-basis:100%;font-size:12px;color:#80521c;margin-top:2px}\n.num-sep{margin:0 7px;color:#a0b0aa}\n.sort{font-size:var(--s);gap:6px}\n.result{position:relative;border-bottom:1px solid #e3e9e6}\n.result.active{background:var(--selected);box-shadow:inset 3px 0 var(--teal)}\n.result-link{display:block;border-radius:0;text-align:left;width:100%;padding:clamp(13px,1.72vh,22px) var(--pad);line-height:1.5;font-weight:400}\n.result-link:hover{background:#1662590a;color:inherit}\n.result-ref{font-size:calc(var(--s) + 1px);color:var(--teal);font-weight:670;display:block;line-height:1.55;letter-spacing:.01em;padding-right:34px}\n.result-ref small{font:550 11px var(--sans);margin-left:10px;background:#e8f1ee;color:#32665d;border-radius:4px;padding:2px 6px;white-space:nowrap}\n.result .save{position:absolute;right:calc(var(--pad) - 6px);top:calc(clamp(13px,1.72vh,22px) - 4px);color:#7c908b;width:29px;height:29px}\n.excerpt,.subline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.excerpt{margin:5px -3px 4px;padding:0 3px;font-size:19px;line-height:1.68}\n.excerpt.version-h{font-size:clamp(19px,1.53vw,27px);line-height:1.85}\n.excerpt.version-j,.excerpt.version-e{font-size:16px}\n.subline{color:#5e706d;font-size:calc(var(--s) + .4px);line-height:1.65}\n.empty{padding:30px 20px;color:var(--muted);display:flex;align-items:center;flex-direction:column;gap:15px;text-align:center;line-height:2}\nfooter{padding:0 calc(var(--gap) + 4px);height:38px;flex:none;justify-content:space-between}\nfooter>div{gap:9px;color:#637772;font-size:12px}\n#tip i{width:3px;height:3px;background:#92a29f;border-radius:50%;margin:0 4px}\n#mobile{display:none}\n#popup,#bubble,#toast{position:fixed;z-index:10;max-width:calc(100vw - 20px);box-shadow:0 6px 22px #04211e2b,0 2px 6px #1636340e;border-radius:10px}\n#popup{background:#fff;border:1px solid #d1deda;padding:7px;max-height:calc(100dvh - 20px);overflow:auto}\n#bubble,#toast{color:white;background:#143d3a;padding:12px 16px;pointer-events:none}\n#bubble{max-width:min(425px,calc(100vw - 20px));color:#ecf5f1}\n.word-summary{display:grid;gap:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}\n.word-popup .word-summary{padding:7px 12px 8px}\n.word-summary-head{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline}\n.word-summary-head>bdi{font-size:23px;line-height:1.3}\n.word-summary-head span,.word-summary-head em,.word-grammar,.word-analysis{font-size:12px}\n.word-grammar bdi{font-size:15px}\n.word-gloss{display:grid;gap:1px;border-top:1px solid var(--line);padding-top:5px}\n.word-gloss-title,.word-analysis{color:var(--muted);font-size:12px}\n.word-gloss-title{font-weight:650}\n#bubble .word-gloss{border-color:#ffffff38}\n#bubble .word-gloss-title{color:#c1ded4}\n#bubble .word-analysis{color:#f7d994}\n.word-popup{width:min(390px,calc(100vw - 20px))}\n.word-menu-detail{margin:0 12px 8px;font-size:13px;color:var(--muted)}\n#toast{bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap}\n.menu-line{width:100%;gap:12px;padding:10px 12px;display:flex;justify-content:flex-start;font-size:14px;min-height:41px}\n.menu-line bdi{font-size:20px;font-weight:400;margin-left:auto}\n.menu-line svg{color:var(--teal)}\n.caption{font-size:13px;color:var(--muted);font-weight:520;padding:7px 10px}\n.box{display:grid;place-items:center;width:17px;height:17px;border:1px solid #c4d3ce;border-radius:4px}\n.checked{background:var(--teal);border-color:var(--teal)}\n.checked svg{color:white;stroke-width:2.5}\n.font-line{justify-content:space-between;gap:12px;padding:5px}\ndialog{padding:0;max-height:86dvh;width:min(94vw,550px);border:0;box-shadow:0 15px 80px #0925223b;border-radius:14px;color:var(--ink)}\ndialog::backdrop{background:#112d2a5c}\n.modal-head{justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 22px;position:sticky;top:0;background:white;z-index:1}\n.modal-body{font-size:14px;padding:20px 24px 24px;line-height:1.8;overflow-wrap:anywhere}\n.modal-body p{margin-bottom:16px;color:#465a56}\n.modal-body .export-note{text-align:center;font-size:12px;color:var(--muted);margin-top:5px}\n.modal-body h3,.modal-body summary{font-size:15px;font-weight:660;margin-bottom:6px}\n.modal-body details{margin:14px 0}\n.modal-body a{display:inline;overflow-wrap:anywhere}\n.modal-body a svg{display:inline;vertical-align:middle;margin-left:3px}\n.modal-body textarea{width:100%;height:130px}\n.sources-modal{width:min(94vw,660px)}\n.copy-field{gap:8px;margin-bottom:12px}\n.copy-field input{flex:1;font:13px/1.5 Consolas,monospace}\n.copy-field button{min-height:38px}\n.modal-end,.library-line{justify-content:space-between}\n#copyStatus{font-size:13px;color:var(--teal)}\n.library-line{display:flex;width:100%;border-bottom:1px solid var(--line);text-align:left;padding:12px 7px}\n.library-line small{display:block;color:var(--muted);margin-top:4px;font-size:13px;overflow-wrap:anywhere}\n@container (max-width:635px){\n  .controls{gap:6px}.controls .divider{display:none}\n  .segment button{padding:0 9px;gap:4px}\n  .segment svg{display:none}.panel-head{padding-inline:14px}\n  #reading{padding-inline:17px}\n}\n@container (max-width:505px){\n  .panel-head{flex-wrap:wrap;gap:8px}\n  #readingHead h2{display:none}.controls{justify-content:space-between;width:100%}\n  #dictHead .controls{width:auto}\n}\n@container (max-width:385px){\n  .filters{gap:7px}.filters .outline{min-width:0;padding-inline:7px}\n  .filters .version{min-width:65px}.field .method{min-width:84px;gap:4px;padding:0 8px}\n}\n@media (min-height:1000px) and (min-width:1400px){\n  :root{--gap:20px}.topbar{height:74px}.panel-head{min-height:66px}\n  .version-h{font-size:calc(2.55vw * var(--size))}\n  .result-link{padding-block:21px}\n}\n@media (max-height:825px){\n  :root{--gap:12px}\n  .topbar{height:59px}.panel-head{min-height:51px;padding-block:7px}\n  #dictHead{min-height:49px}#searchHead{padding-bottom:2px}\n  .result-link{padding-block:12px}.excerpt{margin-block:3px}\n  footer{height:32px}\n}\n@media (max-height:720px){\n  footer{display:none}\n  main{margin-bottom:var(--gap)}\n  .version-h{font-size:calc(var(--size) * 28px)}\n  .version-l,.version-g{font-size:calc(var(--size) * 22px)}\n}\n@media(max-width:1060px){\n  #actions .bare span{display:none}#actions{gap:4px}#actions .divider{margin:0 8px}\n  .topbar{gap:16px;padding-inline:16px}.ref-group .book{min-width:96px}\n  .ref-group .pick{gap:6px;padding-inline:9px;min-width:62px}\n  .version-l,.version-g{font-size:calc(21px * var(--size))}\n}\n@media(max-width:840px){\n  :root{--gap:10px;--pad:16px;--s:14px;--title:16px}\n  .topbar{display:grid;grid-template-columns:1fr auto;gap:9px;height:auto;padding:10px 14px 12px}\n  h1{font-size:24px;gap:9px}.symbol{width:34px;height:29px}\n  #actions{grid-column:2;grid-row:1;gap:1px}\n  #actions .bare{padding:6px}#actions .share{padding:7px 10px;height:32px}\n  #actions .divider{margin:0 6px}#actions .share span{display:none}\n  #passage{grid-column:1 / -1;justify-content:center;gap:4px}\n  .ref-group{flex:1;max-width:550px;min-width:0}.ref-group .book{flex:1;min-width:0}\n  .ref-group .pick{font-size:14px;height:34px}\n  main{display:block;margin:10px}\n  .left,.pane{height:100%}\n  .left{display:block}\n  .bar,footer,.pane{display:none}\n  body[data-pane=search] .left{display:none}\n  body[data-pane=reader] .reader,body[data-pane=dict] .dictionary,body[data-pane=search] .search{display:flex}\n  #mobile{display:flex;flex:none;background:white;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}\n  #mobile button{height:52px;flex:1;color:var(--muted);border-radius:0;gap:7px}\n  #mobile .on{color:var(--teal);box-shadow:inset 0 3px var(--teal);background:#f0f8f5}\n  .edition-label{min-height:32px}\n  .parallel .meta{gap:4px}\n  #readingHead{min-height:55px}\n  .word{touch-action:manipulation;user-select:none}\n  #toast{bottom:70px;font-size:13px}\n}\n@media(max-width:405px){\n  .controls button{font-size:12px;gap:4px}.controls .size{font-size:19px;gap:0}\n  .controls .outline{padding-inline:8px}.controls .outline svg:first-child{display:none}\n  .segment button{padding-inline:7px}\n  .ref-group .pick{padding-inline:6px}.topbar{padding-inline:10px}\n  .filters .pick{font-size:13px}#actions .icon{width:30px}\n}\n@media(max-width:355px){\n  #actions .divider,.controls .size{display:none}\n  .ref-group .pick{min-width:54px;font-size:13px}.ref-group .book{min-width:0}\n  .ref-group .basis{min-width:58px}\n  #mobile button{font-size:12px}\n}\n\n.nt-launch{gap:0;color:var(--teal);background:#f3f9f7;border-color:#c9dfd9}\n.b-ms{color:#705129;background:#f6ecdb}\n.nt-origin{color:#805525;line-height:1.65;font-size:12px;margin-top:6px}\n.nt-comparison{font-size:12px}\n.nt-comparison .badge{vertical-align:middle}\n.nt-comparison bdi{font-size:17px;vertical-align:middle}\n.nt-comparison .link{padding:2px 0;font-size:12px;height:auto}\n.ms-supplied,.ms-lost{color:#8a5224}\n.ms-damaged{text-decoration:underline dotted #9d5c2b;text-underline-offset:.14em}\n.ms-short{text-decoration:overline;text-decoration-thickness:1px}\n.ms-tools{font:12px/1.65 var(--sans);display:flex;flex-wrap:wrap;align-items:flex-start;color:var(--muted);column-gap:16px;margin:3px 0}\n.line .ms-tools{grid-column:2;margin-top:-9px}\n.ms-tools details{min-width:0}\n.ms-tools details[open]{width:100%}\n.ms-tools summary{width:fit-content;color:var(--teal)}\n.ms-raw{white-space:pre-wrap;font-size:18px;color:var(--ink);padding:6px 12px;overflow-wrap:anywhere;background:#f5f8f7;border-radius:6px;margin:6px 0}\n.ms-guide,.nt-neighbor{font-size:12px;color:var(--teal);line-height:1.65;gap:4px}\n.nt-neighbor{white-space:nowrap;margin-left:6px}\n.nt-skip{padding:7px 12px;font-size:12px;color:var(--muted);background:#f5f7f6;border-block:1px solid #e8eeeb}\n.nt-ranges h3{margin-top:15px}\n.nt-ranges button{margin:0 6px 6px 0;font-variant-numeric:tabular-nums}\n.nt-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}\n.sticky .meta{flex-wrap:wrap;row-gap:4px}\n.script .word:has(.ms-lost,.ms-supplied){white-space:nowrap}\n.script .word span{pointer-events:none}\n.nt-dialog{width:min(94vw,685px);height:min(86dvh,760px);overflow:hidden}\n.nt-dialog[open],.nt-dialog .modal-body{display:flex;flex-direction:column;min-height:0}\n.nt-dialog .modal-body{padding:0;flex:1}\n.nt-bar,.nt-info,.nt-confirm,.nt-item,.nt-item label,.nt-input{display:flex;align-items:center;gap:12px}\n.nt-bar,.nt-info,.nt-confirm{padding:14px 22px 0;justify-content:space-between}\n.nt-bar .pick{flex:none;min-width:146px;height:41px}\n.nt-bar .pick>span{display:block}\n.nt-input{flex:1;border:1px solid #c6d4d0;border-radius:7px;background:#fbfcfc;min-width:0;color:var(--muted);padding:0 12px;gap:8px}\n.nt-input:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #17665e1a}\n.nt-input input{background:none;min-width:0;border:0;height:39px;flex:1;outline:none;color:var(--ink);padding:0}\n.nt-info{padding-block:10px;color:var(--teal);font-weight:600;font-size:13px}\n.nt-info small,.nt-catalog h3 small{font-weight:500;font-size:12px;color:var(--muted)}\n.nt-catalog{overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable;overscroll-behavior:contain;border-top:1px solid var(--line)}\n.nt-catalog h3{margin:0;padding:6px 22px;font-size:13px;color:#47635c;background:#eff4f2;display:flex;gap:9px;position:sticky;top:0;z-index:1}\n.nt-item{border-top:1px solid #e9efec;padding:0 18px 0 22px;min-height:58px}\n.nt-item:has(:checked){background:#f1f9f5}\n.nt-item:hover{background:#ecf5f2}\n.nt-item label{flex:1;cursor:pointer;align-self:stretch;padding:9px 0;line-height:1.45;font-weight:550}\n.nt-item input{accent-color:var(--teal);width:17px;height:17px;margin:0;flex:none}\n.nt-item .badge{width:64px;font-size:11px;padding:0 3px}\n.nt-item small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}\n.nt-state{font-size:12px;color:var(--muted);white-space:nowrap}\n.nt-state.present{color:var(--teal)}\n.nt-confirm{border-top:1px solid var(--line);padding-block:13px;color:var(--teal);font-size:13px}\n.nt-confirm .solid{font-size:14px;padding:8px 18px}\n@container(max-width:710px){\n  #readingHead .controls{gap:6px}\n  #readingHead .segment button{padding-inline:9px}\n  #readingHead .segment svg,#readingHead .controls>.divider{display:none}\n}\n@container(max-width:565px){\n  #readingHead h2{display:none}\n  #readingHead .controls{width:100%;justify-content:space-between}\n  #readingHead .meta{flex-wrap:wrap}\n}\n@container(max-width:455px){\n  #readingHead .controls{gap:4px}\n  #readingHead .controls .size,.nt-launch>span,#readingHead .outline svg:first-child{display:none}\n  #readingHead .segment button,#readingHead .outline{font-size:12px;gap:3px;padding-inline:7px}\n  .meta:has(.nt-neighbor){flex-wrap:wrap}\n}\n@container(max-width:340px){\n  #readingHead .segment button,#readingHead .outline{padding-inline:4px}\n  #readingHead .outline svg{display:none}\n}\n@media(max-width:540px){\n  .nt-dialog .modal-head,.nt-bar,.nt-info,.nt-confirm,.nt-catalog h3{padding-inline:14px}\n  .nt-bar,.nt-item,.nt-item label{gap:7px}\n  .nt-item{padding-inline:12px;flex-wrap:wrap;display:grid;grid-template-columns:1fr auto;row-gap:0}\n  .nt-item label{font-size:13px;grid-row:1 / span 2}\n  .nt-item .badge{width:auto;min-width:38px;font-size:10px}\n  .nt-item small,.nt-state{font-size:11px}\n  .nt-state{text-align:center;align-self:end;padding-top:4px}\n  .nt-item button{font-size:12px;min-height:28px;align-self:start;margin-bottom:6px;padding-block:4px}\n  .nt-bar .pick{min-width:106px;padding-inline:8px;gap:4px;font-size:12px}\n  .nt-input{padding-inline:8px;gap:5px}\n  .nt-input input{font-size:16px}\n  .nt-input input::placeholder{font-size:12px}\n  .nt-dialog{height:90dvh;max-height:90dvh}\n}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n  \u003cheader class=\"topbar\">\n    \u003ch1>\n      \u003csvg class=\"symbol\" viewBox=\"0 0 44 38\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.8\" aria-hidden=\"true\">\n        \u003cpath d=\"M22 34Q14 29 2 30V10l4 .4m16 23.5Q30 29 42 30V10l-4 .4\"/>\n        \u003cpath d=\"M22 33C18 28 12 26 6.5 25.5V6C12 6.5 18 9 22 13.2 26 9 32 6.5 37.5 6v19.5C32 26 26 28 22 33ZM22 13.5v19\"/>\n        \u003cpath d=\"m22 1 1.5 3.6L27 6l-3.5 1.3L22 11l-1.6-3.7L17 6l3.4-1.4Z\" stroke=\"none\" fill=\"currentColor\"/>\n      \u003c/svg>\n      DTWorks\n    \u003c/h1>\n    \u003cnav id=\"passage\" aria-label=\"聖書箇所\">\u003c/nav>\n    \u003cnav id=\"actions\" aria-label=\"ツール\">\u003c/nav>\n  \u003c/header>\n  \u003cmain>\n    \u003cdiv class=\"left\">\n      \u003csection class=\"pane reader\" aria-labelledby=\"readingTitle\">\n        \u003cdiv class=\"panel-head\" id=\"readingHead\">\u003c/div>\n        \u003cdiv id=\"reading\" class=\"scroll\">\u003c/div>\n        \u003cnav id=\"verseNav\" aria-label=\"並列表示の節移動\" hidden>\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"prev\" aria-label=\"前の節\">◀ 前の節\u003c/button>\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"next\" aria-label=\"次の節\">次の節 ▶\u003c/button>\n        \u003c/nav>\n      \u003c/section>\n      \u003cdiv id=\"splitY\" class=\"bar horizontal\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と辞書の高さ\" aria-orientation=\"horizontal\">\u003c/div>\n      \u003csection class=\"pane dictionary\" aria-labelledby=\"dictTitle\">\n        \u003cdiv class=\"panel-head\" id=\"dictHead\">\u003c/div>\n        \u003cdiv class=\"scroll\" id=\"definition\">\u003c/div>\n      \u003c/section>\n    \u003c/div>\n    \u003cdiv id=\"splitX\" class=\"bar vertical\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と検索の幅\" aria-orientation=\"vertical\">\u003c/div>\n    \u003csection class=\"pane search\" aria-labelledby=\"searchTitle\">\n      \u003cdiv class=\"panel-head\" id=\"searchHead\">\u003c/div>\n      \u003cdiv id=\"conditions\">\u003c/div>\n      \u003cdiv id=\"summary\">\u003c/div>\n      \u003cdiv id=\"results\" class=\"scroll\">\u003c/div>\n    \u003c/section>\n  \u003c/main>\n  \u003cfooter>\u003cdiv id=\"tip\">\u003c/div>\u003cdiv id=\"sources\">\u003c/div>\u003c/footer>\n  \u003cnav id=\"mobile\" aria-label=\"表示パネル\">\u003c/nav>\n  \u003cdiv id=\"bubble\" role=\"tooltip\" hidden>\u003c/div>\n  \u003cdiv id=\"popup\" hidden>\u003c/div>\n  \u003cinput id=\"bdagFile\" type=\"file\" accept=\".json,application/json\" hidden>\n  \u003cinput id=\"halotFile\" type=\"file\" accept=\".json,application/json\" hidden disabled>\n  \u003cdialog aria-labelledby=\"dialogTitle\">\u003c/dialog>\n  \u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n  \u003cscript>/*logic*/\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+const pristineShell="\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  \u003cmeta name=\"color-scheme\" content=\"light\">\n  \u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'\">\n  \u003ctitle>DTWorks ｜ 聖書研究\u003c/title>\n  \u003cstyle>:root{\n  --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;\n  --line:#dce4e2;--muted:#617371;--dim:#738380;--gold:#f4c878;--mark:#ffebad;--pad:clamp(16px,1.55vw,30px);\n  --sans:\"Segoe UI\",\"Noto Sans JP\",\"Yu Gothic UI\",\"Hiragino Kaku Gothic ProN\",Meiryo,sans-serif;\n  --jp:\"Yu Mincho\",\"Noto Serif JP\",\"Hiragino Mincho ProN\",serif;\n  --latin:Georgia,\"Times New Roman\",serif;--he:\"Noto Serif Hebrew\",\"Times New Roman\",serif;\n  --gr:\"Times New Roman\",\"Noto Serif\",serif;\n  --gap:16px;--s:clamp(13px,.98vw,15px);--title:clamp(16px,1.2vw,19px);\n}\n*{box-sizing:border-box}\nhtml,body,h1,h2,h3,p{margin:0}\nbody{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:var(--s)/1.55 var(--sans);-webkit-font-smoothing:antialiased}\nbutton,select,input,textarea{font:inherit;color:inherit}\nbutton,select,summary{cursor:pointer}\nbutton{border:0;padding:0;background:none;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:560;border-radius:6px;transition:background-color .13s,color .13s}\nbutton:hover{color:var(--teal);background:var(--hover)}\nbutton:disabled{opacity:.35;cursor:default}\nbutton:focus-visible,a:focus-visible,summary:focus-visible,.bar:focus-visible,.pick:focus-within{outline:2px solid #c38e36;outline-offset:2px}\nsvg{flex-shrink:0;display:block}\na{color:var(--teal);text-decoration:none;display:inline-flex;gap:4px;align-items:center}\na:hover{text-decoration:underline;text-underline-offset:3px}\n[hidden]{display:none!important}\n[lang=he],[lang=arc]{font-family:var(--he)}\n[lang=grc]{font-family:var(--gr)}\nbdi{unicode-bidi:isolate}\ninput,textarea{min-width:0;border:1px solid #c9d5d1;border-radius:6px;outline:0;padding:8px 10px}\ninput:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 2px #12675f1c}\nhr{border:0;border-top:1px solid var(--line);margin:6px 0}\nsmall{font-weight:500}\n.icon{width:32px;height:32px;color:var(--muted);flex-shrink:0}\n.outline,.solid{border:1px solid #d0dbd7;min-height:34px;padding:6px 11px;line-height:1.4;white-space:nowrap;background:white;box-shadow:0 1px 2px #17393205}\n.outline:hover{background:#f3f8f6;border-color:#9ab9b2}\n.solid,.submit{background:var(--teal);color:white;border-color:transparent}\n.solid:hover,.submit:hover{background:#0f524c;color:white}\n.full{width:100%}\n.pick{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;font-weight:540;white-space:nowrap;min-width:0;border-radius:6px}\n.pick span{overflow:hidden;text-overflow:ellipsis}\n.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0}\n.pick select option{color:var(--ink);background:white}\n.pick svg:last-of-type{opacity:.8}\n.divider{display:inline-block;height:21px;width:1px;background:var(--line);margin:0 5px}\n.topbar{flex:none;height:68px;background:var(--deep);display:flex;align-items:center;padding:0 clamp(18px,1.9vw,38px);color:#f8fcfa;gap:clamp(24px,3vw,55px)}\nh1{font:600 28px/1 var(--latin);letter-spacing:-.7px;display:flex;gap:11px;align-items:center}\n.symbol{width:39px;height:36px;color:#f2ce89}\n.topbar nav,.ref-group,.controls,.segment,.panel-head,.meta,.filters,.font-line,.modal-head,.modal-end,.copy-field,#summary,#summary>div,footer,footer>div{display:flex;align-items:center}\n.topbar button{color:#f8fcfa}\n.topbar button:enabled:hover,.ref-group .pick:hover{background:#ffffff20;color:#fff}\n.topbar .divider{background:#ffffff38}\n#passage{gap:6px}\n.ref-group{border:1px solid #ffffff38;border-radius:7px;background:#ffffff0e}\n.ref-group .pick{min-width:76px;gap:13px;padding:0 12px 1px;height:36px;font-size:calc(var(--s) + 1px);border-radius:0}\n.ref-group .pick+.pick{border-left:1px solid #ffffff36}\n.ref-group .book{min-width:124px}\n.ref-group .basis{min-width:74px}\n.ref-group .book span{max-width:clamp(105px,18vw,235px)}\n#actions{margin-left:auto;gap:12px}\n#actions .bare{padding:8px 9px;gap:8px;font-size:calc(var(--s) + .5px);font-weight:520}\n#actions .account{display:inline-flex;align-items:center;border-radius:7px;color:inherit;text-decoration:none;white-space:nowrap}\n#actions .account:hover{background:#ffffff20}\n#actions .share{padding:8px 16px;background:#f5faf8;color:#134d46;gap:8px;font-weight:660}\n#actions .share:hover{background:#daede7}\nmain{display:grid;grid-template-columns:clamp(465px,calc(var(--width) - var(--gap)/2),calc(100% - 350px - var(--gap))) var(--gap) minmax(0,1fr);flex:1;min-height:0;margin:var(--gap) var(--gap) 0}\n.left{display:grid;grid-template-rows:clamp(205px,calc(var(--height) - var(--gap)/2),calc(100% - 175px - var(--gap))) var(--gap) minmax(0,1fr);container-type:inline-size;min-height:0;min-width:0}\n.pane{background:#fff;display:flex;flex-direction:column;border:1px solid #d5dfdc;box-shadow:0 2px 4px #183b3611,0 1px 1px #183b3603;border-radius:12px;overflow:hidden;min-height:0;min-width:0}\n.bar{display:grid;place-items:center;touch-action:none;border-radius:4px}\n.bar:after{content:\"\";background:#b7c6c1;width:30px;height:3px;border-radius:3px}\n.bar:hover:after,.bar:focus-visible:after{background:var(--teal)}\n.horizontal{cursor:row-resize}\n.vertical{cursor:col-resize}\n.vertical:after{height:30px;width:3px}\n.dragging{user-select:none}\n.scroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#ccd8d4 transparent}\n.panel-head{justify-content:space-between;gap:8px;min-height:59px;padding:10px var(--pad);border-bottom:1px solid var(--line);flex:none}\nh2{font-size:var(--title);display:flex;align-items:center;gap:10px;letter-spacing:.03em;line-height:1.4;font-weight:670;white-space:nowrap}\nh2 svg{color:var(--teal);stroke-width:2}\n.controls{gap:11px}\n.segment{padding:3px;gap:2px;background:#edf2f0;border-radius:7px}\n.segment button{height:30px;padding:0 13px;color:#526663;font-weight:550}\n.segment button:hover{background:#dee7e4}\n.segment .on,.segment .on:hover{color:white;background:var(--teal);box-shadow:0 1px 3px #0f3a321c;border-radius:5px}\n.size{font:600 21px/1 var(--latin);letter-spacing:-.6px;gap:0;color:#3d5450}\n.size small{font-size:17px;font-weight:600;margin-top:3px}\n#reading{padding:0 calc(var(--pad) + 5px);display:flex;flex-direction:column}\n#verseNav{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:4px var(--pad);border-top:1px solid var(--line)}\n#verseNav button:disabled{pointer-events:none}\n.translation{flex:none;padding:4px 0 5px}\n.translation+.translation,.line+.line{border-top:1px solid #e1e8e5}\n.parallel-verse+.parallel-verse{margin-top:4px;padding-top:4px;border-top:1px solid #e1e8e5}\n.parallel .version-h,.parallel .version-j{line-height:1.45}\n.parallel .version-l,.parallel .version-g,.parallel .version-e{line-height:1.38}\n.edition-label{gap:7px;text-align:left;font:inherit;letter-spacing:inherit;min-height:25px;padding-right:5px;touch-action:none}\n.grip{display:grid;place-items:center;color:#768d88;touch-action:none}\n.grip svg{transform:rotate(90deg)}\n[data-move-edition]{cursor:grab;user-select:none;-webkit-touch-callout:none}\n.edition-menu{width:max-content}\n.edition-menu .menu-line{gap:9px;text-align:left;padding:8px}\n.edition-menu .box{flex:none;cursor:pointer}\n.edition-menu .grip{width:24px;min-height:26px}\n.moving-edition,.moving-edition *{cursor:grabbing!important;user-select:none}\n.moving-edition .word:hover{background:transparent;color:inherit}\n.moving-edition .moving-row{background:var(--selected);opacity:.6}\n.insert-before{box-shadow:inset 0 3px var(--teal)}\n.insert-after{box-shadow:inset 0 -3px var(--teal)}\n.move-preview{position:fixed;z-index:15;pointer-events:none;padding:6px 10px;background:white;border:1px solid #8bbab0;border-radius:7px;box-shadow:0 3px 12px #143d3a38}\n.alignment-note{font-size:.85em;color:#785c35;margin:3px 0}\n.basis-link{font-size:.82em;white-space:nowrap;color:var(--teal);padding:3px 6px}\n.meta{gap:10px;color:#536865;font-size:calc(var(--s) - .5px);letter-spacing:.02em;font-weight:550;line-height:1.4;min-height:23px}\n.badge{display:inline-flex;justify-content:center;align-items:center;min-width:43px;height:22px;font:700 12px/1 \"Segoe UI\",var(--sans);letter-spacing:.035em;border-radius:4px;padding:0 7px;flex-shrink:0}\n.b-h{background:#dcefe8;color:#176355}\n.b-l,.b-g{background:#e2e9fa;color:#405b96}\n.b-j{background:#f8ebd8;color:#905721}\n.b-e{background:#eee8f8;color:#65528a}\n.b-o,.b-t,.b-p,.b-n,.b-m{background:#f3e6db;color:#764b32}\n.version-o,.version-t,.version-p,.version-n,.version-m{font-family:var(--he);font-size:calc(24px * var(--size));line-height:1.75}\n.meta .copy{margin-left:auto;height:25px;width:26px;color:#849592}\n.copy:hover,.save:hover{color:var(--teal)}\n.script{font-weight:400;color:#162624;line-height:1.55;letter-spacing:0;overflow-wrap:anywhere}\n.version-h{font-size:calc(var(--size) * clamp(29px,2.42vw,42px));line-height:1.68;word-spacing:.045em}\n.version-l,.version-g{font-size:calc(var(--size) * clamp(22px,1.8vw,32px));line-height:1.45}\n.version-j{font-family:var(--jp);font-weight:520;font-size:calc(var(--size) * clamp(18px,1.38vw,25px));letter-spacing:.04em;line-height:1.7}\n.version-e{font:400 calc(var(--size) * clamp(18px,1.42vw,26px))/1.55 var(--latin)}\n.word{display:inline;font:inherit;line-height:1.31;letter-spacing:inherit;background:transparent;border-radius:4px;padding:0 .035em;margin:0 -.035em;cursor:pointer;-webkit-touch-callout:none;transition:none}\n.word.match{background:#fff3cc;box-shadow:inset 0 -1px #f0d58d}\n.word:hover,.word:focus-visible{background:#d9efe9;color:#12483e}\nmark,.word.chosen{border-radius:4px;background:var(--mark);color:#32270e;padding:0 .095em;margin:0 -.095em;box-shadow:0 1px 0 #e7ba62}\n.word.chosen:hover{background:#ffe18a}\n.sticky{background:white;position:sticky;top:0;z-index:1;flex:none;padding:12px 0;border-bottom:1px solid var(--line)}\n.line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 8px;align-items:baseline;flex:none}\n.line.active{background:#f2f8f5;box-shadow:inset 3px 0 var(--teal)}\n.number{font-size:14px;color:var(--teal);height:30px}\n.line .version-h{font-size:calc(var(--size) * clamp(25px,2.04vw,37px));line-height:1.8}\n.line .version-l,.line .version-g{font-size:calc(var(--size) * clamp(20px,1.66vw,30px));line-height:1.65}\n#dictHead{min-height:55px}\n#dictHead.holding h2:after{content:\"保持中\";background:var(--selected);color:var(--teal);font:600 12px/1.6 var(--sans);padding:1px 6px;border-radius:4px}\n#dictHead .pick{min-width:78px}\n#dictTitle{min-width:0}\n#dictForm{min-width:0;max-width:32vw;color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 clamp(19px,2vw,27px)/1.15 var(--latin)}\n#dictForm:empty{display:none}\n#dictForm[dir=rtl]{font-family:var(--he)}\n.pressed,.marked svg{color:var(--teal);fill:#d3ebe5}\n.pressed{background:var(--hover)}\n.dictionary-content{padding:14px var(--pad) 22px;font-size:calc(var(--s) + 2px);line-height:1.7;overflow-wrap:anywhere}\n.dictionary-note{margin-top:7px;color:var(--muted);font-size:13px}\n.muted{color:var(--muted);font-size:var(--s);font-weight:550;white-space:nowrap}\n.analysis-origin,.menu-origin,.supplement,.raw-parse,.usage{font-size:13px;line-height:1.6;color:var(--muted)}\n.analysis-origin{margin-top:3px;color:var(--teal);font-weight:550}\n.analysis-origin a,.supplement a{color:inherit}\n.analysis-origin.uncertain,.menu-origin,.supplement{color:#85571c}\n.context-note{max-width:100%;font-size:13px;line-height:1.55;color:#52625e;overflow-wrap:anywhere}\n.context-note strong,.result-ref small.context-result{color:#85571c;font-weight:600}\n.context-note bdi{font-size:19px;line-height:1.35}\n.context-note mark{border-radius:3px;background:#faeacf;color:#574022}\n.context-note a{color:var(--teal)}\n.context-dictionary mark{color:#15594b;background:#def2ea;padding:1px 4px;border-radius:3px}\n.context-dictionary details{font-size:14px;color:var(--muted);line-height:1.6}\n.context-dictionary summary{font-size:13px;color:var(--teal)}\n.raw-parse{margin-top:5px;overflow-wrap:anywhere}\n.menu-origin{padding:0 12px 5px}\n.usage p{margin:0 0 7px}\n.usage>div{margin-bottom:5px}\n.usage .link{display:block;max-width:100%;text-align:left;white-space:normal;line-height:1.7}\n.usage bdi{font-size:19px;font-weight:400}\n.usage mark{padding-inline:2px}\n.result-pages{display:flex;align-items:center;justify-content:space-between;padding:2px 12px;border-bottom:1px solid var(--line);color:var(--muted)}\n.bdag-entries{display:grid;gap:14px;min-width:0}\n.bdag-entry header,.bdb-entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:3px}\n.bdag-entry header bdi,.bdb-entry header bdi{font-weight:650}\n.bdag-entry header small,.bdb-entry header small{color:#627b75;font-size:12px}\n.bdag-text{white-space:pre-line}\n.bdb-entry header a{font-size:12px;color:var(--teal)}\n.bdb-entry header a svg{margin-left:4px;vertical-align:middle}\n.bdb-entry bdi[dir=rtl]{font-size:1.13em}\n.notice{color:#856023;font-size:var(--s)}\n.link{color:var(--teal);font-weight:600;padding:3px 4px;margin:0 -4px}\n.search{container-type:inline-size}\n#searchHead{border-bottom:0;padding-bottom:6px}\n.reset,.sort,.quiet{color:var(--muted);padding:5px 4px;font-size:calc(var(--s) - 1px);font-weight:510}\n#conditions{padding:7px var(--pad) 18px}\n#query{display:flex;gap:8px}\n.field{border:1px solid #bccdc8;border-radius:7px;display:flex;align-items:stretch;min-width:0;flex:1;height:44px;overflow:hidden}\n.field:focus-within{box-shadow:0 0 0 2px #1872671c;border-color:var(--teal)}\n.method{border-radius:0;padding:0 11px;background:#f7f9f8;border-right:1px solid var(--line);min-width:100px}\n#query input{flex:1;border:0;box-shadow:none;height:100%;padding:0 13px 3px;background:none;border-radius:0;font-size:18px;font-family:var(--gr),var(--sans)}\n#query input:dir(rtl){font-size:25px;font-family:var(--he)}\n#query input::placeholder{font:400 14px var(--sans);color:#82918e}\n.submit{width:44px;border-radius:7px}\n.filters{gap:10px;margin-top:13px}\n.filters>span{white-space:nowrap;color:var(--muted);font-weight:530}\n.scope{flex:1}\n.version{min-width:87px}\n#summary{flex:none;justify-content:space-between;padding:7px var(--pad);min-height:44px;background:#f6f8f7;border-block:1px solid var(--line);color:#506561;font-weight:550;font-size:var(--s)}\n#summary strong{font-size:17px;color:var(--teal);font-weight:700;margin:0 4px 0 10px}\n#summary>div{flex-wrap:wrap}\n.estimate-count{flex-basis:100%;font-size:12px;color:#80521c;margin-top:2px}\n.num-sep{margin:0 7px;color:#a0b0aa}\n.sort{font-size:var(--s);gap:6px}\n.result{position:relative;border-bottom:1px solid #e3e9e6}\n.result.active{background:var(--selected);box-shadow:inset 3px 0 var(--teal)}\n.result-link{display:block;border-radius:0;text-align:left;width:100%;padding:clamp(13px,1.72vh,22px) var(--pad);line-height:1.5;font-weight:400}\n.result-link:hover{background:#1662590a;color:inherit}\n.result-ref{font-size:calc(var(--s) + 1px);color:var(--teal);font-weight:670;display:block;line-height:1.55;letter-spacing:.01em;padding-right:34px}\n.result-ref small{font:550 11px var(--sans);margin-left:10px;background:#e8f1ee;color:#32665d;border-radius:4px;padding:2px 6px;white-space:nowrap}\n.result .save{position:absolute;right:calc(var(--pad) - 6px);top:calc(clamp(13px,1.72vh,22px) - 4px);color:#7c908b;width:29px;height:29px}\n.excerpt,.subline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.excerpt{margin:5px -3px 4px;padding:0 3px;font-size:19px;line-height:1.68}\n.excerpt.version-h{font-size:clamp(19px,1.53vw,27px);line-height:1.85}\n.excerpt.version-j,.excerpt.version-e{font-size:16px}\n.subline{color:#5e706d;font-size:calc(var(--s) + .4px);line-height:1.65}\n.empty{padding:30px 20px;color:var(--muted);display:flex;align-items:center;flex-direction:column;gap:15px;text-align:center;line-height:2}\nfooter{padding:0 calc(var(--gap) + 4px);height:38px;flex:none;justify-content:space-between}\nfooter>div{gap:9px;color:#637772;font-size:12px}\n#tip i{width:3px;height:3px;background:#92a29f;border-radius:50%;margin:0 4px}\n#mobile{display:none}\n#popup,#bubble,#toast{position:fixed;z-index:10;max-width:calc(100vw - 20px);box-shadow:0 6px 22px #04211e2b,0 2px 6px #1636340e;border-radius:10px}\n#popup{background:#fff;border:1px solid #d1deda;padding:7px;max-height:calc(100dvh - 20px);overflow:auto}\n#bubble,#toast{color:white;background:#143d3a;padding:12px 16px;pointer-events:none}\n#bubble{max-width:min(425px,calc(100vw - 20px));color:#ecf5f1}\n.word-summary{display:grid;gap:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}\n.word-popup .word-summary{padding:7px 12px 8px}\n.word-summary-head{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline}\n.word-summary-head>bdi{font-size:23px;line-height:1.3}\n.word-summary-head span,.word-summary-head em,.word-grammar,.word-analysis{font-size:12px}\n.word-grammar bdi{font-size:15px}\n.word-gloss{display:grid;gap:1px;border-top:1px solid var(--line);padding-top:5px}\n.word-gloss-title,.word-analysis{color:var(--muted);font-size:12px}\n.word-gloss-title{font-weight:650}\n#bubble .word-gloss{border-color:#ffffff38}\n#bubble .word-gloss-title{color:#c1ded4}\n#bubble .word-analysis{color:#f7d994}\n.word-popup{width:min(390px,calc(100vw - 20px))}\n.word-menu-detail{margin:0 12px 8px;font-size:13px;color:var(--muted)}\n#toast{bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap}\n.menu-line{width:100%;gap:12px;padding:10px 12px;display:flex;justify-content:flex-start;font-size:14px;min-height:41px}\n.menu-line bdi{font-size:20px;font-weight:400;margin-left:auto}\n.menu-line svg{color:var(--teal)}\n.caption{font-size:13px;color:var(--muted);font-weight:520;padding:7px 10px}\n.box{display:grid;place-items:center;width:17px;height:17px;border:1px solid #c4d3ce;border-radius:4px}\n.checked{background:var(--teal);border-color:var(--teal)}\n.checked svg{color:white;stroke-width:2.5}\n.font-line{justify-content:space-between;gap:12px;padding:5px}\ndialog{padding:0;max-height:86dvh;width:min(94vw,550px);border:0;box-shadow:0 15px 80px #0925223b;border-radius:14px;color:var(--ink)}\ndialog::backdrop{background:#112d2a5c}\n.modal-head{justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 22px;position:sticky;top:0;background:white;z-index:1}\n.modal-body{font-size:14px;padding:20px 24px 24px;line-height:1.8;overflow-wrap:anywhere}\n.modal-body p{margin-bottom:16px;color:#465a56}\n.modal-body .export-note{text-align:center;font-size:12px;color:var(--muted);margin-top:5px}\n.modal-body h3,.modal-body summary{font-size:15px;font-weight:660;margin-bottom:6px}\n.modal-body details{margin:14px 0}\n.modal-body a{display:inline;overflow-wrap:anywhere}\n.modal-body a svg{display:inline;vertical-align:middle;margin-left:3px}\n.modal-body textarea{width:100%;height:130px}\n.sources-modal{width:min(94vw,660px)}\n.copy-field{gap:8px;margin-bottom:12px}\n.copy-field input{flex:1;font:13px/1.5 Consolas,monospace}\n.copy-field button{min-height:38px}\n.modal-end,.library-line{justify-content:space-between}\n#copyStatus{font-size:13px;color:var(--teal)}\n.library-line{display:flex;width:100%;border-bottom:1px solid var(--line);text-align:left;padding:12px 7px}\n.library-line small{display:block;color:var(--muted);margin-top:4px;font-size:13px;overflow-wrap:anywhere}\n@container (max-width:635px){\n  .controls{gap:6px}.controls .divider{display:none}\n  .segment button{padding:0 9px;gap:4px}\n  .segment svg{display:none}.panel-head{padding-inline:14px}\n  #reading{padding-inline:17px}\n}\n@container (max-width:505px){\n  .panel-head{flex-wrap:wrap;gap:8px}\n  #readingHead h2{display:none}.controls{justify-content:space-between;width:100%}\n  #dictHead .controls{width:auto}\n}\n@container (max-width:385px){\n  .filters{gap:7px}.filters .outline{min-width:0;padding-inline:7px}\n  .filters .version{min-width:65px}.field .method{min-width:84px;gap:4px;padding:0 8px}\n}\n@media (min-height:1000px) and (min-width:1400px){\n  :root{--gap:20px}.topbar{height:74px}.panel-head{min-height:66px}\n  .version-h{font-size:calc(2.55vw * var(--size))}\n  .result-link{padding-block:21px}\n}\n@media (max-height:825px){\n  :root{--gap:12px}\n  .topbar{height:59px}.panel-head{min-height:51px;padding-block:7px}\n  #dictHead{min-height:49px}#searchHead{padding-bottom:2px}\n  .result-link{padding-block:12px}.excerpt{margin-block:3px}\n  footer{height:32px}\n}\n@media (max-height:720px){\n  footer{display:none}\n  main{margin-bottom:var(--gap)}\n  .version-h{font-size:calc(var(--size) * 28px)}\n  .version-l,.version-g{font-size:calc(var(--size) * 22px)}\n}\n@media(max-width:1060px){\n  #actions .bare span{display:none}#actions{gap:4px}#actions .divider{margin:0 8px}\n  .topbar{gap:16px;padding-inline:16px}.ref-group .book{min-width:96px}\n  .ref-group .pick{gap:6px;padding-inline:9px;min-width:62px}\n  .version-l,.version-g{font-size:calc(21px * var(--size))}\n}\n@media(max-width:840px){\n  :root{--gap:10px;--pad:16px;--s:14px;--title:16px}\n  .topbar{display:grid;grid-template-columns:1fr auto;gap:9px;height:auto;padding:10px 14px 12px}\n  h1{font-size:24px;gap:9px}.symbol{width:34px;height:29px}\n  #actions{grid-column:2;grid-row:1;gap:1px}\n  #actions .bare{padding:6px}#actions .share{padding:7px 10px;height:32px}\n  #actions .divider{margin:0 6px}#actions .share span{display:none}\n  #passage{grid-column:1 / -1;justify-content:center;gap:4px}\n  .ref-group{flex:1;max-width:550px;min-width:0}.ref-group .book{flex:1;min-width:0}\n  .ref-group .pick{font-size:14px;height:34px}\n  main{display:block;margin:10px}\n  .left,.pane{height:100%}\n  .left{display:block}\n  .bar,footer,.pane{display:none}\n  body[data-pane=search] .left{display:none}\n  body[data-pane=reader] .reader,body[data-pane=dict] .dictionary,body[data-pane=search] .search{display:flex}\n  #mobile{display:flex;flex:none;background:white;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}\n  #mobile button{height:52px;flex:1;color:var(--muted);border-radius:0;gap:7px}\n  #mobile .on{color:var(--teal);box-shadow:inset 0 3px var(--teal);background:#f0f8f5}\n  .edition-label{min-height:32px}\n  .parallel .meta{gap:4px}\n  #readingHead{min-height:55px}\n  .word{touch-action:manipulation;user-select:none}\n  #toast{bottom:70px;font-size:13px}\n}\n@media(max-width:405px){\n  .controls button{font-size:12px;gap:4px}.controls .size{font-size:19px;gap:0}\n  .controls .outline{padding-inline:8px}.controls .outline svg:first-child{display:none}\n  .segment button{padding-inline:7px}\n  .ref-group .pick{padding-inline:6px}.topbar{padding-inline:10px}\n  .filters .pick{font-size:13px}#actions .icon{width:30px}\n}\n@media(max-width:355px){\n  #actions .divider,.controls .size{display:none}\n  .ref-group .pick{min-width:54px;font-size:13px}.ref-group .book{min-width:0}\n  .ref-group .basis{min-width:58px}\n  #mobile button{font-size:12px}\n}\n\n.nt-launch{gap:0;color:var(--teal);background:#f3f9f7;border-color:#c9dfd9}\n.b-ms{color:#705129;background:#f6ecdb}\n.nt-origin{color:#805525;line-height:1.65;font-size:12px;margin-top:6px}\n.nt-comparison{font-size:12px}\n.nt-comparison .badge{vertical-align:middle}\n.nt-comparison bdi{font-size:17px;vertical-align:middle}\n.nt-comparison .link{padding:2px 0;font-size:12px;height:auto}\n.ms-supplied,.ms-lost{color:#8a5224}\n.ms-damaged{text-decoration:underline dotted #9d5c2b;text-underline-offset:.14em}\n.ms-short{text-decoration:overline;text-decoration-thickness:1px}\n.ms-tools{font:12px/1.65 var(--sans);display:flex;flex-wrap:wrap;align-items:flex-start;color:var(--muted);column-gap:16px;margin:3px 0}\n.line .ms-tools{grid-column:2;margin-top:-9px}\n.ms-tools details{min-width:0}\n.ms-tools details[open]{width:100%}\n.ms-tools summary{width:fit-content;color:var(--teal)}\n.ms-raw{white-space:pre-wrap;font-size:18px;color:var(--ink);padding:6px 12px;overflow-wrap:anywhere;background:#f5f8f7;border-radius:6px;margin:6px 0}\n.ms-guide,.nt-neighbor{font-size:12px;color:var(--teal);line-height:1.65;gap:4px}\n.nt-neighbor{white-space:nowrap;margin-left:6px}\n.nt-skip{padding:7px 12px;font-size:12px;color:var(--muted);background:#f5f7f6;border-block:1px solid #e8eeeb}\n.nt-ranges h3{margin-top:15px}\n.nt-ranges button{margin:0 6px 6px 0;font-variant-numeric:tabular-nums}\n.nt-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}\n.sticky .meta{flex-wrap:wrap;row-gap:4px}\n.script .word:has(.ms-lost,.ms-supplied){white-space:nowrap}\n.script .word span{pointer-events:none}\n.nt-dialog{width:min(94vw,685px);height:min(86dvh,760px);overflow:hidden}\n.nt-dialog[open],.nt-dialog .modal-body{display:flex;flex-direction:column;min-height:0}\n.nt-dialog .modal-body{padding:0;flex:1}\n.nt-bar,.nt-info,.nt-confirm,.nt-item,.nt-item label,.nt-input{display:flex;align-items:center;gap:12px}\n.nt-bar,.nt-info,.nt-confirm{padding:14px 22px 0;justify-content:space-between}\n.nt-bar .pick{flex:none;min-width:146px;height:41px}\n.nt-bar .pick>span{display:block}\n.nt-input{flex:1;border:1px solid #c6d4d0;border-radius:7px;background:#fbfcfc;min-width:0;color:var(--muted);padding:0 12px;gap:8px}\n.nt-input:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #17665e1a}\n.nt-input input{background:none;min-width:0;border:0;height:39px;flex:1;outline:none;color:var(--ink);padding:0}\n.nt-info{padding-block:10px;color:var(--teal);font-weight:600;font-size:13px}\n.nt-info small,.nt-catalog h3 small{font-weight:500;font-size:12px;color:var(--muted)}\n.nt-catalog{overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable;overscroll-behavior:contain;border-top:1px solid var(--line)}\n.nt-catalog h3{margin:0;padding:6px 22px;font-size:13px;color:#47635c;background:#eff4f2;display:flex;gap:9px;position:sticky;top:0;z-index:1}\n.nt-item{border-top:1px solid #e9efec;padding:0 18px 0 22px;min-height:58px}\n.nt-item:has(:checked){background:#f1f9f5}\n.nt-item:hover{background:#ecf5f2}\n.nt-item label{flex:1;cursor:pointer;align-self:stretch;padding:9px 0;line-height:1.45;font-weight:550}\n.nt-item input{accent-color:var(--teal);width:17px;height:17px;margin:0;flex:none}\n.nt-item .badge{width:64px;font-size:11px;padding:0 3px}\n.nt-item small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}\n.nt-state{font-size:12px;color:var(--muted);white-space:nowrap}\n.nt-state.present{color:var(--teal)}\n.nt-confirm{border-top:1px solid var(--line);padding-block:13px;color:var(--teal);font-size:13px}\n.nt-confirm .solid{font-size:14px;padding:8px 18px}\n@container(max-width:710px){\n  #readingHead .controls{gap:6px}\n  #readingHead .segment button{padding-inline:9px}\n  #readingHead .segment svg,#readingHead .controls>.divider{display:none}\n}\n@container(max-width:565px){\n  #readingHead h2{display:none}\n  #readingHead .controls{width:100%;justify-content:space-between}\n  #readingHead .meta{flex-wrap:wrap}\n}\n@container(max-width:455px){\n  #readingHead .controls{gap:4px}\n  #readingHead .controls .size,.nt-launch>span,#readingHead .outline svg:first-child{display:none}\n  #readingHead .segment button,#readingHead .outline{font-size:12px;gap:3px;padding-inline:7px}\n  .meta:has(.nt-neighbor){flex-wrap:wrap}\n}\n@container(max-width:340px){\n  #readingHead .segment button,#readingHead .outline{padding-inline:4px}\n  #readingHead .outline svg{display:none}\n}\n@media(max-width:540px){\n  .nt-dialog .modal-head,.nt-bar,.nt-info,.nt-confirm,.nt-catalog h3{padding-inline:14px}\n  .nt-bar,.nt-item,.nt-item label{gap:7px}\n  .nt-item{padding-inline:12px;flex-wrap:wrap;display:grid;grid-template-columns:1fr auto;row-gap:0}\n  .nt-item label{font-size:13px;grid-row:1 / span 2}\n  .nt-item .badge{width:auto;min-width:38px;font-size:10px}\n  .nt-item small,.nt-state{font-size:11px}\n  .nt-state{text-align:center;align-self:end;padding-top:4px}\n  .nt-item button{font-size:12px;min-height:28px;align-self:start;margin-bottom:6px;padding-block:4px}\n  .nt-bar .pick{min-width:106px;padding-inline:8px;gap:4px;font-size:12px}\n  .nt-input{padding-inline:8px;gap:5px}\n  .nt-input input{font-size:16px}\n  .nt-input input::placeholder{font-size:12px}\n  .nt-dialog{height:90dvh;max-height:90dvh}\n}\n\n#dictHead{flex-wrap:wrap;gap:6px 12px;padding-block:8px}\n#dictHead .segment button{padding-inline:10px}\n#dictTitle{flex:1;gap:0}\n.reference-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}\n#dictHead .controls{gap:6px;min-width:0}\n#dictHead .pick{max-width:min(25vw,225px)}\n#dictHead .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n#dictHead.holding h2:after{margin-left:5px}\n.reference-volume{padding-top:8px}\n.scan-page{overflow:auto}\n.scan-page img{width:100%;cursor:zoom-in}\n.scan-page .actual{width:auto;max-width:none;cursor:zoom-out}\n.ref-tools,.ref-source,.book-line,.ref-links{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font:500 13px/1.6 var(--sans)}\n.ref-tools{padding:2px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}\n.ref-tools bdi,.book-line bdi{font-size:18px;color:var(--teal)}\n.ref-tools .outline,.ref-tools .link{padding:0 8px;min-width:26px;height:28px}\n.ref-tools button:disabled{opacity:.4}\n#volumeSearch{border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;padding:0 2px 0 8px;flex:1 1 132px;max-width:285px}\n#volumeSearch input{min-width:0;flex:1;height:28px;border:none;background:transparent}\n.ref-note,.ref-related,.ref-source{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:4px}\n.ref-source{margin:12px 0 2px;border-top:1px solid var(--line);padding-top:8px}\n.ref-source summary,.ref-related summary{cursor:pointer}\n.reference-volume h3{font:600 20px/1.35 var(--latin);margin:6px 0;color:var(--teal)}\n.reference-text{white-space:pre-line;font:calc(var(--s) + 4px)/1.58 var(--latin);unicode-bidi:plaintext}\n.ref-links{margin:8px 0}\n.citation,.chapter-link{color:#8d450e;background:#fff3db;border:1px solid #f1d4aa;padding:3px 10px;border-radius:5px;font-weight:600;font-size:13px;white-space:nowrap}\n.chapter-link{display:inline;padding:0 2px;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px}\n.citation:hover,.chapter-link:hover{background:#f9e1b6}\n#readingHead:has(#bookReturn){flex-wrap:wrap}\n#readingHead:has(#bookReturn) h2{display:none}\n.ref-occurrence{display:flex;width:100%;gap:14px;align-items:baseline;justify-content:flex-start;white-space:normal;height:auto;border-bottom:1px solid var(--line);text-align:start;padding:8px 2px}\n.ref-occurrence span{color:var(--teal);font:600 13px/1.5 var(--sans);flex-shrink:0}\n.ref-occurrence bdi{font:19px/1.5 var(--latin)}\n@media(max-width:840px){\n  #dictHead{padding:6px 10px}\n  #dictHead .segment button{padding-inline:7px}\n  #dictHead .pick{max-width:50vw}\n  #dictHead .controls{margin-left:auto}\n  #dictForm{max-width:42vw}\n  #dictTitle{flex:1 1 64px}\n  #readingHead:has(#bookReturn){padding-block:5px}\n  #bookReturn{margin-inline:auto}\n  .ref-tools{gap:6px}\n  .ref-tools .link{padding:0 4px}\n}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n  \u003cheader class=\"topbar\">\n    \u003ch1>\n      \u003csvg class=\"symbol\" viewBox=\"0 0 44 38\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.8\" aria-hidden=\"true\">\n        \u003cpath d=\"M22 34Q14 29 2 30V10l4 .4m16 23.5Q30 29 42 30V10l-4 .4\"/>\n        \u003cpath d=\"M22 33C18 28 12 26 6.5 25.5V6C12 6.5 18 9 22 13.2 26 9 32 6.5 37.5 6v19.5C32 26 26 28 22 33ZM22 13.5v19\"/>\n        \u003cpath d=\"m22 1 1.5 3.6L27 6l-3.5 1.3L22 11l-1.6-3.7L17 6l3.4-1.4Z\" stroke=\"none\" fill=\"currentColor\"/>\n      \u003c/svg>\n      DTWorks\n    \u003c/h1>\n    \u003cnav id=\"passage\" aria-label=\"聖書箇所\">\u003c/nav>\n    \u003cnav id=\"actions\" aria-label=\"ツール\">\u003c/nav>\n  \u003c/header>\n  \u003cmain>\n    \u003cdiv class=\"left\">\n      \u003csection class=\"pane reader\" aria-labelledby=\"readingTitle\">\n        \u003cdiv class=\"panel-head\" id=\"readingHead\">\u003c/div>\n        \u003cdiv id=\"reading\" class=\"scroll\">\u003c/div>\n        \u003cnav id=\"verseNav\" aria-label=\"並列表示の節移動\" hidden>\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"prev\" aria-label=\"前の節\">◀ 前の節\u003c/button>\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"next\" aria-label=\"次の節\">次の節 ▶\u003c/button>\n        \u003c/nav>\n      \u003c/section>\n      \u003cdiv id=\"splitY\" class=\"bar horizontal\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と辞書の高さ\" aria-orientation=\"horizontal\">\u003c/div>\n      \u003csection class=\"pane dictionary\" aria-labelledby=\"dictTitle\">\n        \u003cdiv class=\"panel-head\" id=\"dictHead\">\u003c/div>\n        \u003cdiv class=\"scroll\" id=\"definition\">\u003c/div>\n      \u003c/section>\n    \u003c/div>\n    \u003cdiv id=\"splitX\" class=\"bar vertical\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と検索の幅\" aria-orientation=\"vertical\">\u003c/div>\n    \u003csection class=\"pane search\" aria-labelledby=\"searchTitle\">\n      \u003cdiv class=\"panel-head\" id=\"searchHead\">\u003c/div>\n      \u003cdiv id=\"conditions\">\u003c/div>\n      \u003cdiv id=\"summary\">\u003c/div>\n      \u003cdiv id=\"results\" class=\"scroll\">\u003c/div>\n    \u003c/section>\n  \u003c/main>\n  \u003cfooter>\u003cdiv id=\"tip\">\u003c/div>\u003cdiv id=\"sources\">\u003c/div>\u003c/footer>\n  \u003cnav id=\"mobile\" aria-label=\"表示パネル\">\u003c/nav>\n  \u003cdiv id=\"bubble\" role=\"tooltip\" hidden>\u003c/div>\n  \u003cdiv id=\"popup\" hidden>\u003c/div>\n  \u003cinput id=\"bdagFile\" type=\"file\" accept=\".json,application/json\" hidden>\n  \u003cinput id=\"halotFile\" type=\"file\" accept=\".json,application/json\" hidden disabled>\n  \u003cinput id=\"personalLexicons\" type=\"file\" accept=\".json,application/json\" hidden disabled>\n  \u003cdialog aria-labelledby=\"dialogTitle\">\u003c/dialog>\n  \u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n  \u003cscript>/*logic*/\u003c/script>\n\u003c/body>\n\u003c/html>\n";
 /*
 ISC License
 
@@ -820,6 +867,8 @@ async function startDTWorks(){
     const content=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     Object.assign(window,await new Response(content).json());
   }
+const referenceCatalog={"10":{"name":"Hatch & Redpath","author":"E. Hatch, H. A. Redpath","title":"A Concordance to the Septuagint and the Other Greek Versions of the Old Testament","edition":"1897、補遺 1906","vols":["HatchRedpath1","HatchRedpath2","HatchRedpath3"],"count":1862,"file":"10-ddf6263e29dfcc37874baa9385249b7f6fdc1cbc88795986629f9873f9a3ab73.bin"},"11":{"name":"Liddell & Scott","author":"H. G. Liddell, R. Scott","title":"An Intermediate Greek-English Lexicon","edition":"1889刊本","vols":["intermediategree00lidd"],"count":922,"file":"11-fb280e976d847d6a94324934b521304afae1e9fa12706146b09567a424f08521.bin"},"12":{"name":"Helbing","author":"R. Helbing","title":"Grammatik der Septuaginta. Laut- und Wortlehre","edition":"1907","vols":["grammatikdersept00helbuoft"],"count":188,"file":"12-429d4ddc39313244949a4cee48f6c12aa8b3c784959573804b08d7920d83c72a.bin"},"13":{"name":"Souter","author":"A. Souter","title":"A Pocket Lexicon to the Greek New Testament","edition":"1917刊本","vols":["pocketlexicontog00soutuoft"],"count":314,"file":"13-637df4c8408a3ec2c730110667bd6caa85c37ee52f3be34d543e1f7cb4dc17d8.bin"},"14":{"name":"Thayer","author":"J. H. Thayer 訳・増補","title":"A Greek-English Lexicon of the New Testament","edition":"訂正版、IA書誌 1889","vols":["greekenglishlexi00grimuoft"],"count":766,"file":"14-1c6397a21b29edc80bebb3bee2194dc28e7caf4372e3e8de2942505c207fcae0.bin"},"15":{"name":"Moulton & Milligan","author":"J. H. Moulton, G. Milligan","title":"The Vocabulary of the Greek Testament","edition":"1914–1929","vols":["moulton-milligan-the-vocabulary-of-the-greek-testament-hodder-stoughton-1914-1929-735pp-new-lz"],"count":735,"file":"15-65f626ffc0a1b77301c9883e707008dd4da21e81d6be3e87f05121e253c478c1.bin"},"16":{"name":"Blass","author":"F. Blass, H. St. J. Thackeray 訳","title":"Grammar of New Testament Greek","edition":"英語第2版 1905、1911刷","vols":["grammarofnewtest1911blas"],"count":408,"file":"16-4e2486c29d929813afd0f5fc37c946e69fccd523db840b8abf22b7d3a16fa33d.bin"},"17":{"name":"Robertson","author":"A. T. Robertson","title":"A Grammar of the Greek New Testament in the Light of Historical Research","edition":"第4版 1923","vols":["grammarofgreekne00robe_3"],"count":1556,"file":"17-0755e55f6ce8738f4635d34d528bf5de1d57830c2935c92202942f9a9c9b805f.bin"},"18":{"name":"Gesenius–Tregelles","author":"W. Gesenius, S. P. Tregelles 訳","title":"Hebrew and Chaldee Lexicon to the Old Testament Scriptures","edition":"IA書誌 [1857]","vols":["hebrewchaldeelex00geseuoft"],"count":950,"file":"18-db529c69d7ec0d541c371e21c6b8c613c8762c72e7894743786aa708ee13bb69.bin"},"19":{"name":"B. Davidson","author":"B. Davidson","title":"The Analytical Hebrew and Chaldee Lexicon","edition":"IA書誌 [1848?]","vols":["analyticalhebrew00daviuoft"],"count":892,"file":"19-4941ddc1b35c35da9f7398a943320bb80c697596032adb589beb0b02a48dd1e3.bin"},"20":{"name":"Driver","author":"S. R. Driver","title":"A Treatise on the Use of the Tenses in Hebrew","edition":"第3版 1892","vols":["treatiseonuseof00driv"],"count":342,"file":"20-db683e1430d0a1b9e8c89e9455ed424e75bf3bc2a1e36dd0ffb6685de2c7e14a.bin"},"21":{"name":"A. B. Davidson","author":"A. B. Davidson","title":"Hebrew Syntax","edition":"第2版 1896","vols":["introductoryhebr00daviuoft"],"count":270,"file":"21-6baeabd652dd8be0f01c6101243fa667323376888182b9629ee45d7ed6c5af30.bin"},"22":{"name":"Kautzsch","author":"E. Kautzsch","title":"Grammatik des Biblisch-Aramäischen","edition":"1884","vols":["grammatikdesbibl00kaut"],"count":212,"file":"22-3a449e86e8ac9da5f6b198f547d01b21cce8576de4b0c9b27eb11b75d880fabd.bin"},"23":{"name":"C. R. Brown","author":"C. R. Brown","title":"An Aramaic Method, Part II. Elements of Grammar","edition":"第2部の扉 1886","vols":["aramaicmethodcla02browuoft"],"count":114,"file":"23-7040269a1690d693405685404d18c99c5409e7c1c86315f11db41ed6961bef0b.bin"},"24":{"name":"Levy","author":"J. Levy","title":"Chaldäisches Wörterbuch über die Targumim und einen grossen Theil des rabbinischen Schriftthums","edition":"第3版、2巻合冊、刊年未確定","vols":["chaldischesw00levyuoft"],"count":1056,"file":"24-349eb15af082cec5e3c4cd510f6b132923f2e3fa9ab66c8c6980375a768bec04.bin"},"25":{"name":"Dalman 辞典","author":"G. H. Dalman","title":"Aramäisch-neuhebräisches Handwörterbuch zu Targum, Talmud und Midrasch","edition":"第2版 1922","vols":["aramischneuheb1922dalmuoft"],"count":606,"file":"25-3066dccfee5d753fcead004e80fbecb346cde3a8d1ffb61feee745e13e6fb59e.bin"},"01":{"name":"Abbott-Smith","author":"G. Abbott-Smith","title":"A Manual Greek Lexicon of the New Testament","edition":"1922","vols":["manualgreeklexic00abborich"],"count":6153,"file":"01-5a606f3807a152436d8b86be79732e37cc5d4ee38d8ae9b4ce9dccd1341c46e6.bin"},"02":{"name":"Jastrow","author":"M. Jastrow","title":"A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature","edition":"1903","vols":["dictionaryoftarg01jastuoft","dictionaryoftarg02jastuoft"],"count":32506,"file":"02-399d0a99e0476dff06c8dd91fd8f640bb16213a793b7e7be14daac0abc9fd678.bin"},"03":{"name":"GKC","author":"W. Gesenius, E. Kautzsch, A. E. Cowley","title":"Gesenius’ Hebrew Grammar","edition":"英語第2版 1910、訂正刷","vols":["geseniushebrewgr00geseuoft"],"count":168,"file":"03-3d7d534813f18309b52cb0ab71b7ddf02c671a648a3efb9226ca05a14b752754.bin"},"04":{"name":"Strack","author":"H. L. Strack","title":"Grammatik des Biblisch-Aramäischen","edition":"第6版 1921","vols":["grammatikdesbibl00stra_2"],"count":114,"file":"04-6a79ef5689b6ef152e093464b34153f7271499217a82d5dccd2d38b65c29003b.bin"},"05":{"name":"Conybeare & Stock","author":"F. C. Conybeare, St. George Stock","title":"Selections from the Septuagint 中の Grammar of Septuagint Greek","edition":"1905","vols":["selectionsfromse00swetrich"],"count":332,"file":"05-137bf0e3a89c7799873f5835ec3cf3437520cdc810a73bcfeb751f3b6ecde545.bin"},"06":{"name":"Thackeray","author":"H. St. J. Thackeray","title":"A Grammar of the Old Testament in Greek According to the Septuagint, Vol. I","edition":"1909","vols":["grammarofoldtest01thacuoft"],"count":362,"file":"06-6285ab97c6564d9211234a8acd30fe98a764200eb7582631af3c2e36882c7472.bin"},"07":{"name":"Dalman 文法","author":"G. Dalman","title":"Grammatik des jüdisch-palästinischen Aramäisch","edition":"第2版 1905","vols":["grammatikdesj00dalmuoft"],"count":454,"file":"07-5bd26ca7604a738bd4b4d211618bfed94e89bb981dd0aa0d996f0d6d40fa472d.bin"},"08":{"name":"Burton","author":"E. D. Burton","title":"Syntax of the Moods and Tenses in New Testament Greek","edition":"1906刊本","vols":["syntaxofmoodsten00burt"],"count":254,"file":"08-d238a4536a05d8a919da7b606315020c68e2ea514420a27dcb273b04940fca3e.bin"},"09":{"name":"Schleusner","author":"J. F. Schleusner","title":"Novus thesaurus philologico-criticus, sive Lexicon in LXX et reliquos interpretes Graecos","edition":"第2版 1822","vols":["novusthesaurusp03mutzgoog","novusthesaurusp01mutzgoog","novusthesaurusp02mutzgoog"],"count":2760,"file":"09-2c58e2981b22085c71fb631e7b3a5fa40f3ff133096c8690b888be11d3a95f9e.bin"}};
+const localBooks=/*public-books*/{};
 const icons = {
   "BookOpen": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>",
   "BookOpenText": "<path d=\"M12 7v14\"/><path d=\"M16 12h2\"/><path d=\"M16 8h2\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/><path d=\"M6 12h2\"/><path d=\"M6 8h2\"/>",
@@ -1894,10 +1943,6 @@ function wordSummary(t){
   </div>`;
 }
 let bdagEntries=null;
-function dictionaryName(t){
-  if(t?.v==='h')return halotSession&&preferHALOT?'HALOT':'BDB';
-  return t&&greek(t.v)?'BDAG':'';
-}
 const bdbScan='https://archive.org/details/bdbbrowndriverbriggshebrewandenglishlexiconoldtestament';
 function bdbDefinition(t,missing='BDBに対応する項目が見つかりません。'){
   const data=window.DT_BDB;
@@ -1919,26 +1964,6 @@ function bdagDefinition(t){
     const pages=start===end?start:`${start}–${end}`;
     return `<section class="bdag-entry"><header><bdi lang="grc">${esc(head)}</bdi><small lang="en">BDAG, 2021, p${start===end?'.':'p.'} ${pages}</small></header><div lang="en" class="bdag-text">${esc(body)}</div></section>`;
   }).join('')}</div>`;
-}
-function paintDict(t=token(s.word)){
-  const name=dictionaryName(t),header=$('#dictHead');
-  const choice=name.toLowerCase();
-  const choices=t?.v==='h'&&halotSession?{bdb:'BDB',halot:'HALOT'}:{[choice]:name};
-  const stamp=name+'-'+Object.keys(choices).length+'-'+s.pin;
-  if(header.dataset.stamp!==stamp){
-    header.dataset.stamp=stamp;
-    header.innerHTML=heading('BookA','辞書<bdi id="dictForm"></bdi>','dictTitle')+
-      `<div class="controls">${name?pick('dict','辞書を選択',choices,choice,'outline'):''}${iconBtn('pin',s.pin?'PinOff':'Pin',s.pin?'固定を解除':'辞書を固定',s.pin?'pressed':'',17,'aria-pressed="'+!!s.pin+'"')}</div>`;
-  }
-  const form=$('#dictForm');
-  form.textContent=name?t.form:'';
-  form.lang=t?.lang||'';
-  form.dir=t?.v==='h'?'rtl':'ltr';
-  const box=$('#definition');
-  box.dataset.key=t?.key||'';
-  box.innerHTML=name?`<div class="dictionary-content">${name==='HALOT'?halotDefinition(t):name==='BDB'?bdbDefinition(t):bdagDefinition(t)}</div>`:
-    '<div class="empty">辞書で調べる原語の単語を選んでください。</div>';
-  box.scrollTop=0;
 }
 function scopeChoices(){
   const result={all:'収録範囲すべて'};
@@ -2034,6 +2059,7 @@ function render(prev=null){
   const refresh=changed('list','single','mode')||!prev||chID(prev.ref)!==chID(s.ref)||(isNT(s.ref)&&prev.ref!==s.ref)||
     (s.mode==='parallel'&&s.ref!==prev.ref)||((s.type==='text'||prev.type==='text')&&changed('q','type','src','via'));
   if(refresh)paintReading();else paintWord();
+  paintBookReturn();
   paintDict();
   if(changed('via','q','src','scope','type','order')){
     hits=findHits(s);
@@ -2046,7 +2072,7 @@ function render(prev=null){
   }else{
     for(const row of $('#results').querySelectorAll('.active'))row.classList.remove('active');
     for(const r of versesFor(s.src,s.ref))$('#results [data-hit="'+r+'"]')?.classList.add('active');
-    if(changed('ref'))paintSearch();
+    if(changed('ref')&&!shelf.jumping)paintSearch();
   }
   markOtherHits();
   study?.paint();
@@ -2206,7 +2232,7 @@ function parseBDAG(source){
 function refreshBDAG(){
   const t=token($('#definition').dataset.key);
   if(t&&greek(t.v)){
-    paintDict(t);
+    paintDict(t,true);
     restorePositions();
   }
 }
@@ -2283,12 +2309,14 @@ function halotDefinition(t){
 
 function paintHALOTSettings(){
   const settings=$('#halotSettings');
-  if(settings)settings.innerHTML=halotSession?.entries?btn('importHALOT','HALOT辞書データを入れ替える','outline'):'';
+  if(settings)settings.innerHTML=(halotSession?.entries?btn('importHALOT','HALOT辞書データを入れ替える','outline'):'')+
+    (halotSession?btn('importPersonal',halotSession.lxx?'七十人訳の個人用辞典を入れ替える':'七十人訳の個人用辞典を読み込む','outline'):'');
 }
 
 function refreshHALOTDictionary(){
   const t=token($('#definition').dataset.key);
-  if(t?.v==='h')paintDict(t);
+  $('#personalLexicons').disabled=!halotSession;
+  if(shelf.tab==='dict'&&(t?.v==='h'||t?.v==='l'))paintDict(t,true);
   paintHALOTSettings();
 }
 
@@ -2335,13 +2363,66 @@ async function verifyHALOTSession(){
       // An inaccessible local copy can be replaced after authorization.
     }
     if(request.signal.aborted)return;
-    halotSession={grant,key,entries};
+    const lxx=await restorePersonalLexicons(key);
+    if(request.signal.aborted)return;
+    halotSession={grant,key,entries,lxx};
     $('#halotFile').disabled=false;
     refreshHALOTDictionary();
   }catch{
     if(!request.signal.aborted)lockHALOT();
   }finally{
     if(halotRequest===request)halotRequest=null;
+  }
+}
+
+const personalKey='private-septuagint-v1';
+function personalCipher(iv){
+  return {name:'AES-GCM',iv,additionalData:new TextEncoder().encode(personalKey)};
+}
+function personalLexicons(raw){
+  const input=JSON.parse(raw);
+  if(input.format!=='dtworks-lxx-personal-1')throw Error();
+  const result={};
+  for(const id of ['leh','mur']){
+    if(!Array.isArray(input[id])||!input[id].length)throw Error();
+    result[id]=input[id].map(row=>{
+      if(!Array.isArray(row)||row.length!==4)throw Error();
+      const [head,p,q,text]=row;
+      if(!head||typeof head!=='string'||typeof text!=='string'||!text||
+        !Number.isSafeInteger(p)||!Number.isSafeInteger(q)||p<1||q<p)throw Error();
+      return [head,text,[],[],p===q?p:p+'–'+q];
+    });
+  }
+  return result;
+}
+async function restorePersonalLexicons(key){
+  try{
+    const saved=await dictionaryStorage(personalKey,'readonly');
+    if(saved)return personalLexicons(new TextDecoder().decode(await crypto.subtle.decrypt(personalCipher(saved.iv),key,saved.ciphertext)));
+  }catch{}
+  return null;
+}
+async function importPersonalLexicons(input){
+  const session=halotSession,file=input.files[0];
+  input.value='';
+  if(!session||!file||input.disabled)return;
+  input.disabled=true;
+  try{
+    if(file.size>48*1024*1024)throw Error();
+    const raw=await file.text(),lxx=personalLexicons(raw);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ciphertext=await crypto.subtle.encrypt(personalCipher(iv),session.key,new TextEncoder().encode(raw));
+    if(halotSession!==session)return;
+    let saved=true;
+    try{await dictionaryStorage(personalKey,'readwrite',{iv,ciphertext})}catch{saved=false}
+    if(halotSession!==session)return;
+    session.lxx=lxx;
+    refreshHALOTDictionary();
+    message(saved?'個人用辞典2冊を暗号化してこのブラウザーに保存しました。':'個人用辞典を読み込みました。このブラウザーには保存できませんでした。');
+  }catch{
+    if(halotSession===session)message('DTWorks-LXX.json の形式を確認してください。');
+  }finally{
+    if(halotSession===session)input.disabled=false;
   }
 }
 
@@ -2397,6 +2478,355 @@ function startHALOT(){
   addEventListener('focus',verifyHALOTSession);
   setInterval(verifyHALOTSession,30_000);
   verifyHALOTSession();
+}
+
+// Public volumes are fetched independently. Personal dictionaries only exist in the verified session.
+const shelf={tab:'dict',choices:{},request:0,reader:null,back:null,jumping:false};
+const shelfTabs={dict:'辞書',grammar:'文法',examples:'用例'};
+const loadedVolumes=new Map();
+async function volumeBytes(file){
+  const encoded=localBooks[file];
+  let bytes;
+  if(encoded)bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  else{
+    const response=await fetch((hostedDTWorks()?'/api/dtworks/books/':'books/')+file,{credentials:'omit'});
+    if(!response.ok)throw Error('book unavailable');
+    bytes=new Uint8Array(await response.arrayBuffer());
+  }
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  if([...digest].map(x=>x.toString(16).padStart(2,'0')).join('')!==file.slice(3,-4))throw Error('book digest');
+  return bytes;
+}
+async function portableCode(){
+  if(Object.keys(localBooks).length)return applicationCode;
+  const packed={};
+  const pending=Object.values(referenceCatalog);
+  async function worker(){
+    while(pending.length){
+      const {file}=pending.shift(),bytes=await volumeBytes(file);
+      packed[file]=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result.split(',')[1]);
+        reader.onerror=reject;
+        reader.readAsDataURL(new Blob([bytes]));
+      });
+    }
+  }
+  await Promise.all([worker(),worker(),worker()]);
+  return applicationCode.replace('/*public-books*/{}',()=>JSON.stringify(packed));
+}
+function publicVolume(id){
+  const {file}=referenceCatalog[id];
+  if(!loadedVolumes.has(id)){
+    const promise=volumeBytes(file).then(bytes=>new Response(new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream('gzip'))).json()).catch(error=>{loadedVolumes.delete(id);throw error});
+    loadedVolumes.set(id,promise);
+    if(loadedVolumes.size>4)loadedVolumes.delete(loadedVolumes.keys().next().value);
+  }
+  return loadedVolumes.get(id);
+}
+function shelfFamily(t){
+  return t.v==='l'?'lxx':greek(t.v)?'nt':t.v==='m'?'sp':t.v!=='h'?'targ':t.lang==='arc'?'arc':'heb';
+}
+function volumeMenu(t,tab=shelf.tab){
+  const family=shelfFamily(t),key=tab+family;
+  let ids;
+  if(tab==='examples')ids=family==='lxx'?['form','lemma','10']:['form','lemma'];
+  else if(tab==='grammar')ids=({
+    heb:['03','20','21'],arc:['04','22','23'],sp:['03','20','21'],targ:['07','23'],lxx:['05','06','12'],nt:['08','16','17']
+  })[family];
+  else if(t.v==='h')ids=[...(halotSession?['halot']:[]),'bdb','18','19',...(family==='arc'?['04']:[])];
+  else if(family==='lxx')ids=[...(halotSession?['mur','leh']:[]),'11','09','01','bdag'];
+  else if(family==='nt')ids=['01','bdag','13','14','15','11'];
+  else ids=family==='sp'?['source']:['02','24','25','source'];
+  const names={bdb:'BDB',halot:'HALOT',bdag:'BDAG',mur:'Muraoka',leh:'LEH',source:family==='sp'?'CACCHT 語彙':'資料の語釈',form:'同じ語形',lemma:'同じレーマ'};
+  const choices=asChoices(ids,id=>names[id]||referenceCatalog[id].name);
+  let choice=shelf.choices[key];
+  if(!ids.includes(choice)){
+    choice=ids[0];
+    if(tab==='dict'){
+      if(t.v==='h'&&!preferHALOT)choice='bdb';
+      if(family==='nt'&&bdagEntries)choice='bdag';
+      if(family==='lxx'&&!halotSession?.lxx)choice=bdagEntries?'bdag':'11';
+    }
+  }
+  return {key,choice,choices,ids};
+}
+function dictionaryName(t){
+  if(!t)return '';
+  const menu=volumeMenu(t);
+  return menu.choices[menu.choice];
+}
+function changeVolume(id){
+  const t=token($('#definition').dataset.key);
+  if(!t)return;
+  const {key,ids}=volumeMenu(t);
+  if(!ids.includes(id))return;
+  if(t.v==='h'&&shelf.tab==='dict'&&['bdb','halot'].includes(id)){
+    preferHALOT=id==='halot';
+    delete shelf.choices.dictheb;delete shelf.choices.dictarc;
+  }else shelf.choices[key]=id;
+  paintDict(t,true);
+}
+function paintDict(t=token(s.word),force=false){
+  const header=$('#dictHead'),box=$('#definition'),tab=shelf.tab;
+  const {choice,choices,ids}=t?volumeMenu(t):{choice:'',choices:{},ids:[]};
+  const stamp=[tab,choice,...ids,s.pin].join('-');
+  if(stamp!==header.dataset.stamp){
+    header.dataset.stamp=stamp;
+    const tabs=Object.entries(shelfTabs).map(([id,label])=>btn('shelf:'+id,label,tab===id?'on':'','','aria-pressed="'+(tab===id)+'"')).join('');
+    const select=choice?pick('dict',shelfTabs[tab]+'を選択',choices,choice,'outline'):'';
+    header.innerHTML='<div class="segment" role="group" aria-label="参照資料">'+tabs+'</div>'+
+      '<h2 id="dictTitle"><span class="reference-label">'+shelfTabs[tab]+'</span><bdi id="dictForm"></bdi></h2>'+
+      '<div class="controls">'+select+iconBtn('pin',s.pin?'PinOff':'Pin',s.pin?'固定を解除':'辞書を固定',s.pin?'pressed':'',17,'aria-pressed="'+!!s.pin+'"')+'</div>';
+    const node=header.querySelector('select');
+    if(node)for(const id of ids)node.append(node.querySelector('option[value="'+id+'"]'));
+    if(node)node.value=choice;
+  }
+  const form=$('#dictForm');
+  form.textContent=t?.form||'';form.lang=t?.lang||'';form.dir=t&&greek(t.v)?'ltr':'rtl';
+  const key=t?.key||'',signature=[tab,choice,key].join('/');
+  if(!force&&box.dataset.content===signature)return;
+  box.dataset.content=signature;
+  box.dataset.key=key;
+  const request=++shelf.request;
+  shelf.reader=null;
+  function put(html){
+    box.innerHTML='<div class="dictionary-content">'+html+'</div>';box.scrollTop=0;
+  }
+  if(!t)return put('<div class="empty">聖書本文の原語を選んでください。</div>');
+  if(choice==='halot')return put(halotDefinition(t));
+  if(choice==='bdb')return put(bdbDefinition(t));
+  if(choice==='bdag')return put(bdagDefinition(t));
+  if(choice==='source')return put(readingDefinition(t,'source'));
+  if(choice==='form'||choice==='lemma')return paintOccurrences(t,choice);
+  if(choice==='leh'||choice==='mur'){
+    if(!halotSession?.lxx)return put(btn('importPersonal','個人用辞典を読み込む','outline')+
+      '<p class="dictionary-note">DTWorks-LXX.json を選択すると、2冊を暗号化してこのブラウザーに保存します。</p>');
+    return openVolume(t,choice,halotSession.lxx[choice]);
+  }
+  put('<span class="notice">'+esc(choices[choice])+' を読み込んでいます…</span>');
+  publicVolume(choice).then(rows=>{
+    if(shelf.request===request)openVolume(t,choice,rows);
+  }).catch(()=>{
+    if(shelf.request===request)put('資料を読み込めませんでした。 '+btn('shelfRetry','再試行','outline'));
+  });
+}
+function paintOccurrences(t,kind,start=0){
+  const matches=wordIndex(t.v,kind==='form'?'pointed':'lemma').get(kind==='form'?wordForm(t.form):t.id)||[];
+  const count=matches.length/2,stop=Math.min(count,start+30);
+  let html='<div class="book-line">'+badge(t.v)+' <bdi '+attr(t.v)+'>'+esc(kind==='form'?t.form:t.head)+'</bdi>　'+count.toLocaleString()+' 件';
+  if(start)html+=btn('occurrences:'+(start-30),'前の30件','link');
+  if(stop<count)html+=btn('occurrences:'+stop,'次の30件','link');
+  html+='</div>';
+  for(let n=start;n<stop;n++){
+    const ref=refs[matches[n*2]],i=matches[n*2+1],from=Math.max(0,i-4);
+    const sample=data(t.v,ref).slice(from,i+5).map(([w],j)=>j+from===i?'<mark>'+esc(w)+'</mark>':esc(w)).join(' ');
+    html+=btn('readCitation:'+ref,'<span>'+esc(refTitle(ref))+'</span><bdi '+attr(t.v)+'>'+sample+'</bdi>','ref-occurrence');
+  }
+  $('#definition').innerHTML='<div class="dictionary-content">'+html+'</div>';
+  $('#definition').scrollTop=0;
+}
+function chapterCitations(text,query){
+  return text.split(/(\[\[[1-3]?[A-Za-z]+\.\d+\]\])/).map(part=>{
+    if(!part.startsWith('[['))return query?markText(part,query):esc(part);
+    const ch=part.slice(2,-2),ref=byChapter.get(ch)?.[0],n=ch.split('.')[1];
+    return ref?btn('readCitation:'+ref,esc(n),'chapter-link',books[book(ref)]+n+'章の先頭へ'):esc(n);
+  }).join('');
+}
+function referenceLinks(list){
+  return list.filter(r=>refOrder.has(r)).map(r=>btn('readCitation:'+r,esc(refTitle(r)),'citation')).join(' ');
+}
+function visitCitation(ref){
+  if(!refOrder.has(ref))return;
+  const {word,list,wlcList,single,pin,pane,mode}=s;
+  shelf.back??={word,list,wlcList,single,pin,pane,mode,ref:s.ref,y:$('#reading').scrollTop};
+  moveReadingOnly({...readingPatch(ref),word,pin:1});
+}
+function returnFromCitation(){
+  if(!shelf.back)return;
+  const {y,...patch}=shelf.back;
+  shelf.back=null;
+  moveReadingOnly(patch);
+  $('#reading').scrollTop=y;
+}
+function moveReadingOnly(patch){
+  const lex=$('#definition').scrollTop,results=$('#results').scrollTop;
+  shelf.jumping=true;
+  try{showReading(patch)}finally{shelf.jumping=false}
+  $('#definition').scrollTop=lex;$('#results').scrollTop=results;
+  paintBookReturn();
+}
+function paintBookReturn(){
+  $('#bookReturn')?.remove();
+  if(!shelf.back)return;
+  $('#readingHead').insertAdjacentHTML('afterbegin',btn('returnReading','↩ '+esc(refTitle(shelf.back.ref))+' に戻る','citation','','id="bookReturn"'));
+}
+
+// Grammar suggestions use the form, not an assertion that a book cites the selected verse.
+function gkcSection(t){
+  const verb=t.v==='h'&&t.code.match(/V.(\w)/);
+  if(verb)return ({w:111,q:112,p:106,i:107,h:108,j:109,v:110,a:113,c:114,r:116,s:116})[verb[1]]||40;
+  return /Td/.test(t.code)?126:/Pp/.test(t.code)?32:/R/.test(t.code)?119:125;
+}
+const startingLeaves={'04':26,'05':32,'06':47,'07':48,'08':33,'09':25,'10':24,'11':25,'12':30,'13':16,
+  '14':28,'15':38,'16':21,'17':50,'18':24,'19':30,'20':33,'21':16,'22':63,'23':17,'24':20,'25':20};
+function grammarHint(t,id){
+  const de=['04','07','12','22'].includes(id);
+  const tags=morphology(t).join(' ');
+  for(const [pattern,en,german] of [[/アオリスト/,'aorist','aorist'],[/未完了|半過去/,'imperfect','imperfect'],
+    [/分詞/,'participle','particip'],[/完了/,'perfect','perfekt'],[/不定/,'infinitive','infinitiv'],
+    [/冠詞/,'article','artikel'],[/代名詞/,'pronoun','pronomen'],[/名詞/,'noun','nomina'],[/動詞/,'verb','verb']]){
+    if(pattern.test(tags))return de?german:en;
+  }
+  return '';
+}
+function lexemeKey(word){
+  return normalize(word).replace(/ \([ivx]+\)$/,'').replace(/[^\p{Letter}]/gu,'');
+}
+function headwordMatches(rows,heads){
+  const forms=new Set(heads.map(lexemeKey).filter(Boolean));
+  if(!forms.size)return [];
+  const scores=[];
+  for(let i=0;i<rows.length;i++){
+    const [head,body,alt]=rows[i];
+    if([head,...alt].some(x=>forms.has(lexemeKey(x)))){
+      const exact=heads.some(h=>h.normalize('NFC').toLowerCase()===head.normalize('NFC').toLowerCase());
+      scores.push([i,+exact,body.length]);
+    }
+  }
+  return scores.sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
+}
+function pagesContaining(reader,term,automatic=false){
+  const {id,rows}=reader,q=normalize(term);
+  if(!q)return [];
+  const results=[];
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i],body=row[1];
+    if(!body)continue;
+    if(automatic&&!reader.grammar){
+      if(!body.match(/[\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]/))continue;
+      const words=normalize(body).split(/[^\p{Letter}]+/u);
+      if(!words.includes(q))continue;
+    }else if(!normalize(body).includes(q)&&!(id==='03'&&normalize(row[0]).includes(q)))continue;
+    results.push(i);
+  }
+  return results;
+}
+function openVolume(t,id,rows){
+  const entry=['01','02','mur','leh'].includes(id),grammar=shelf.tab==='grammar';
+  const reader={t,id,rows,entry,grammar,at:0,query:'',matches:[],note:''};
+  shelf.reader=reader;
+  if(entry){
+    const candidates=id==='02'?jastrowCandidates(t).entries.map(x=>x[0]):[];
+    const heads=candidates.length?candidates:[t.head||t.form];
+    reader.matches=headwordMatches(rows,heads);
+    reader.note=id==='02'?'見出し候補です。文脈と語義をご確認ください。':'';
+    if(!reader.matches.length)reader.note='該当する見出しが見つかりません。別の綴りや語幹で検索できます。';
+    reader.at=reader.matches[0]??-1;
+  }else if(id==='03'){
+    reader.at=rows.findIndex(r=>r[4]===String(gkcSection(t)));
+    reader.note=t.v==='m'?'聖書ヘブライ語の参考文法です。':'語形からの候補　'+morphology(t).join('・');
+  }else{
+    const term=grammar?grammarHint(t,id):lexemeKey(id==='19'?t.form:t.head);
+    const start=id==='04'&&!grammar?94:startingLeaves[id];
+    let hits=term&&term.length>1?pagesContaining(reader,term,true):[];
+    if(grammar){
+      const first=hits.find(n=>n>=start);
+      reader.at=first??start;
+      reader.note=first!=null?'文法用語「'+term+'」を含むページの候補':'参考ページから閲覧できます。';
+    }else{
+      reader.at=hits[0]??start;
+      reader.note=hits.length?'「'+term+'」を含むページです。見出しとの一致は未確認です。':'語形の一致なし。本文の語句やページ番号で検索できます。';
+    }
+    reader.matches=hits;
+    if(hits.includes(reader.at))reader.query=term;
+    if(!rows[reader.at]?.[1])reader.at=rows.findIndex((r,i)=>i>=start&&r[1]);
+  }
+  drawVolume();
+}
+function searchVolume(raw){
+  const r=shelf.reader;
+  if(!r)return;
+  const q=raw.trim();
+  if(!q)return openVolume(r.t,r.id,r.rows);
+  let hits=[];
+  if(r.entry)hits=headwordMatches(r.rows,[q]);
+  else if(r.id==='03'&&/^§?\s*\d+[ab]?$/i.test(q))hits=r.rows.flatMap((v,i)=>v[4]===q.replace(/[§\s]/g,'')?[i]:[]);
+  else if(r.id!=='03'&&/^(?:\d+\/)?(?:n|p\.?\s*)?\d+$/i.test(q)){
+    const [,v,kind,num]=q.match(/^(?:(\d+)\/)?(n|p\.?\s*)?(\d+)$/i);
+    hits=r.rows.flatMap((row,i)=>(!v||Number(v)===row[2]+1)&&(kind?.toLowerCase()==='n'?row[3]===Number(num):row[4]===num)?[i]:[]);
+  }else hits=pagesContaining(r,q);
+  r.query=q;r.matches=hits;r.at=hits[0]??-1;r.note=hits.length?'':'一致する項目がありません。検索欄を空にして検索すると元に戻ります。';
+  drawVolume();
+}
+function volumeSource(id,row){
+  const meta=referenceCatalog[id];
+  if(!meta)return '<small>個人用 · '+(id==='mur'?'Muraoka 2009 · OCR':'LEH 2003')+(row?' · PDF '+esc(row[4])+'頁':'')+'</small>';
+  const src='https://archive.org/details/'+meta.vols[id==='01'||id==='02'||!row?0:row[2]];
+  let credit='';
+  if(id==='01')credit=href('https://github.com/translatable-exegetical-tools/Abbott-Smith/tree/8c00cb244761aa23659421a8cbbbf7a3b27b7d59','Abbott-Smith 電子版');
+  if(id==='02')credit=href('https://www.sefaria.org/Jastrow','Sefaria · Jastrow')+' / '+href('https://jastrow.us/','Jastrow.us');
+  if(id==='03')credit=href(row?'https://en.wikisource.org/w/index.php?oldid='+row[3]:'https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar','Wikisource contributors')+
+    ' · '+href('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'（書式変更・章リンク追加）';
+  const scan=row&&Number(id)>3?src+'/page/n'+row[3]+'/mode/1up':src;
+  return '<div class="ref-source">'+href(scan,'原本')+' '+credit+
+    '<details><summary>'+esc(meta.author)+' · '+esc(meta.edition)+'</summary>'+esc(meta.title)+'</details></div>';
+}
+function drawVolume(){
+  const r=shelf.reader;
+  if(!r)return;
+  const {rows,at,id,matches,entry,note,query}=r,row=rows[at],gkc=id==='03',j=matches.indexOf(at);
+  const label=entry?'見出し語':gkc?'節番号・本文':'語句・頁・画像番号（n26）';
+  const step=(d,c)=>btn('bookPage:'+(at+d),c,'outline',d<0?'前へ':'次へ',!rows[at+d]?'disabled':'');
+  let html='<div class="ref-tools">';
+  if(row){
+    const title=entry?esc(row[0]):gkc?'§'+row[4]:(referenceCatalog[id].vols.length>1?'第'+(row[2]+1)+'冊 · ':'')+esc(row[0]);
+    html+=step(-1,'‹')+(gkc?pick('section','文法書の目次',asChoices(rows.map((_,i)=>i),i=>rows[i][0]),at,'outline',title):'<bdi>'+title+'</bdi>')+step(1,'›');
+  }
+  html+='<form id="volumeSearch"><input type="search" maxlength="100" aria-label="'+label+'" placeholder="'+label+'" value="'+esc(query)+'">'+
+    '<button type="submit" class="link" aria-label="資料内を検索">'+ic('Search',16)+'</button></form>';
+  if(matches.length>1){
+    const matchButton=(d,c)=>btn('bookPage:'+matches[(j+d+matches.length)%matches.length],c,'link',d<0?'前の一致':'次の一致');
+    html+='<span>'+matchButton(-1,'‹')+Math.max(0,j+1)+' / '+matches.length+matchButton(1,'›')+'</span>';
+  }
+  html+=btn('bookReset','選択語へ','link')+'</div>';
+  if(note)html+='<div class="ref-note">'+esc(note)+'</div>';
+  if(row){
+    if(gkc){
+      html+='<h3>'+esc(row[0])+'</h3>';
+      if(row[4]==='111')html+='<div class="ref-links">§111a の例　'+referenceLinks(['Gen.3.1','Gen.4.1'])+'</div>';
+      const other=rows.flatMap((x,i)=>x[1].includes('[['+chID(r.t.ref)+']]')?[i]:[]);
+      if(other.length)html+='<details class="ref-related"><summary>'+esc(books[book(r.t.ref)])+r.t.ref.split('.')[1]+'章への参照（'+other.length+'節）</summary>'+
+        other.map(i=>btn('bookPage:'+i,'§'+rows[i][4],'link',rows[i][0])).join(' ')+'</details>';
+      html+='<div class="ref-note">本文中の下線付きの数字は章の先頭を開きます。</div>';
+    }else if(!entry){
+      html+='<div class="ref-note">原本の文字認識データです。原語や頁番号に誤認があります。 '+
+        (location.protocol==='https:'?btn('bookScan',r.scan?'文字に戻る':'原本画像で読む','link','Internet Archive の原本をこの欄に表示'):
+        href('https://archive.org/details/'+referenceCatalog[id].vols[row[2]]+'/page/n'+row[3]+'/mode/1up','原本と照合'))+'</div>';
+    }
+    const body=gkc?chapterCitations(row[1].replace(/^§[^\n]*\n/,''),query):
+      !entry&&query?markText(row[1],query):esc(row[1]);
+    if(r.scan&&!entry&&!gkc){
+      const link='https://archive.org/download/'+referenceCatalog[id].vols[row[2]]+'/page/n'+row[3]+'_w1200.jpg';
+      html+='<div class="scan-page"><img alt="原本 '+esc(row[0])+'" referrerpolicy="no-referrer" src="'+esc(link)+'"></div>';
+    }else html+='<div class="reference-text">'+(body||'このページに認識された文字はありません。')+'</div>';
+    if(id==='01'&&row[3].length)html+='<div class="ref-links">'+referenceLinks(row[3])+'</div>';
+  }
+  const box=$('#definition');
+  box.innerHTML='<div class="dictionary-content reference-volume">'+html+volumeSource(id,row)+'</div>';
+  const scan=box.querySelector('.scan-page img');
+  if(scan){
+    scan.addEventListener('error',()=>{if(scan.isConnected){r.scan=false;drawVolume();message('画像を取得できませんでした。原本リンクからも確認できます。')}});
+    scan.addEventListener('click',()=>scan.classList.toggle('actual'));
+  }
+  box.scrollTop=0;
+}
+function goBookPage(i){
+  const r=shelf.reader;
+  if(!r?.rows[i])return;
+  r.at=i;r.note='';
+  drawVolume();
 }
 
 // Move the whole edition, even when one edition has several aligned verses.
@@ -3134,7 +3564,7 @@ function syncURL(replace=false){
 }
 function clearHover(){
   clearTimeout(timer);bubble.hidden=true;
-  if(hover&&!s.pin)paintDict();
+  if(hover&&!s.pin&&shelf.tab==='dict')paintDict();
   hover='';heldWord='';
   $('#dictHead').classList.remove('holding');
 }
@@ -3197,7 +3627,7 @@ function preview(node,point){
   if(!t)return;
   clearTimeout(timer);hover=t.key;heldWord='';
   $('#dictHead').classList.remove('holding');
-  if(!s.pin)paintDict(t);
+  if(!s.pin&&shelf.tab==='dict')paintDict(t);
   timer=setTimeout(()=>{
     if(hover!==t.key||!node.isConnected||!popup.hidden)return;
     bubble.innerHTML=wordSummary(t);
@@ -3331,12 +3761,16 @@ function share(){
     <h3>状態コード</h3><div class="copy-field"><input id="code" aria-label="状態コード" value="${esc(stateHash(s))}">${btn('copyCode',ic('Copy',15)+'コピー','outline')}</div>
     <div class="modal-end"><span id="copyStatus" role="status"></span>${btn('loadCode','この状態を開く','outline')}</div>`);
 }
-function exportState(){
+async function exportState(){
   // Only the clean application shell and the current state travel with the file.
-  const file=new Blob([portableHTML(pristineShell,applicationCode,s)],{type:'text/html;charset=utf-8'});
+  const state={...s};
+  if(!Object.keys(localBooks).length)message('公開資料を含めて保存の準備をしています…');
+  let code;
+  try{code=await portableCode()}catch{message('公開資料の取得に失敗しました。通信を確認して再度保存してください。');return}
+  const file=new Blob([portableHTML(pristineShell,code,state)],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(file);
   const a=document.createElement('a');
-  a.href=url;a.download='DTWorks-'+s.ref+'.html';a.click();
+  a.href=url;a.download='DTWorks-'+state.ref+'.html';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 function help(){
@@ -3347,7 +3781,9 @@ function help(){
     <p>並列表示では、左上の版名か「聖書選択」の行を上下にドラッグして順序を変更できます。キーボードでは版名や行に移動して Alt＋↑↓ を使います。表示する版と順序はこのブラウザーに保存されます。共有リンクを開くとリンクの並びを優先します。</p>
     <h3>新約の本文と写本</h3><p>「新約・写本」で版や写本を選びます。P52 のような番号で検索でき、「開く」で収録箇所へ移ります。記録のない節と、翻刻に節の欠如が明記された箇所は区別して表示します。写本の［ ］は補い、点線は損傷、上線は略記です。別版から照合した解析は推定としています。補いも検索対象です。</p>
     <h3>原語を調べる</h3><p>原語にマウスを重ねるかタップすると、ポップアップに分解とDT簡易辞書の英語・日本語の語義が表示されます。右クリックか長押しで検索とコピーのメニューが開きます。</p>
-    <p>「辞書」ではヘブライ語聖書の語にBDB、ギリシャ語の語にBDAGを表示します。ピンで辞書の単語を固定できます。スマートフォンでは単語のポップアップから辞書に移れます。</p>
+    <p>「辞書」で聖書の言語に合わせて辞典を選べます。BDAGは手元のデータを読み込んで使えます。ピンで単語を固定できます。スマートフォンでは単語のポップアップから辞書に移れます。</p>
+    <p>「文法」で文法書の本文を開き、「用例」で同じ語形やレーマを一覧できます。章節を押すと聖書本文が移動します。「戻る」で元の位置に戻ります。</p>
+    <p>GKCは節番号と本文から検索できます。スキャン版は語句、頁番号、画像番号（n26）、複数巻は冊の順番を付けた番号（2/n26）で検索できます。原語の認識が不完全な場合は、英語やドイツ語の語句でも検索してください。</p>
     <div id="halotSettings"></div>
     <h3>タルグムとサマリヤ五書</h3>
     <p>創世記では「聖書選択」で ONQ・PsJ・Neo・SP、預言書では TgJ を選べます。単語のポップアップで語義と解析を確認できます。</p>
@@ -3381,6 +3817,14 @@ document.addEventListener('click',e=>{
   }
   const [action,a,b]=(node.dataset.do||'').split(':');
   switch(action){
+    case 'shelf':if(Object.hasOwn(shelfTabs,a)){shelf.tab=a;paintDict()}break;
+    case 'shelfRetry':case 'bookReset':paintDict(token(s.word),true);break;
+    case 'bookPage':goBookPage(Number(a));break;
+    case 'bookScan':if(shelf.reader){shelf.reader.scan=!shelf.reader.scan;drawVolume()}break;
+    case 'occurrences':paintOccurrences(token(s.word),volumeMenu(token(s.word)).choice,Number(a));break;
+    case 'readCitation':visitCitation(a);break;
+    case 'returnReading':returnFromCitation();break;
+    case 'importPersonal':if(halotSession)$('#personalLexicons').click();break;
     case 'prev':case 'next':go(adjacentRef(s.ref,action==='next'?1:-1));break;
     case 'goto':go(a);break;
     case 'joinedLemma':{
@@ -3462,6 +3906,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
+  if(e.target.id==='volumeSearch'){searchVolume(e.target.querySelector('input').value);return}
   if(e.target.id!=='query')return;
   const val=e.target.elements.q.value;
   if(val===queryText(s)&&s.via){bringIntoView($('#results .active'),$('#results'));return}
@@ -3471,15 +3916,12 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='bdagFile'){importBDAG(el);return}
   if(el.id==='halotFile'){importHALOT(el);return}
+  if(el.id==='personalLexicons'){importPersonalLexicons(el);return}
   const val=el.value;
   const current=$('#query input')?.value||'';
   switch(el.dataset.choice){
-    case 'dict':{
-      if(!halotSession||!['bdb','halot'].includes(val))break;
-      preferHALOT=val==='halot';
-      refreshHALOTDictionary();
-      break;
-    }
+    case 'dict':changeVolume(val);break;
+    case 'section':goBookPage(Number(val));break;
     case 'basis':{
       if((val==='l')===isLxx(s.ref))break;
       const selected=token(s.word);
