@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>DTWorks ｜ 聖書研究</title>
   <style>:root{
   --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;
@@ -426,6 +426,105 @@ dialog::backdrop{background:#112d2a5c}
   .nt-input input::placeholder{font-size:12px}
   .nt-dialog{height:90dvh;max-height:90dvh}
 }
+.search:has(#studyTabs){position:relative}
+#studyTabs{display:flex;align-items:stretch;flex:none;gap:17px;height:57px;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+#studyTabs button{font-weight:600;color:var(--muted);padding:0 3px;border-radius:0;font-size:15px}
+#studyTabs button.selected{box-shadow:inset 0 -3px var(--teal);color:var(--teal);font-weight:700}
+#studyTabs .fix66{margin-left:auto;align-self:center;font-size:13px;gap:5px;padding:6px;border-radius:6px}
+#studyTabs .fix66[aria-pressed=true]{color:var(--teal);background:var(--selected)}
+#studyTabs~#searchHead{position:absolute;top:0;right:0;height:57px;min-height:0;padding:0 12px}
+#studyTabs~#searchHead #searchTitle,.with-notes #searchHead,.with-notes #conditions,.with-notes #summary,.with-notes #results{display:none}
+#studyTabs~#conditions{padding-top:14px}
+#studyPanel{font-size:15px;line-height:1.82;color:#293c3b;overflow-wrap:anywhere}
+#studyPanel section,.outside66,.source66{padding:17px var(--pad);border-bottom:1px solid var(--line)}
+.source66{background:linear-gradient(105deg,#f1f8f5,#f7faf8);padding-block:13px 14px}
+.cap66,.articleLinks,.range66{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--teal);font-weight:570}
+.cap66 b{font-size:16px;font-weight:680}
+.cap66 b span{font-size:12px}
+.source66 .link{gap:5px}
+.range66{justify-content:flex-start;gap:12px;color:#5a6e69;font-size:13px;margin:1px 0 10px}
+.num66{display:grid;grid-template-columns:7fr 4fr 3fr;gap:7px}
+.num66>div{display:flex;background:white;border:1px solid #d4e1dd;border-radius:6px;padding:2px}
+.num66 button{flex:1;min-width:0;height:27px;font-size:13px;color:#4e6460;font-weight:550;border-radius:4px;font-variant-numeric:tabular-nums}
+.num66 .active{background:var(--teal);color:white;font-weight:700}
+.num66.archive66{display:flex;flex-wrap:wrap}
+.num66.archive66>div{flex-wrap:wrap}
+.num66.archive66 button{flex:0 0 29px}
+.verse66 details summary{margin-top:8px}
+.verse66 p + p,.paragraph66 p + p{margin-top:8px}
+.verse66 a,.wholeUnit a{display:inline;overflow-wrap:anywhere}
+.verse66 a svg,.wholeUnit a svg{display:inline;vertical-align:middle;margin-left:4px}
+#studyPanel h3,.full66 h3{font:700 19px/1.56 var(--jp);letter-spacing:.018em;color:#103936;margin:8px 0}
+#studyPanel summary,.full66 summary{color:var(--teal);font-size:13px;font-weight:600}
+.paragraph66>details>summary,.verse66>.cap66{display:flex;align-items:center;justify-content:flex-start;gap:10px;list-style:none;font-size:13px;letter-spacing:.02em}
+.paragraph66>details>summary::-webkit-details-marker{display:none}
+.paragraph66>details>summary:after{content:'⌄';margin-left:auto;font-size:18px;line-height:1}
+.paragraph66>details[open]>summary:after{transform:rotate(180deg)}
+.paragraph66 summary span,.verse66>.cap66 span{padding:1px 9px;font-size:12px;border-radius:4px;background:#f8eedc;color:#82511c}
+.verse66>.cap66 span{background:#dff1eb;color:var(--teal)}
+.paragraph66>details>summary{color:#865a2b}
+.sources66{margin-top:7px}
+#studyPanel .sources66 summary,.full66 .sources66 summary{font-size:12px;color:#637772;font-weight:500}
+.sources66 a{display:block;margin-top:6px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.sources66 svg{display:inline;vertical-align:middle;margin-left:6px}
+.reflection{margin-top:12px;background:#f4f8f7;border-radius:7px;padding:9px 13px}
+.reflection p,.extra66 p{margin-top:7px}
+.origin66{font-size:12px;line-height:1.7;color:var(--muted);padding:14px var(--pad) 20px}
+#studyEpisode{display:block;max-width:100%;width:100%;padding:8px;margin-top:5px}
+#return66:not(:empty){position:sticky;top:0;z-index:1;background:white;padding:8px var(--pad);font-size:13px;box-shadow:0 2px 4px #1a40370d}
+.extra66{margin-top:12px}
+.extra66 p,.extra66 blockquote{white-space:pre-line}
+.extra66 blockquote{background:#f4f8f7;padding:10px;margin:10px 0}
+.article66{width:min(94vw,770px)}
+.article66 .modal-body{padding:24px clamp(16px,4vw,48px) 36px}
+.full66{line-height:1.9;font-size:16px}
+.full66 h2{white-space:normal;font:700 25px/1.5 var(--jp);margin:8px 0}
+.full66 section{scroll-margin-top:72px;border-top:1px solid var(--line);padding:22px 0}
+.full66 .articleLinks{margin:8px 0 18px}
+.full66 .translation66{margin-top:14px;font:600 17px/1.9 var(--jp)}
+.full66 .wholeUnit{background:#faf7ef;padding:18px;border-radius:8px}
+.full66 .origin66{padding-inline:0}
+.meta:has(#sound66){flex-wrap:wrap;row-gap:5px}
+#sound66{display:flex;align-items:center;gap:8px;min-width:0;flex:1;max-width:380px;margin-left:8px;flex-basis:310px;color:var(--teal)}
+.play66{background:var(--teal);color:white;padding:4px 9px;font-size:12px;white-space:nowrap;gap:5px}
+.continuous66{flex:none;padding:3px 9px;font-size:12px;line-height:1.4;color:var(--teal);background:#f1f6f5;border:1px solid #c3dcd5}
+.continuous66[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.play66:hover{color:white;background:var(--deep)}
+.time66{font:500 12px/1.4 var(--sans);font-variant-numeric:tabular-nums;color:#4b655f;white-space:nowrap;letter-spacing:0}
+#sound66 input{flex:1;width:70px;height:20px;min-width:38px;padding:0;accent-color:var(--teal);cursor:pointer}
+#sound66 select{font-size:12px;background:#f1f6f5;border:0;border-radius:4px;padding:3px 1px;color:var(--teal);font-weight:600}
+.line:has(.small66){grid-template-columns:34px minmax(0,1fr) 26px}
+.small66{color:var(--teal);font-size:13px;align-self:center;width:26px;height:27px;background:#e7f2ef}
+.sticky:has(#sound66){padding:7px 0}
+@container(max-width:650px){
+ #sound66{order:5;flex:1 0 100%;max-width:100%;margin:0}
+}
+@container(max-width:410px){
+ #studyTabs{gap:8px;padding-inline:12px}
+ #studyTabs button{font-size:14px;gap:5px}
+ #studyTabs .fix66{font-size:12px}
+ .num66{gap:3px}
+ .num66 button{font-size:12px}
+ #sound66{gap:5px}
+ .play66 span{display:none}
+}
+@media(max-width:840px){
+ #mobile button{flex-direction:column;gap:3px;font-size:12px}
+ #studyTabs,#searchHead{height:50px}
+ #studyPanel{font-size:15px}
+ .line:has(.small66){gap:5px;padding-inline:0}
+}
+@container(max-width:335px){
+ .time66{display:none}
+ .num66{grid-template-columns:4fr 3fr}
+ .num66>div:first-child{grid-column:1/-1}
+}
+.study-picker{display:block;padding:12px var(--pad);font-size:13px;color:var(--teal);border-bottom:1px solid var(--line)}
+.study-picker select{font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:white}
+.outside66 a,.outside66 button{margin:10px 14px 0 0;display:inline-flex;gap:4px;align-items:center;color:var(--teal);font-weight:600}
+#studyPanel p,.full66 p{white-space:pre-line;overflow-wrap:anywhere}
+@container(max-width:350px){#studyTabs button svg{display:none}#studyTabs{gap:5px;padding-inline:8px}}
+
 </style>
 </head>
 <body>
@@ -1892,6 +1991,7 @@ function render(prev=null){
   document.title=refTitle(s.ref)+' ｜ DTWorks';
   const changed=(...keys)=>!prev||keys.some(k=>prev[k]!==s[k]);
   paintHeader();
+  study?.tabs();
   const refresh=changed('list','single','mode')||!prev||chID(prev.ref)!==chID(s.ref)||(isNT(s.ref)&&prev.ref!==s.ref)||
     (s.mode==='parallel'&&s.ref!==prev.ref)||((s.type==='text'||prev.type==='text')&&changed('q','type','src','via'));
   if(refresh)paintReading();else paintWord();
@@ -1910,6 +2010,7 @@ function render(prev=null){
     if(changed('ref'))paintSearch();
   }
   markOtherHits();
+  study?.paint();
   if(refresh||changed('ref','word','pane','size')){
     const box=$('#reading');
     if(refresh)box.scrollTop=0;
@@ -2366,6 +2467,293 @@ document.addEventListener('pointerdown',e=>{
   window.addEventListener('resize',cancelEditionDrag,opts);
 });
 
+function renderArchive(episode,ref,control){
+  const renderBlocks=blocks=>blocks.map(({kind,spans,children})=>{
+    const content=spans.map(([txt,url])=>/^https?:\/\//i.test(url)?href(url,txt):esc(txt)).join('');
+    const nested=renderBlocks(children);
+    if(kind==='toggle')return '<details><summary>'+content+'</summary>'+nested+'</details>';
+    if(kind.startsWith('heading'))return '<h3>'+content+'</h3>'+nested;
+    if(kind==='divider')return '<hr>';
+    if(kind==='quote')return '<blockquote>'+content+'</blockquote>'+nested;
+    return (content?'<p>'+content+'</p>':'')+nested;
+  }).join('');
+  const source='<div class="origin66">'+href('/torah/'+episode.sequence,'朝一トーラー 第'+episode.sequence+'回を開く')+'</div>';
+  const full=()=>{
+    const sections=episode.sections.map(part=>{
+      const following=[...episode.groups,...episode.tail].filter(x=>x.after===part.ref);
+      return '<section id="full-'+part.ref.replaceAll('.','-')+'"><div class="cap66">'+refTitle(part.ref)+' '+
+        control('jump:'+part.ref,'本文と注解を開く','link')+'</div>'+renderBlocks(part.full)+'</section>'+
+        following.map(block=>'<section class="wholeUnit">'+renderBlocks(block.blocks)+'</section>').join('');
+    });
+    modal('朝一トーラー　第'+episode.sequence+'回','<div class="full66">'+renderBlocks(episode.head)+
+      '<div class="articleLinks">'+control('anchorRef:'+ref,'表示中の節へ','link')+
+      '</div>'+
+      sections.join('')+source+'</div>','article66');
+    dialog.scrollTop=0;
+  };
+  const group=episode.groups.find(g=>g.refs.includes(ref));
+  const groupLabel=group&&refTitle(group.refs[0])+'–'+group.refs.at(-1).split('.').slice(1).join(':');
+  const part=episode.sections.find(p=>p.ref===ref);
+  const grouped=[],used=new Set();
+  for(const r of episode.refs){
+    if(used.has(r))continue;
+    const range=episode.groups.find(g=>g.refs.includes(r));
+    const branch=range?.refs||[r];
+    if(!range&&grouped.at(-1)&&!grouped.at(-1).explicit)grouped.at(-1).refs.push(r);
+    else grouped.push({refs:branch.slice(),explicit:!!range});
+    for(const member of branch)used.add(member);
+  }
+  const buttons=grouped.map(g=>'<div>'+g.refs.map(r=>control('jump:'+r,verse(r),r===ref?'active':'',
+      'title="'+esc(refTitle(r))+'" aria-label="'+esc(refTitle(r))+'" aria-pressed="'+(r===ref)+'"')).join('')+'</div>').join('');
+  const contents='<div class="source66"><div class="cap66"><b>朝一トーラー　<span>第'+episode.sequence+'回</span></b>'+
+    control('full','アリヤー全体を読む'+ic('BookOpen',15),'link')+'</div><div class="range66">'+
+    esc(episode.title.replace(/^\d{3}｜/,''))+'</div><div class="num66 archive66">'+buttons+'</div></div>'+
+    (group?'<section class="paragraph66"><details open><summary><span>小段落の解説</span>'+esc(groupLabel)+'</summary>'+
+      renderBlocks(group.blocks)+'</details></section>':'')+
+    '<section class="verse66"><div class="cap66"><span>この聖句の解説</span>'+refTitle(ref)+'</div>'+
+    (!part.audio?'<small class="muted">この節の朗読音源は未収録です</small>':'')+
+    renderBlocks(part.notes)+'</section>';
+  return {contents,full,source};
+}
+
+function startStudy(){
+  $('#searchHead').insertAdjacentHTML('beforebegin','<div id="studyTabs"></div><div id="studyPanel" class="scroll" hidden></div>');
+  const panel=$('#studyPanel'),bar=$('#studyTabs'),box=$('#reading');
+  let open=new URLSearchParams(location.search).get('study')==='1';
+  if(open&&narrow())s.pane='search';
+  let locked='',current='',last='',library=null,indexFailed=false;
+  const index=new Map(),cache=new Map();
+  const sequenceOf=ref=>index.get(ref)?.sequence;
+  const entryFor=ref=>cache.get(sequenceOf(ref))?.episode;
+  const audioAt=ref=>entryFor(ref)?.sections.find(part=>part.ref===ref)?.audio||'';
+  const supported=ref=>index.has(ref);
+  const control=(action,label,cls='',attrs='')=>`<button type="button" data-study="${esc(action)}" class="${cls}" ${attrs}>${label}</button>`;
+  const readingRef=()=>{
+    const wlc=versesFor('h',s.ref);
+    return wlc.length===1?wlc[0]:s.ref;
+  };
+  const passage=r=>refTitle(r);
+  async function loadIndex(){
+    indexFailed=false;
+    try{
+      const res=await fetch('/api/dtworks/study',{cache:'no-store'});
+      if(!res.ok)throw Error();
+      const rows=await res.json();
+      library=rows.filter(row=>/^\d{3}$/.test(row.sequence)&&row.refs.every(r=>refOrder.has(r)));
+      for(const row of library)for(const ref of row.refs)if(!index.has(ref))index.set(ref,row);
+    }catch{indexFailed=true}
+    last='';paint();
+  }
+  async function loadEpisode(seq){
+    const state={status:0,controller:new AbortController()};
+    cache.set(seq,state);
+    try{
+      const res=await fetch('/api/dtworks/study?sequence='+seq,{cache:'no-store',signal:state.controller.signal});
+      if(res.ok)state.episode=await res.json();
+      state.status=res.status;
+    }catch{state.status=503}
+    if(cache.get(seq)!==state)return;
+    if(sequenceOf(current)===seq)last='';
+    paint();
+  }
+  function paint(){
+    const actual=readingRef();
+    const needed=new Set([sequenceOf(actual),sequenceOf(locked)].filter(Boolean));
+    for(const [seq,state] of cache)if(!needed.has(seq)){
+      state.controller.abort();
+      cache.delete(seq);
+    }
+    for(const seq of needed)if(!cache.has(seq))loadEpisode(seq);
+    paintAudio();
+    paintNotes();
+  }
+  function clearPrivate(){
+    for(const state of cache.values())state.controller.abort();
+    cache.clear();last='';track='';
+    sound.pause();setContinuous(false);sound.removeAttribute('src');sound.load();
+    player.remove();
+    box.querySelectorAll('.small66').forEach(el=>el.remove());
+    panel.replaceChildren();
+    if(dialog.classList.contains('article66')){dialog.close();dialog.replaceChildren()}
+  }
+  function retry(){
+    clearPrivate();
+    if(!library)loadIndex();
+    paint();
+  }
+  if('BroadcastChannel' in window){
+    const channel=new BroadcastChannel('midrash-auth');
+    channel.onmessage=e=>{if(e.data==='signed-out')retry()};
+  }
+  addEventListener('pagehide',clearPrivate);
+  addEventListener('pageshow',e=>{if(e.persisted)paint()});
+  addEventListener('focus',()=>{if([...cache.values()].some(x=>x.status===401||x.status===403))retry()});
+  function tabs(){
+    const mobile=$('#mobile [data-do="pane:search"]');
+    mobile.dataset.study='search';
+    mobile.classList.toggle('on',!open&&s.pane==='search');
+    $('#mobile [data-study="notes"]')?.remove();
+    $('#mobile').insertAdjacentHTML('beforeend',control('notes',ic('BookOpenText')+'聖書注解',open&&s.pane==='search'?'on':''));
+    const pinTitle=locked?'固定を解除して本文に追従':'この節の注解を固定';
+    bar.innerHTML=control('search',ic('Search')+'用例検索',open?'':'selected','aria-pressed="'+!open+'"')+
+      control('notes',ic('BookOpenText')+'聖書注解',open?'selected':'','aria-pressed="'+open+'"')+
+      (open?control('pin',ic(locked?'PinOff':'Pin',16)+(locked?'固定中':'固定'),'fix66','title="'+pinTitle+'" aria-pressed="'+!!locked+'"'):'');
+    panel.hidden=!open;
+    bar.parentElement.classList.toggle('with-notes',open);
+    bar.parentElement.setAttribute('aria-labelledby',open?'studyTabs':'searchTitle');
+  }
+  function show(on){
+    open=on;tabs();
+    if(open)paint();
+  }
+  function jump(ref,keepNotes=false){
+    locked='';open=true;
+    if(!supported(ref)){go(ref);return}
+    const patch=readingPatch(ref,'h');
+    if(keepNotes&&narrow())patch.pane='search';
+    if(s.pin){patch.word=s.word;patch.pin=1}
+    showReading(patch);
+  }
+  function fullArticle(){
+    const episode=entryFor(current);
+    if(episode)renderArchive(episode,current,control).full();
+  }
+  function paintNotes(){
+    if(!open)return;
+    const actual=readingRef();
+    current=locked||actual;
+    const seq=sequenceOf(current),state=cache.get(seq);
+    if(last!==current){
+      last=current;
+      const picker=library?'<label class="study-picker">朝一トーラー<select id="studyEpisode"><option value="">回を選ぶ</option>'+
+        library.map(row=>'<option value="'+esc(row.refs[0])+'" '+(row.sequence===seq?'selected':'')+'>'+row.sequence+'　'+esc(row.title||refTitle(row.refs[0]))+'</option>').join('')+'</select></label>':'';
+      const again=control('retry','再読み込み','link');
+      let body='読み込み中…';
+      if(indexFailed)body='索引を読み込めませんでした。'+again;
+      else if(library&&!seq)body=esc(passage(current))+' に対応する朝一トーラーはまだありません。<br>'+href('/torah','朝一トーラーの索引');
+      else if(state?.status===401)body='この回の解説と朗読を開くには、閲覧権のあるアカウントでログインしてください。<br>'+href('/auth/sign-in','ログイン')+again;
+      else if(state?.status===403)body='この回の閲覧には権限が必要です。<br>'+href('/library','会員情報を確認')+again;
+      else if(state?.status&&!state.episode)body='解説を読み込めませんでした。<br>'+href('/torah/'+seq,'記事を開く')+again;
+      const result=state?.episode?.refs.includes(current)?renderArchive(state.episode,current,control):null;
+      panel.innerHTML='<div id="return66"></div>'+picker+(result?result.contents+otherNotes()+result.source:'<div class="outside66">'+body+'</div>');
+      const select=$('#studyEpisode');
+      if(select)select.onchange=()=>{if(select.value)jump(select.value,true)};
+      panel.scrollTop=0;
+    }
+    $('#return66').innerHTML=locked&&actual!==locked?control('jump:'+locked,passage(locked)+' に戻る','link'):'';
+  }
+  function otherNotes(){
+    const records=entryFor(current)?.extras?.[current]||[];
+    if(!records.length)return '';
+    return '<section id="more66"><div class="cap66"><b>その他の注解</b></div>'+
+      records.map(item=>`<details class="extra66" open><summary>${esc(item.author)}　${esc(item.work)}</summary>
+        <p>${esc(item.translation)}</p>${item.original?'<blockquote dir="auto">'+esc(item.original)+'</blockquote>':''}
+        <small>${esc(item.locator)}　${esc(item.translator)} 訳</small>
+        ${/^https?:\/\//i.test(item.url)?href(item.url,'出典'):''}</details>`).join('')+'</section>';
+  }
+
+  // One player is shared by the single and parallel readers. Rebuilding a row
+  // never creates a second track or loses the current position.
+  const sound=new Audio(),player=document.createElement('div');
+  let track='',continuous=false,advancing=false;
+  sound.preload='none';
+  player.id='sound66';
+  player.innerHTML=control('play','▶','play66')+`<span class="time66"></span>
+    <input type="range" aria-label="朗読位置" min="0" max="1" step="0.05" value="0">
+    <select aria-label="再生速度">${[.65,.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===1?'selected':'')+'>'+x+'×</option>').join('')}</select>
+    `+control('continuous','連続','continuous66','aria-pressed="false" title="この位置からアリヤーの最後まで連続再生"');
+  const sequence=player.querySelector('.continuous66');
+  const rate=player.querySelector('select'),slider=player.querySelector('input');
+  const play=player.querySelector('button');
+  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  function progress(){
+    slider.max=sound.duration||1;slider.value=sound.currentTime;
+    player.querySelector('.time66').textContent=clock(sound.currentTime)+' / '+clock(sound.duration||0);
+    const title=sound.paused?'朗読を再生':'一時停止';
+    play.title=title;play.setAttribute('aria-label',title);
+    if(play.dataset.paused===String(sound.paused))return;
+    play.dataset.paused=String(sound.paused);
+    play.innerHTML=(sound.paused?'▶':'Ⅱ')+' <span>朗読</span>';
+  }
+  function setContinuous(on){
+    continuous=on;
+    sequence.setAttribute('aria-pressed',String(on));
+    sequence.title=on?'この節の終わりで停止':'この位置からアリヤーの最後まで連続再生';
+  }
+  function start(){
+    sound.play().catch(err=>{
+      if(err.name==='AbortError')return;
+      setContinuous(false);message('音声を再生できませんでした');
+    });
+  }
+  function paintAudio(){
+    const copy=box.querySelector('[data-do^="copy:h:"]');
+    const ref=copy&&(s.mode==='single'?s.ref:copy.dataset.do.slice(7));
+    if(s.mode==='single'&&copy)copy.dataset.do='copy:h:'+s.ref;
+    if(s.mode==='single'&&copy){
+      for(const row of box.querySelectorAll('.line')){
+        const r=row.dataset.ref;
+        if(audioAt(r)&&!row.querySelector('.small66'))
+          row.insertAdjacentHTML('beforeend',control('listen:'+r,'▶','small66','aria-label="'+passage(r)+' の朗読"'));
+      }
+    }
+    for(const button of box.querySelectorAll('.small66'))if(!audioAt(button.dataset.study.slice(7)))button.remove();
+    const src=audioAt(ref);
+    if(!src){
+      sound.pause();setContinuous(false);player.remove();return;
+    }
+    if(track!==ref||sound.getAttribute('src')!==src){
+      if(!advancing)setContinuous(false);
+      sound.pause();track=ref;
+      sound.src=src;
+      sound.playbackRate=Number(rate.value);
+      progress();
+    }
+    if(player.nextElementSibling!==copy)copy.before(player);
+  }
+  for(const name of ['loadedmetadata','timeupdate','play','pause','ended'])sound.addEventListener(name,progress);
+  slider.oninput=()=>{sound.currentTime=Number(slider.value)};
+  rate.onchange=()=>{sound.playbackRate=Number(rate.value)};
+  sound.onended=()=>{
+    if(!continuous||!player.isConnected||!sound.ended)return;
+    const sequence=entryFor(track)?.refs||[];
+    const next=sequence[sequence.indexOf(track)+1];
+    if(!next||!audioAt(next)){setContinuous(false);return}
+    const patch=readingPatch(next,'h');
+    if(s.pin){patch.word=s.word;patch.pin=1}
+    if(narrow())patch.pane=s.pane;
+    advancing=true;
+    try{showReading(patch)}finally{advancing=false}
+    if(track!==next||!player.isConnected){setContinuous(false);return}
+    if(s.mode==='parallel')bringIntoView(player,box);
+    start();
+  };
+  document.addEventListener('click',e=>{
+    const action=e.target.closest('[data-study]')?.dataset.study;
+    if(!action)return;
+    e.stopImmediatePropagation();
+    const [kind,value]=action.split(':');
+    if(kind==='retry'){retry();return}
+    if(kind==='continuous'){
+      setContinuous(!continuous);
+      if(continuous&&sound.paused)start();
+      return;
+    }
+    if(kind==='play'){if(sound.paused)start();else sound.pause();return}
+    if(kind==='listen'){if(s.ref!==value)go(value);sound.currentTime=0;start();return}
+    if(kind==='full'){fullArticle();return}
+    if(kind==='anchorRef'){$('#full-'+value.replaceAll('.','-')).scrollIntoView();return}
+    if(kind==='jump'){const inNav=!!e.target.closest('.num66');dismiss();jump(value,inNav);return}
+    if(kind==='pin'){locked=locked?'':current;show(true);return}
+    if(kind==='search'||kind==='notes'){
+      show(kind==='notes');
+      if(narrow()&&s.pane!=='search')update({pane:'search'});
+    }
+  },true);
+  loadIndex();
+  return {tabs,show,get advancing(){return advancing},paint};
+}
+
 const popup=$('#popup'),dialog=$('dialog'),bubble=$('#bubble');
 const narrow=()=>matchMedia('(max-width: 840px)').matches;
 let s=parseState(location.hash||document.documentElement.dataset.start||''),hits=[],hitsByRef=new Map();
@@ -2478,7 +2866,7 @@ function holdPreview(){
 }
 function dismiss(){
   popup.hidden=true;popup.innerHTML='';clearHover();
-  if(dialog.open)dialog.close();
+  if(dialog.open&&!study?.advancing)dialog.close();
 }
 function update(patch){
   if(scrollFrame)commitScroll();
@@ -2602,6 +2990,7 @@ function resultPatch(r){
   return readingPatch(r,s.src,hit?.indices[0]||0);
 }
 function searchWord(type){
+  study?.show(false);
   const t=token(heldWord||s.word);
   if(!t)return;
   let scope=s.scope;
@@ -2878,7 +3267,7 @@ document.addEventListener('keydown',e=>{
   if((e.key==='F10'&&e.shiftKey||e.key==='ContextMenu')&&e.target.matches('.word')){
     e.preventDefault();wordMenu(e.target,undefined,undefined,true);popup.querySelector('button').focus();return;
   }
-  if(e.key==='/'){e.preventDefault();if(narrow())update({pane:'search'});$('#query input').select()}
+  if(e.key==='/'){e.preventDefault();study?.show(false);if(narrow())update({pane:'search'});$('#query input').select()}
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(adjacentRef(s.ref,e.key==='ArrowLeft'?-1:1))}
 });
 for(const [id,field,lo,hi,base] of [['splitX','split',40,76,63],['splitY','height',25,80,64]]){
@@ -2903,6 +3292,7 @@ for(const [id,field,lo,hi,base] of [['splitX','split',40,76,63],['splitY','heigh
 }
 $('#reading').addEventListener('scroll',()=>{if(hover&&!heldWord)clearHover()},{passive:true});
 window.addEventListener('resize',()=>{popup.hidden=true;clearHover();restorePositions()});
+const study=hostedDTWorks()?startStudy():null;
 render();syncURL(true);remember();restoreBDAG();startHALOT();
 
 }
