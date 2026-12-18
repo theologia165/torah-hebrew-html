@@ -427,6 +427,34 @@ dialog::backdrop{background:#112d2a5c}
   .nt-dialog{height:90dvh;max-height:90dvh}
 }
 .search:has(#studyTabs){position:relative}
+.study-switch,.classic-heading,.classic-verses{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.study-switch{padding:12px var(--pad);background:#f7faf9;border-bottom:1px solid var(--line)}
+.study-switch button,.classic-verses button{font-size:14px;font-weight:600;color:#32605a;padding:6px 10px;min-height:34px}
+.study-switch .directory{margin-left:auto;font-size:13px}
+.study-switch [aria-pressed=true],.classic-verses [aria-pressed=true]{background:var(--teal);color:white}
+.classic-heading,.classic-entry,.classic-end{padding:14px var(--pad);border-bottom:1px solid var(--line)}
+.classic-heading{justify-content:space-between;color:#244844}
+.classic-heading span,.classic-source,.classic-chapter{color:#506863;font-size:13px;line-height:1.7}
+.classic-verses{width:100%;margin-top:6px;gap:5px}
+.classic-verses button{border:1px solid #cedeD9;min-width:36px;padding:5px 8px;font-variant-numeric:tabular-nums}
+#studyPanel .classic-entry>summary{font:600 16px/1.55 var(--jp);color:#193c39;cursor:pointer}
+.classic-entry summary span{font:600 13px/1.6 var(--sans);color:var(--teal);display:inline-block;margin-right:9px}
+.classic-body p,.classic-body .relation{margin-top:9px}
+.classic-body .relation{display:inline-block;padding:2px 8px;background:#fbf1da;border-radius:4px;color:#785015;font-size:12px}
+.classic-body blockquote{background:#f5f8f6;border-inline-start:3px solid #b7d3c9;margin:11px 0;padding:8px 12px;font:17px/1.55 Georgia,serif}
+.classic-body blockquote[lang=he]{font-size:21px}
+.classic-source{margin-top:10px}
+.classic-source a{display:inline;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.classic-source svg{display:inline;vertical-align:middle;margin-left:4px}
+.classic-modal{width:min(94vw,680px)}
+.classic-directory section{padding:15px 0;border-top:1px solid var(--line)}
+.classic-directory h3{font-size:18px;color:var(--teal);margin:0 0 4px}
+.classic-directory strong{display:block;margin-top:10px}
+.classic-chapter{margin-top:7px}
+@container(max-width:390px){
+ .study-switch{gap:3px;padding:10px 8px}
+ .study-switch button{font-size:13px;padding:6px}
+}
 #studyTabs{display:flex;align-items:stretch;flex:none;gap:17px;height:57px;padding:0 var(--pad);border-bottom:1px solid var(--line)}
 #studyTabs button{font-weight:600;color:var(--muted);padding:0 3px;border-radius:0;font-size:15px}
 #studyTabs button.selected{box-shadow:inset 0 -3px var(--teal);color:var(--teal);font-weight:700}
@@ -2467,6 +2495,142 @@ document.addEventListener('pointerdown',e=>{
   window.addEventListener('resize',cancelEditionDrag,opts);
 });
 
+// Public excerpts only. Keys are WLC / NT references. The edition and locator
+// travel with each entry. Related material must not be labelled verse commentary.
+const classicGroups={rashi:'ラシ',ibn:'イブン・エズラ',maimonides:'マイモニデス',ramban:'ランバン',church:'教父の注解',other:'その他の注解'};
+const classicNotes=(()=>{
+  const notes=[],keter='https://www.mgketer.org/tanach/1/';
+  const authors={rashbam:'ラシュバム',radak:'ラダク'};
+  function gen(n,who,topic,excerpt,ja){
+    const chapter=n===1?1:41;
+    notes.push({ref:'Gen.'+chapter+'.'+n,group:authors[who]?'other':who,author:authors[who]||classicGroups[who],
+      work:who==='ibn'?'創世記注解（短注）':'創世記注解',locator:chapter+':'+n,edition:'バル＝イラン大学『ミクラオート・ゲドロート・ハケテル』',
+      url:keter+chapter+'/'+n,topic,excerpt,ja,lang:'he'});
+  }
+  gen(1,'rashi','創造の順序','ולא בא המקרא להורות סדר הבריאה','この聖句は、創造の順序を教えるために書かれたのではない。');
+  gen(1,'ibn','天と地は何を指すか','לפי דעתי , כי אלה השמים והארץ','私の考えでは、この天と地とは、〔後に出てくる〕大空と乾いた地のことである。');
+  gen(1,'ramban','創造の出発点','ברא כל הנבראים מאפיסה מוחלטת','〔聖なる方は〕すべての被造物を、まったくの無から創造された。');
+  gen(1,'rashbam','六日間の記事と安息日','','モーセは、律法を授ける時に神が語られた安息日の戒めを説明するため、六日間の創造の記事を先に置いた。');
+  gen(39,'rashi','ヨセフ自身が求めていた人','לא נמצא כמוך','あなたが探すように言った、分別と知恵のある人。それにふさわしい人は、あなたのほかに見つからなかった。');
+  gen(39,'rashbam','分別と知恵','מבין עתידות ורואה הנולד','分別のある人は、先のことを理解し、起ころうとすることを見通す。知恵のある人は、見聞きしたことから知恵を蓄えた人である。');
+  gen(39,'ramban','夢を解く知恵と統治','וראוי אתה לנהוג שררה ומלכות ולהיות לי למשנה','あなたは権威を振るって国を治め、私に次ぐ者となるのにふさわしい。');
+  gen(40,'rashi','民の暮らしを支える','ישק - יתפרנס','יִשַּׁק は「養われる」。私の民に必要なものは、すべてあなたの手で整えられる。');
+  gen(40,'ibn','シンの重なり','דגשות השי"ן לחסרון נו"ן','シンにダゲシュが付くのは、נֶשֶׁק（武器）のヌンが脱落したためである。彼こそ軍を率いる者である。');
+  gen(40,'rashbam','出陣の備え','יזדרזו בכלי קרב על מלחמה','人々は敵に向かって出陣するため、武具を整えて戦いに備える。');
+  gen(41,'rashi','「与える」と任命','בין לגדולה בין לשפלות','高い地位に就ける場合にも、低い地位に落とす場合にも、「与える」という言い方が使われる。');
+  gen(41,'ibn','「あなたを置いた」','שמתיך למעלה על כל ארץ מצרים','私はあなたをエジプト全土の上に立てた。');
+  gen(42,'rashi','王の指輪を渡すしるし','להיות שיני לו בגדולה','王が指輪を渡すのは、受け取る者が位において王に次ぐ者となるしるしである。');
+  gen(42,'ibn','金の首飾り','רביד זהב','「金の首飾り」は、「私の寝台に敷物を敷いた」（箴言7章16節）と同じ用法である。');
+  gen(42,'ramban','印章としての指輪','טבעת המלך היא חותמו','王の指輪は王の印章である。〔ヨセフは〕望むものすべてに王の指輪で印を押すことができる。');
+  gen(43,'rashi','二番目の車','השנייה למרכבתו , המהלכת אצל שלו','王の車に次ぐ二番目の車で、王自身の車のそばを走る。');
+  gen(43,'ibn','アブレクという呼び声','אשתחוה ואכרע','誰もが彼の前で「私はひれ伏し、膝をかがめよう」と叫ぶ。');
+  gen(43,'ramban','副官のための車','ואחרת - ידועה למשנהו','王には王専用の車があり、別の車がその副官用に、さらにその次の車が第三の者のために定められている。');
+  gen(44,'rashi','王の命令','בלעדיך - שלא ברשותך','「あなたなしに」とは、あなたの許可なしに、という意味である。');
+  gen(44,'ibn','「足を上げる」の意味','או על דרך משל , והוא הנכון','「足」とは、歩く許可がないということ。あるいは比喩的な表現であり、こちらのほうが正しい。');
+  gen(45,'rashi','ツァフェナト・パネアハ','מפרש הצפונות','隠されたことを解き明かす人。パネアハに類する語は聖書中にない。');
+  gen(45,'ibn','名前の翻訳をめぐる難問','אם זאת המלה מצרית , לא ידענו פירושה','これがエジプト語なら、私たちはその意味を知らない。翻訳された語なら、私たちはヨセフの〔実際の〕名を知らない。');
+  gen(45,'ramban','カナンの言葉という可能性','או שהיה המלך יודע שפת ארץ כנען','あるいは王は近隣のカナンの言葉を知っていたのかもしれない。その意味は「隠れたことを明らかにする者」である。');
+  gen(46,'rashbam','三十歳という年齢','בן שלשים - וראוי לשררה','三十歳で、権限を委ねられるのにふさわしかった。');
+  gen(46,'radak','エジプト全土を巡る目的','על ענייני המלכות , לפקוד ולחקור עליהם','王国の政務を点検し、調べるためである。ファラオが彼をすべての上に主人として立てたからだ。');
+  gen(47,'rashi','ひとつかみずつ','קומץ על קומץ , יד על יד היו אוצרין','ひとつかみに、またひとつかみと、少しずつ蓄えていった。');
+  gen(47,'ramban','地面に掘った貯蔵穴','כי החפירות העשויות בארץ','貯蔵などのために地面に掘った穴は、ケマツィームと呼ばれる。');
+  gen(48,'rashi','土地と穀物の関係','ונותנין בתבואה מעפר המקום','穀物にその土地の土を混ぜる。そうすると、穀物が腐るのを防げる。');
+  gen(48,'ibn','「すべて」の範囲','שקיבץ כל אשר יכול','〔食糧を〕文字どおりすべて集めれば、人々は飢え死にしてしまう。意味するのは、集められるだけ集めたということだ。');
+  gen(48,'ramban','食糧に含まれるもの','אפילו תאנים וצמוקים וכיוצא בהן','人が食べられるものをすべて集めたことが分かる。穀物、パン、食べ物、いちじくや干しぶどうなどまで含まれる。');
+  gen(49,'rashi','数えるのをやめたのは誰か','עד אשר חדל לו הסופר לספר','数を記録する者が数えるのをやめるまで、ということだ。ここでは語が省略されている。');
+  gen(49,'ramban','省かれた主語','וכן כי חדל לספור - יוסף הנזכר','同じく「数えるのをやめた」のも、先に出てきたヨセフである。');
+  gen(49,'radak','海の砂のように','כחול הים - דרך הפלגה','「海の砂のように」は誇張による表現である。');
+  gen(50,'rashi','飢饉が来る前に','בטרם תבא שנת הרעב','「飢饉の年が来る前に」。ここから、飢饉の年に夫婦の交わりを持つことは禁じられると分かる。');
+  gen(51,'ibn','命名の理由を語る声','כי נשני - טעמו: כי אמר','「忘れさせてくださったから」とは、「彼が〔そう〕言ったから」という意味である。');
+  gen(51,'radak','忘れさせられた苦労','את כל עמלי שהיה לי משנמכרתי','あまりに多くの富と誉れを授けてくださったので、売られて以来のすべての苦労も、父の家のことも忘れさせてくださった。');
+  gen(52,'radak','苦しみの地で実を結ぶ','ועתה הפרני האל בה בבנים ובעושר וכבוד','初めは私にとって苦しみの地だった。今、神はそこで子どもと富と誉れを与え、私に実を結ばせてくださった。');
+  function law(ref,topic,work,locator,path,excerpt,ja){
+    notes.push({ref,group:'maimonides',author:classicGroups.maimonides,work:'ミシュネー・トーラー「'+work+'」',locator,
+      edition:'メホン・マムレ版',url:'https://mechon-mamre.org/i/'+path+'.htm',topic,excerpt,ja,lang:'he',related:'主題に関わる法規'});
+  }
+  law('Gen.1.1','天と地の存在の根拠','トーラーの基礎の法','1:1','1101','והוא ממציא כל הנמצא','この方は、存在するすべてのものを存在させる。天も地もその間にあるものも、この方が真に存在することによってのみ存在する。');
+  law('Gen.41.50','飢饉の年と夫婦の交わり','断食の法','3:8','3903','וכל מי שקיים מצות פרייה ורבייה, אסור לו לשמש מיטתו בשני רעבון','子を生み増やす戒めをすでに果たした者は、飢饉の年に夫婦の交わりを持つことを禁じられる。');
+  function augustine(ref,work,locator,path,topic,excerpt,ja,related=''){
+    notes.push({ref,group:'church',author:'アウグスティヌス',work,locator,edition:'Augustinus.it ラテン語版',
+      url:'https://www.augustinus.it/latino/'+path+'.htm',topic,excerpt,ja,lang:'la',related});
+  }
+  augustine('Gen.1.1','告白','11.5.7','confessioni/conf_11_libro','神は何を材料に造られたのか',
+    'Quid enim est, nisi quia tu es?','あなたが存在されることによらずに、何かが存在しうるでしょうか。こうしてあなたは語られ、万物は成ったのです。あなたは御言葉によって、天と地を造られました。');
+  const psalm='esposizioni_salmi/esposizione_salmo_076_testo';
+  augustine('Gen.41.51','詩編講解','詩編59（ラテン語版）§9',psalm,'マナセという名と忘却',
+    'Et meus est Manasses: quod interpretatur Oblitus.','「マナセは私のもの」。マナセは「忘れた者」と解される。','詩編における同名の解釈');
+  augustine('Gen.41.52','詩編講解','詩編59（ラテン語版）§9',psalm,'エフライムという名と結実',
+    'Ephraem Fructificatio interpretatur.','エフライムは「実を結ぶこと」と解される。〔中略〕キリストは受難において地に落ち、復活において実りが続いた。','詩編における同名の解釈');
+  function john(n,tract,section,topic,excerpt,ja){
+    augustine('John.1.'+n,'ヨハネ福音書講解','第'+tract+'講 §'+section,'commento_vsg/omelia_00'+tract+'_testo',topic,excerpt,ja);
+  }
+  john(1,1,8,'声が消えても残る言葉','Est verbum et in ipso homine, quod manet intus','人間自身のうちにも、内にとどまる言葉がある。音は口から出ていく。霊的な意味で言葉と呼ばれるのは、音を聞いて理解する事柄であって、音そのものではない。');
+  john(3,1,11,'万物を造る言葉','per Verbum fecit omnia','神が言葉によってすべてを造られたのなら、どうして神の言葉が造られたものだということがありえようか。');
+  john(4,1,16,'どこで区切って読むか','Quod factum est','「成ったもの」と発音したら、そこでひと息置き、続けて「彼のうちに命である」と読みなさい。');
+  john(5,1,19,'見えなくても光はそこにある','Praesens est sapientia','知恵はそこにある。目の見えない人のそばにもあるが、その目には見えない。知恵のほうが彼から離れているのではなく、彼が知恵から離れているのだ。');
+  john(6,2,5,'人が神について語れる理由','','この人はどうして神について真実を語れたのか。神から遣わされたからだ。では、何と呼ばれたのか。その名はヨハネであった。');
+  john(7,2,5,'証人と山','sed tamquam montem','ヨハネに驚嘆しなさい。大いに驚嘆しなさい。ただし、山に対するように。山は光をまとわなければ闇の中にある。');
+  john(8,2,6,'照らされて光となる','illuminatione factus est lux','ヨハネも光であったが、まことの光ではなかった。照らされなければ闇であり、照らされて光となったからだ。');
+  john(9,2,7,'「すべての人」に含まれる証人','','この世に来るすべての人を照らすのなら、ヨハネ自身も照らす。光は、自分を指し示してほしいと望んだその人を、自ら照らしていた。');
+  john(10,2,8,'すでにいて、しかも来られた','hic erat per divinitatem','神性によってここにおられ、肉によってここに来られた。');
+  john(11,2,12,'自分のところへ来る','','ご自分のところに来られた。これらすべては、この方によって造られたからである。');
+  john(12,2,13,'独り子と兄弟','Unicus natus est','独り子として生まれた方は、ひとりのままでいることを望まなかった。');
+  john(13,2,15,'神から生まれるということ','','人々が神から生まれるために、まず神が人々から生まれた。');
+  john(14,2,16,'心の目を癒す薬','collyrium','言葉は肉となって私たちのうちに宿り、その誕生そのものによって目薬を作られた。私たちの心の目がぬぐわれ、そのへりくだりを通して、その威光を見ることができるためである。');
+  // These readings use the NPNF translation. Do not present them as Greek quotations.
+  function chrysostom(ref,work,locator,volume,page,topic,ja){
+    notes.push({ref,group:'church',author:'ヨアンネス・クリュソストモス',work,locator,topic,ja,
+      edition:'CCEL・NPNF 第1系列 第'+volume+'巻（英訳）',lang:'en',summary:true,
+      url:'https://www.ccel.org/ccel/schaff/npnf1'+volume+'.'+page+'.html'});
+  }
+  chrysostom('Matt.1.1','マタイ福音書講話','第2講 §§5–6',10,'iii.v','ダビデを先に挙げる理由','福音書の冒頭は、神が人となったことをすべての恵みの根として示す。ダビデがアブラハムより先に挙がるのは、時代が近く、王として人々の記憶に深く刻まれていたからだと説明する。');
+  chrysostom('John.1.2','ヨハネ福音書講話','第4講 §1',14,'iv.vi','父と共に永遠である言葉','冒頭で言葉の永遠性が示され、続く「初めに神と共に」によって、父と言葉の間に時間の隔たりがないことが示される、と読む。');
+  return notes;
+})();
+
+// Render the public source list separately from the authenticated Torah reader.
+function classicView(ref,notes,control){
+  const entries=notes.map(note=>{
+    const label=classicGroups[note.group];
+    const title=note.author===label?label:label+' · '+note.author;
+    const type=note.related?'関連文献　'+note.related:'聖句の注解';
+    const credit=note.summary?'英訳からの要約':(note.lang==='he'?'ヘブライ語':'ラテン語')+'からの抄訳';
+    const source=note.excerpt?'<blockquote lang="'+note.lang+'" dir="auto">'+esc(note.excerpt)+'</blockquote>':'';
+    return '<details class="classic-entry" open><summary><span>'+esc(title)+'</span>'+esc(note.topic)+'</summary>'+
+      '<div class="classic-body">'+(note.related?'<small class="relation">'+esc(type)+'</small>':'')+
+      '<p>'+esc(note.ja)+'</p>'+source+
+      '<div class="classic-source">'+esc(note.work)+'　'+esc(note.locator)+'<br>'+
+      href(note.url,note.edition)+'<br>'+credit+'（'+(note.summary?'AI要約':'AI試訳')+'）</div></div></details>';
+  });
+  const refs=[...new Set(classicNotes.map(n=>n.ref))].filter(r=>chID(r)===chID(ref));
+  const nav=refs.length>1?'<div class="classic-verses" aria-label="この章の収録節">'+refs.map(r=>
+    control('locate:'+r,verse(r),'','aria-label="'+esc(refTitle(r))+'" aria-pressed="'+(r===ref)+'"')).join('')+'</div>':'';
+  const none='<div class="outside66">この節の古典注解はまだ収録していません。<br>'+control('directory','著者別の収録箇所を探す','link')+'</div>';
+  return '<div class="classic-heading"><b>'+esc(refTitle(ref))+'</b><span>'+notes.length+'件</span>'+nav+'</div>'+
+    (entries.join('')||none)+'<div class="classic-end">'+control('directory','注解の目次を開く','link')+'</div>';
+}
+
+function classicDirectory(control){
+  const parts=Object.entries(classicGroups).map(([group,title])=>{
+    const rows=classicNotes.filter(n=>n.group===group);
+    const authors=[...new Set(rows.map(n=>n.author))];
+    return '<section><h3>'+esc(title)+'</h3>'+authors.map(author=>{
+      const books=new Map();
+      for(const n of rows.filter(r=>r.author===author)){
+        const label=n.work+'　'+booksLabel(n.ref);
+        if(!books.has(label))books.set(label,[]);
+        books.get(label).push(n.ref);
+      }
+      return (author===title?'':'<strong>'+esc(author)+'</strong>')+
+        [...books].map(([label,refs])=>'<div class="classic-chapter">'+esc(label)+'</div><div class="classic-verses">'+
+          refs.map(ref=>control('locate:'+ref,verse(ref),'','aria-label="'+esc(author+' '+refTitle(ref))+'"')).join('')+'</div>').join('');
+    }).join('')+'</section>';
+  });
+  function booksLabel(ref){return books[book(ref)]+' '+chapter(ref)+'章'}
+  modal('注解の収録箇所','<div class="classic-directory"><p>節番号を選ぶと本文と注解が開きます。現在の注解の固定は解除されます。</p>'+
+    parts.join('')+'</div>','classic-modal');
+}
+
 function renderArchive(episode,ref,control){
   const renderBlocks=blocks=>blocks.map(({kind,spans,children})=>{
     const content=spans.map(([txt,url])=>/^https?:\/\//i.test(url)?href(url,txt):esc(txt)).join('');
@@ -2520,14 +2684,14 @@ function renderArchive(episode,ref,control){
 function startStudy(){
   $('#searchHead').insertAdjacentHTML('beforebegin','<div id="studyTabs"></div><div id="studyPanel" class="scroll" hidden></div>');
   const panel=$('#studyPanel'),bar=$('#studyTabs'),box=$('#reading');
-  let open=new URLSearchParams(location.search).get('study')==='1';
+  const studyParam=new URLSearchParams(location.search).get('study');
+  let classics=studyParam==='classic',open=classics||studyParam==='1';
   if(open&&narrow())s.pane='search';
   let locked='',current='',last='',library=null,indexFailed=false;
   const index=new Map(),cache=new Map();
   const sequenceOf=ref=>index.get(ref)?.sequence;
   const entryFor=ref=>cache.get(sequenceOf(ref))?.episode;
   const audioAt=ref=>entryFor(ref)?.sections.find(part=>part.ref===ref)?.audio||'';
-  const supported=ref=>index.has(ref);
   const control=(action,label,cls='',attrs='')=>`<button type="button" data-study="${esc(action)}" class="${cls}" ${attrs}>${label}</button>`;
   const readingRef=()=>{
     const wlc=versesFor('h',s.ref);
@@ -2554,7 +2718,7 @@ function startStudy(){
       state.status=res.status;
     }catch{state.status=503}
     if(cache.get(seq)!==state)return;
-    if(sequenceOf(current)===seq)last='';
+    if(sequenceOf(current)===seq&&!classics)last='';
     paint();
   }
   function paint(){
@@ -2609,8 +2773,8 @@ function startStudy(){
   }
   function jump(ref,keepNotes=false){
     locked='';open=true;
-    if(!supported(ref)){go(ref);return}
-    const patch=readingPatch(ref,'h');
+    if(!refOrder.has(ref))return;
+    const patch=readingPatch(ref,original(ref));
     if(keepNotes&&narrow())patch.pane='search';
     if(s.pin){patch.word=s.word;patch.pin=1}
     showReading(patch);
@@ -2635,8 +2799,16 @@ function startStudy(){
       else if(state?.status===401)body='この回の解説と朗読を開くには、閲覧権のあるアカウントでログインしてください。<br>'+href('/auth/sign-in','ログイン')+again;
       else if(state?.status===403)body='この回の閲覧には権限が必要です。<br>'+href('/library','会員情報を確認')+again;
       else if(state?.status&&!state.episode)body='解説を読み込めませんでした。<br>'+href('/torah/'+seq,'記事を開く')+again;
-      const result=state?.episode?.refs.includes(current)?renderArchive(state.episode,current,control):null;
-      panel.innerHTML='<div id="return66"></div>'+picker+(result?result.contents+otherNotes()+result.source:'<div class="outside66">'+body+'</div>');
+      const nt=isNT(current);
+      const notes=classicNotes.filter(n=>n.ref===current);
+      const active=nt||classics;
+      const menu='<div class="study-switch">'+
+        (nt?'':control('torah','朝一トーラー','','aria-pressed="'+!active+'"'))+
+        control('classic',(nt?'教父の注解':'古典注解')+(notes.length?' · '+notes.length:''),'','aria-pressed="'+active+'"')+
+        control('directory',ic('BookOpen',15)+'目次','directory','aria-label="注解の収録箇所"')+'</div>';
+      const result=!active&&state?.episode?.refs.includes(current)?renderArchive(state.episode,current,control):null;
+      panel.innerHTML='<div id="return66"></div>'+menu+(active?classicView(current,notes,control)+otherNotes():
+        picker+(result?result.contents+result.source:'<div class="outside66">'+body+'</div>'));
       const select=$('#studyEpisode');
       if(select)select.onchange=()=>{if(select.value)jump(select.value,true)};
       panel.scrollTop=0;
@@ -2734,6 +2906,17 @@ function startStudy(){
     if(!action)return;
     e.stopImmediatePropagation();
     const [kind,value]=action.split(':');
+    if(kind==='directory'){classicDirectory(control);return}
+    if(kind==='classic'||kind==='torah'||kind==='locate'){
+      classics=kind!=='torah';
+      const url=new URL(location.href);
+      url.searchParams.set('study',classics?'classic':'1');
+      history.replaceState(null,'',url);
+      last='';
+      if(kind==='locate'){dismiss();jump(value,true)}
+      else paintNotes();
+      return;
+    }
     if(kind==='retry'){retry();return}
     if(kind==='continuous'){
       setContinuous(!continuous);
