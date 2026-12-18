@@ -71386,6 +71386,10 @@ document.addEventListener('pointerdown',e=>{
   const from=rows.indexOf(source);
   const listeners=new AbortController(),opts={signal:listeners.signal};
   let x=e.clientX,y=e.clientY,ghost,frame,target;
+  // Avoid kinetic scrolling swallowing the next tap after a touch reorder.
+  if(e.pointerType==='touch')handle.addEventListener('touchmove',ev=>{
+    if(ev.cancelable)ev.preventDefault();
+  },{...opts,passive:false});
   handle.setPointerCapture(e.pointerId);
   function locate(){
     target?.classList.remove('insert-before','insert-after');
