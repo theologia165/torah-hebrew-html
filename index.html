@@ -2107,7 +2107,7 @@ async function importBDAG(input){
 }
 
 const halotStoreKey='halot-private-v1';
-let halotSession=null,halotRequest=null,preferHALOT=false;
+let halotSession=null,halotRequest=null,preferHALOT=true;
 
 function halotLookupKey(lang,head){
   return lang+':'+head.normalize('NFKD').replace(/[^\u05d0-\u05ea]/g,'');
@@ -2161,7 +2161,10 @@ async function verifyHALOTSession(){
       credentials:'same-origin',cache:'no-store',
       signal:AbortSignal.any([request.signal,AbortSignal.timeout(20_000)])
     });
-    if(!response.ok)throw Error();
+    if(!response.ok){
+      if(!request.signal.aborted&&(response.status===401||response.status===403))preferHALOT=true;
+      throw Error();
+    }
     const {key:grant}=await response.json();
     if(typeof grant!=='string'||!/^[\w-]{43}$/.test(grant))throw Error();
     if(request.signal.aborted||grant===halotSession?.grant)return;
@@ -2233,7 +2236,11 @@ function startHALOT(){
   if(!hostedDTWorks())return;
   if('BroadcastChannel' in window){
     const authEvents=new BroadcastChannel('midrash-auth');
-    authEvents.onmessage=event=>{if(event.data==='signed-out')lockHALOT()};
+    authEvents.onmessage=event=>{
+      if(event.data!=='signed-out')return;
+      preferHALOT=true;
+      lockHALOT();
+    };
   }
   document.addEventListener('visibilitychange',()=>document.hidden?lockHALOT():verifyHALOTSession());
   addEventListener('pagehide',lockHALOT);
