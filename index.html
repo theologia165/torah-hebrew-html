@@ -447,6 +447,8 @@ dialog::backdrop{background:#112d2a5c}
 .classic-source a{display:inline;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .classic-source svg{display:inline;vertical-align:middle;margin-left:4px}
 .classic-modal{width:min(94vw,680px)}
+.classic-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;color:var(--teal);font-weight:600}
+.classic-filter select{padding:8px;min-width:0;max-width:100%;background:white;border:1px solid #bbd1ca;border-radius:6px;color:var(--ink);font-size:15px}
 .classic-directory section{padding:15px 0;border-top:1px solid var(--line)}
 .classic-directory h3{font-size:18px;color:var(--teal);margin:0 0 4px}
 .classic-directory strong{display:block;margin-top:10px}
@@ -2585,6 +2587,73 @@ const classicNotes=(()=>{
   }
   chrysostom('Matt.1.1','マタイ福音書講話','第2講 §§5–6',10,'iii.v','ダビデを先に挙げる理由','福音書の冒頭は、神が人となったことをすべての恵みの根として示す。ダビデがアブラハムより先に挙がるのは、時代が近く、王として人々の記憶に深く刻まれていたからだと説明する。');
   chrysostom('John.1.2','ヨハネ福音書講話','第4講 §1',14,'iv.vi','父と共に永遠である言葉','冒頭で言葉の永遠性が示され、続く「初めに神と共に」によって、父と言葉の間に時間の隔たりがないことが示される、と読む。');
+  // The following summaries are based on the named English editions.
+  // The optional last field identifies a cross-reference or a different genre.
+  function readings(author,work,edition,url,items){
+    const alternate=otherCopies.get(url);
+    for(const [ref,locator,topic,ja,related] of items){
+      notes.push({ref,group:'church',author,work,locator,edition,url,alternate,topic,ja,related,lang:'en',summary:true});
+    }
+  }
+  const ccel=path=>'https://www.ccel.org/ccel/schaff/'+path+'.html';
+  const otherCopies=new Map([
+    ['anf09.xv.iii.i.xxii','101501'],
+    ['npnf206.v.LVII','3001057'],
+    ['npnf210.iv.v.iv','3405'],
+    ['npnf203.iv.ix.ii','27031'],
+    ['npnf213.iii.v.ii','3703'],
+    ['npnf208.viii.ii','32011'],
+    ['npnf208.viii.iii','32012'],
+    ['npnf205.x.ii.ii.xvii','2914'],
+  ].map(([path,id])=>[ccel(path),'https://www.newadvent.org/fathers/'+id+'.htm']));
+  const npnf=volume=>'CCEL・NPNF 第2系列 第'+volume+'巻（英訳）';
+  readings('オリゲネス','ヨハネ福音書注解','CCEL・ANF 第9巻（英訳）',ccel('anf09.xv.iii.i.xxii'),[
+    ['John.1.1','第1巻 第22章','初めを知恵として読む','家や船を造る人は、まずその設計を思い描く。オリゲネスはこの例を挙げ、万物の形があらかじめ知恵のうちにあると考える。そこから、言葉があった「初め」を知恵と読む可能性を探る。'],
+    ['Gen.1.3','第1巻 第22章','光を命じる言葉は誰に向けられたか','父が光や大空の出現を命じた相手をキリストと捉える。ヨハネ福音書の「初め」を論じる中で、創造に働くキリストと知恵を結びつける。','ヨハネ1章1節の講解で創世記を参照'],
+  ]);
+  readings('ヒエロニュムス','書簡57　翻訳の最善の方法について',npnf(6),ccel('npnf206.v.LVII'),[
+    ['Mark.5.41','§7','少女に向けた命令の響き','マルコが少女への呼びかけを訳す際に、語り手が自分で命じていることを示す語を補った点に注目する。読者に呼びかけと命令の力を伝える工夫と見る。','書簡における翻訳の実例'],
+    ['Matt.2.15','§7','エジプトから呼ばれた子','ホセア書11章1節を引くマタイの表現を、ヘブライ語本文と七十人訳に照らす。マタイの「わたしの子」に対応する箇所が、七十人訳では複数の子らを指すという違いを取り上げる。','書簡における聖書引用の比較'],
+    ['Matt.1.23','§8','インマヌエルと名づけるのは誰か','イザヤ書7章14節とマタイの引用で、名づける動詞の人称や数が異なることに注目する。ヘブライ語の文を読む際には、子を宿し、産む女性自身を名づけの主体と考える。','書簡における聖書引用の比較'],
+  ]);
+  readings('アンブロシウス','秘義について',npnf(10),ccel('npnf210.iv.v.iv'),[
+    ['Gen.1.2','第3章 §9','水の上で働く霊','洗礼における霊の働きを語るため、創造の初めに立ち戻る。水の上を動いていた霊は、その水にすでに働きかけていたと読む。','洗礼の教えと創造記事'],
+    ['Gen.8.11','第3章 §§10–11','箱舟と鳩を洗礼から読む','洪水の水、箱舟の木、戻ってきた鳩を取り上げる。水に罪の洗い清めを、木に主の十字架を、鳩に心の平安をもたらす聖霊を見いだす。','洗礼の教えと洪水物語'],
+    ['1Cor.10.2','第3章 §12','海を通る民と洗礼','海を通ってヘブライ人が逃れ、追う者が水にのみ込まれた場面に、洗礼の先取りを見る。洗礼を受ける人のうちで罪が取り去られ、徳と潔白が保たれることに重ねる。','洗礼の教えと出エジプト'],
+  ]);
+  readings('アレクサンドリアのキュリロス','ヨハネ福音書注解','P. E. Pusey 英訳・第1巻（Tertullian.org）','https://tertullian.org/fathers/cyril_on_john_01_book1.htm',[
+    ['John.1.1','第1巻 第1章 pp. 11–12','どこまで遡っても言葉はすでにいた','初めより前に別の始点を置けば、最初に想定したものはもはや初めではない。思考がどこまで遡っても「すでにあった」と言えることに、御子の存在に始点を置けない理由を見る。'],
+    ['John.1.3','第1巻 第5章 pp. 51–52','万物を造った方と造られたもの','すべてのものが御子を通して造られたなら、御子自身をそのすべての中の一つに数えることはできない。キュリロスはこの論理から、御子が父と共に創造する方であると論じる。'],
+  ]);
+  readings('テオドレトス','エラニステス　第一対話「不変なるもの」',npnf(3),ccel('npnf203.iv.ix.ii'),[
+    ['John.1.14','第一対話・ヘブライ2章16節をめぐる応答','言葉が肉となったこととアブラハムの子孫','対話の正統派の話者はヨハネとヘブライ書を読み合わせる。神の言葉が肉となったことを、神性が別のものに変化したという意味に取らず、アブラハムの子孫に属する人性を引き受けたと説く。','対話篇での福音書解釈'],
+    ['Phil.2.7','第一対話・フィリピ2章5〜8節をめぐる応答','僕のかたちとは何か','正統派の話者は、神のかたちを神の本性と読むのと同様に、僕のかたちを人間の本性と読む。キリストが実際に引き受けた人性に基づいて、その姿が人間と認められたと説明する。','対話篇での書簡解釈'],
+  ]);
+  readings('シリアのエフレム','キリスト降誕の賛歌','CCEL・NPNF 第2系列 第13巻（J. B. Morris 英訳）',ccel('npnf213.iii.v.ii'),[
+    ['Mic.5.1','第1歌 冒頭 p. 223（英訳の節番号はミカ5章2節）','エフラタから出る羊飼い','ベツレヘムでのキリストの誕生を、ミカが語った出来事の成就として歌う。エフラタから出る支配者を、人々の魂を杖で導く羊飼いとして描く。','降誕賛歌における預言の受容'],
+    ['Num.24.17','第1歌 冒頭 p. 223','バラムの星と降誕の日','ヤコブから輝き出る星を降誕の場面に重ねる。キリストが生まれた日こそ、バラムの預言の意味が明らかになった日として歌われる。','降誕賛歌における預言の受容'],
+  ]);
+  readings('バシレイオス','創造の六日間について',npnf(8),ccel('npnf208.viii.ii'),[
+    ['Gen.1.1','第1講 §6','初めはどれほどの長さか','道の始点と、そこから続く道とを区別するように、時間の初めをひとまとまりの時間から区別する。この読み方によれば、神が望むと世界は一瞬の間も要さずに現れた。'],
+  ]);
+  readings('バシレイオス','創造の六日間について',npnf(8),ccel('npnf208.viii.iii'),[
+    ['Gen.1.2','第2講 §6','卵を温める鳥のように','あるシリア人から聞いた語の説明を紹介する。鳥が卵を抱いて温めるように、聖霊が水に働き、水が生き物を生み出せるように備えたと解釈する。'],
+    ['Gen.1.3','第2講 §7','光を呼び出す命令','光を生じさせる命令そのものに、創造の働きを認める。神が語ったという記述を、人間の発声器官が空気を動かして音を出す仕組みから区別して読む。'],
+  ]);
+  readings('ニュッサのグレゴリオス','人間の創造について',npnf(5),ccel('npnf205.x.ii.ii.xvii'),[
+    ['Gen.1.26','第16章 §§1–2','人間の偉大さはどこにあるか','人間を小さな宇宙と見る考えを検討し、人間の偉大さの根拠を、造られた宇宙との類似を超えて、創造者の本性を映す像であることに求める。'],
+    ['Gen.1.27','第16章 §§16–18','一人の人と人類全体','ここではアダムという個人名がまだ用いられず、人を指す一般的な語が選ばれている。最初の人から最後の人までを含む人類全体が、一つの神の像として語られたと読む。'],
+  ]);
+  readings('大グレゴリウス','ヨブ記道徳講解','Oxford 1844年英訳 第1巻（Lectionary Central）','https://www.lectionarycentral.com/GregoryMoralia/Book01.html',[
+    ['Job.1.1','第1巻 §1（歴史的解釈）','なぜ最初にウツの地が記されるのか','ヨブの居住地が先に示されるのは、その人の徳がどれほど貴重だったかを読者に知らせるためと考える。周囲の人々とは異なる生き方を貫いたことに注目する。'],
+    ['Job.1.5','第1巻 §13（歴史的解釈）','子どもたちの心についての慎み','ヨブは子どもたちが心で罪を犯したかもしれないと案じた。断定を避けるこの言い方に、他人の胸の内を軽々しく裁かないための教えを見いだす。'],
+  ]);
+  readings('ベーダ','ヨハネの黙示録解説','Giles 版 第12巻に基づく英訳（eCatholic2000）','https://www.ecatholic2000.com/bede/untitled-06.shtml',[
+    ['Rev.1.1','第1章 1節','教会の行く末を示す理由','使徒たちが建てた教会がどのように広がり、どのような完成を迎えるのかが示される。世の反対に直面する信仰の宣教者たちを力づけるためだと読む。'],
+    ['Rev.1.4','第1章 4節','七つの教会からすべての教会へ','七日間の繰り返しがこの世のあらゆる時を形づくることから、七という数に全体を表す働きを見る。七つの教会への手紙を、あらゆる教会に宛てた言葉と読む。'],
+    ['Rev.1.6','第1章 6節','祭司とされた人々','キリストはご自分をささげて人々をご自身の体に結びつけた。聖なる者は一人ひとりが永遠の祭司の体の一部なので、霊的に祭司の務めを持つと説く。'],
+    ['Rev.1.7','第1章 7節','二度の来臨と裁き','最初に裁きを受けるために来たときには隠されていた方が、今度は裁くために公に現れる。苦難の中にある教会が忍耐を得るように、この約束が語られると読む。'],
+  ]);
   return notes;
 })();
 
@@ -2600,7 +2669,8 @@ function classicView(ref,notes,control){
       '<div class="classic-body">'+(note.related?'<small class="relation">'+esc(type)+'</small>':'')+
       '<p>'+esc(note.ja)+'</p>'+source+
       '<div class="classic-source">'+esc(note.work)+'　'+esc(note.locator)+'<br>'+
-      href(note.url,note.edition)+'<br>'+credit+'（'+(note.summary?'AI要約':'AI試訳')+'）</div></div></details>';
+      href(note.url,note.edition)+(note.alternate?'　'+href(note.alternate,'別の掲載先（New Advent）'):'')+
+      '<br>'+credit+'（'+(note.summary?'AI要約':'AI試訳')+'）</div></div></details>';
   });
   const refs=[...new Set(classicNotes.map(n=>n.ref))].filter(r=>chID(r)===chID(ref));
   const nav=refs.length>1?'<div class="classic-verses" aria-label="この章の収録節">'+refs.map(r=>
@@ -2611,6 +2681,9 @@ function classicView(ref,notes,control){
 }
 
 function classicDirectory(control){
+  const churchAuthors=[...new Set(classicNotes.filter(n=>n.group==='church').map(n=>n.author))];
+  const filter='<label class="classic-filter">教父で絞り込む<select id="fatherIndex"><option value="">すべての注解</option>'+
+    churchAuthors.map(author=>'<option>'+esc(author)+'</option>').join('')+'</select></label>';
   const parts=Object.entries(classicGroups).map(([group,title])=>{
     const rows=classicNotes.filter(n=>n.group===group);
     const authors=[...new Set(rows.map(n=>n.author))];
@@ -2621,14 +2694,25 @@ function classicDirectory(control){
         if(!books.has(label))books.set(label,[]);
         books.get(label).push(n.ref);
       }
-      return (author===title?'':'<strong>'+esc(author)+'</strong>')+
+      return '<div data-author="'+esc(author)+'">'+(author===title?'':'<strong>'+esc(author)+'</strong>')+
         [...books].map(([label,refs])=>'<div class="classic-chapter">'+esc(label)+'</div><div class="classic-verses">'+
-          refs.map(ref=>control('locate:'+ref,verse(ref),'','aria-label="'+esc(author+' '+refTitle(ref))+'"')).join('')+'</div>').join('');
+          refs.map(ref=>control('locate:'+ref,verse(ref),'','aria-label="'+esc(author+' '+refTitle(ref))+'"')).join('')+'</div>').join('')+'</div>';
     }).join('')+'</section>';
   });
   function booksLabel(ref){return books[book(ref)]+' '+chapter(ref)+'章'}
-  modal('注解の収録箇所','<div class="classic-directory"><p>節番号を選ぶと本文と注解が開きます。現在の注解の固定は解除されます。</p>'+
+  modal('注解の収録箇所','<div class="classic-directory">'+filter+'<p>節番号を選ぶとその著者の注解を先頭に表示し、現在の固定を解除します。</p>'+
     parts.join('')+'</div>','classic-modal');
+  const select=$('#fatherIndex');
+  select.onchange=()=>{
+    for(const section of dialog.querySelectorAll('.classic-directory section')){
+      for(const row of section.querySelectorAll('[data-author]')){
+        row.hidden=!!select.value&&row.dataset.author!==select.value;
+      }
+      section.hidden=!section.querySelector('[data-author]:not([hidden])');
+    }
+    dialog.scrollTop=0;
+    dialog.querySelector('.modal-body').scrollTop=0;
+  };
 }
 
 function renderArchive(episode,ref,control){
@@ -2687,7 +2771,7 @@ function startStudy(){
   const studyParam=new URLSearchParams(location.search).get('study');
   let classics=studyParam==='classic',open=classics||studyParam==='1';
   if(open&&narrow())s.pane='search';
-  let locked='',current='',last='',library=null,indexFailed=false;
+  let locked='',current='',last='',library=null,indexFailed=false,preferredAuthor='';
   const index=new Map(),cache=new Map();
   const sequenceOf=ref=>index.get(ref)?.sequence;
   const entryFor=ref=>cache.get(sequenceOf(ref))?.episode;
@@ -2801,6 +2885,7 @@ function startStudy(){
       else if(state?.status&&!state.episode)body='解説を読み込めませんでした。<br>'+href('/torah/'+seq,'記事を開く')+again;
       const nt=isNT(current);
       const notes=classicNotes.filter(n=>n.ref===current);
+      if(preferredAuthor)notes.sort((a,b)=>Number(b.author===preferredAuthor)-Number(a.author===preferredAuthor));
       const active=nt||classics;
       const menu='<div class="study-switch">'+
         (nt?'':control('torah','朝一トーラー','','aria-pressed="'+!active+'"'))+
@@ -2913,7 +2998,10 @@ function startStudy(){
       url.searchParams.set('study',classics?'classic':'1');
       history.replaceState(null,'',url);
       last='';
-      if(kind==='locate'){dismiss();jump(value,true)}
+      if(kind==='locate'){
+        preferredAuthor=e.target.closest('[data-author]')?.dataset.author||'';
+        dismiss();jump(value,true);
+      }
       else paintNotes();
       return;
     }
