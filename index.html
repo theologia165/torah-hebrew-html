@@ -2492,7 +2492,8 @@ function renderArchive(episode,ref,control){
     dialog.scrollTop=0;
   };
   const group=episode.groups.find(g=>g.refs.includes(ref));
-  const groupLabel=group&&refTitle(group.refs[0])+'–'+group.refs.at(-1).split('.').slice(1).join(':');
+  const groupLabel=group&&refTitle(group.refs[0])+(group.refs.length===1?'':'–'+
+    (chID(group.refs[0])===chID(group.refs.at(-1))?verse(group.refs.at(-1)):group.refs.at(-1).split('.').slice(1).join(':')));
   const part=episode.sections.find(p=>p.ref===ref);
   const grouped=[],used=new Set();
   for(const r of episode.refs){
@@ -2626,7 +2627,7 @@ function startStudy(){
     if(last!==current){
       last=current;
       const picker=library?'<label class="study-picker">朝一トーラー<select id="studyEpisode"><option value="">回を選ぶ</option>'+
-        library.map(row=>'<option value="'+esc(row.refs[0])+'" '+(row.sequence===seq?'selected':'')+'>'+row.sequence+'　'+esc(row.title||refTitle(row.refs[0]))+'</option>').join('')+'</select></label>':'';
+        library.map(row=>'<option value="'+esc(row.refs[0])+'" '+(row.sequence===seq?'selected':'')+'>'+row.sequence+'　'+esc((row.title||refTitle(row.refs[0])).replace(/^\d{3}\s*[｜|]\s*/,''))+'</option>').join('')+'</select></label>':'';
       const again=control('retry','再読み込み','link');
       let body='読み込み中…';
       if(indexFailed)body='索引を読み込めませんでした。'+again;
