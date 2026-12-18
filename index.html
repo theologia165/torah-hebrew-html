@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src 'self'; img-src https://archive.org/download/ https://*.archive.org; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src 'self'; img-src https://archive.org/download/ https://*.archive.org; base-uri 'none'; form-action 'none'">
   <title>DTWorks ｜ 聖書研究</title>
   <style>:root{
   --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;
@@ -132,6 +132,7 @@ h2 svg{color:var(--teal);stroke-width:2}
 .word:hover,.word:focus-visible{background:#d9efe9;color:#12483e}
 mark,.word.chosen{border-radius:4px;background:var(--mark);color:#32270e;padding:0 .095em;margin:0 -.095em;box-shadow:0 1px 0 #e7ba62}
 .word.chosen:hover{background:#ffe18a}
+.word.spoken-word{background:#d8ecef;color:#123a49;box-shadow:inset 0 -2px #247089}
 .sticky{background:white;position:sticky;top:0;z-index:1;flex:none;padding:12px 0;border-bottom:1px solid var(--line)}
 .line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 8px;align-items:baseline;flex:none}
 .line.active{background:#f2f8f5;box-shadow:inset 3px 0 var(--teal)}
@@ -431,7 +432,13 @@ dialog::backdrop{background:#112d2a5c}
 
 #dictHead{flex-wrap:wrap;gap:6px 12px;padding-block:8px}
 #dictHead .segment button{padding-inline:10px}
-#dictTitle{flex:1;gap:0}
+#dictTitle{flex:1 1 270px;gap:8px;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+#dictTitle #dictForm{flex:none;max-width:none;overflow:visible;padding-block:3px}
+#dictQuick{display:flex;flex:none;gap:8px;align-items:baseline;white-space:nowrap;font:500 13px/1.45 var(--sans);letter-spacing:normal}
+#dictQuick:empty{display:none}
+.dict-quick-gloss{color:var(--ink)}
+.dict-quick-grammar{border-inline-start:1px solid var(--line);padding-inline-start:8px;color:var(--muted)}
+.dict-quick-grammar:empty{display:none}
 .reference-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 #dictHead .controls{gap:6px;min-width:0}
 #dictHead .pick{max-width:min(25vw,225px)}
@@ -464,8 +471,7 @@ dialog::backdrop{background:#112d2a5c}
   #dictHead .segment button{padding-inline:7px}
   #dictHead .pick{max-width:50vw}
   #dictHead .controls{margin-left:auto}
-  #dictForm{max-width:42vw}
-  #dictTitle{flex:1 1 64px}
+  #dictTitle{order:1;flex-basis:100%}
   #readingHead:has(#bookReturn){padding-block:5px}
   #bookReturn{margin-inline:auto}
   .ref-tools{gap:6px}
@@ -488,6 +494,51 @@ dialog::backdrop{background:#112d2a5c}
 .hr-evidence a{display:inline-flex;align-items:center;gap:3px;color:inherit}
 .hr-others summary{padding:5px 0;cursor:pointer;color:var(--teal)}
 
+
+.add-book{white-space:nowrap;font:600 13px var(--sans);color:var(--teal);padding-inline:9px}
+.remove-book{color:var(--muted)}
+.remove-book:hover,.private-alert{background:#fff1eb;color:#963f26}
+dialog.converter{width:min(94vw,610px)}
+.converter .modal-body{padding:18px 23px 22px;line-height:1.65}
+.converter .private-info{background:var(--selected);border-left:3px solid var(--teal);border-radius:5px;padding:11px 14px;color:var(--deep);font-size:13px}
+.private-info strong{font-size:15px}
+.converter .private-rights,.converter #privateStep p,.converter details{font-size:13px;margin:10px 0 14px}
+.converter #privateStep{border-top:1px solid var(--line);padding-top:12px}
+.converter input[type=file],.converter textarea{display:block;width:100%;padding:12px;background:#f7f9f9;border:1px dashed #92aca8;border-radius:8px;height:auto;font-size:14px}
+.converter input::file-selector-button{color:var(--teal);background:white;padding:8px 12px;border:1px solid #a7bdb9;border-radius:6px;margin-right:12px;cursor:pointer}
+.converter input[type=number]{width:92px;padding:4px 7px;border:1px solid var(--line);border-radius:5px}
+.converter textarea{height:190px;background:white;font:16px/1.55 var(--sans)}
+.converter summary{cursor:pointer;color:var(--teal);font-size:13px}
+.private-range{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.private-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.private-actions button{padding:8px 14px;height:auto}
+.private-actions .danger{background:#963f26;color:white;border-radius:6px}
+.private-actions button:disabled{opacity:.5;cursor:not-allowed}
+.private-state:not(:empty){padding:10px 0 0;color:var(--deep);font-weight:600}
+.converter progress{width:100%;accent-color:var(--teal)}
+.private-count{color:var(--teal);font-size:22px;font-weight:650;display:inline-block;margin-right:16px}
+.private-preview{border:1px solid var(--line);padding:10px 14px;border-radius:8px;margin:8px 0}
+.private-preview bdi{font:24px var(--he);margin-inline:18px}
+.private-preview div{max-height:100px;overflow:auto;margin-top:6px;font:16px/1.45 var(--latin)}
+.converter .private-alert{padding:7px 10px;border-radius:6px}
+.verse-link{height:auto;white-space:normal;text-align:start;cursor:pointer}
+@media(max-width:600px){.converter .modal-body{padding:13px}.private-actions button{padding:7px 9px}#dictHead .controls{gap:3px}}
+.converter .book-fields,.converter .book-title{display:flex;align-items:end;flex-wrap:wrap;gap:9px;margin:12px 0}
+.converter .book-title{align-items:center;font-weight:600}
+.converter .book-fields label{flex:1;min-width:135px;font-size:13px;font-weight:600}
+.converter .book-fields select,.converter .book-title input{display:block;position:static;opacity:1;width:100%;font:14px var(--sans);color:var(--ink);border:1px solid #acbebb;background:white;padding:6px;border-radius:6px;min-height:34px}
+.converter .book-title input{flex:1;min-width:145px}
+.converter .book-evidence{color:var(--deep);background:var(--selected);font-size:13px;border-radius:8px;padding:10px 13px}
+.converter .book-evidence strong{font-size:16px}
+.converter .book-evidence.uncertain{background:#fff3dd;color:#754216}
+.converter .book-check{display:flex;align-items:start;gap:8px;font-weight:550}
+.converter input[type=checkbox]{position:static;opacity:1;width:17px;height:17px;flex:none;accent-color:var(--teal)}
+.converter .private-preview div{white-space:pre-wrap}
+.private-toc summary{font-size:14px;cursor:pointer;color:var(--teal);padding:6px 0}
+.private-toc div{display:grid;max-height:225px;overflow:auto;justify-items:start}
+.private-toc button{white-space:normal;text-align:start;height:auto}
+#dictHead .controls:has(.add-book){flex-wrap:wrap}
+#dictHead .add-book{flex-shrink:0}
 .search:has(#studyTabs){position:relative}
 .study-switch,.classic-heading,.classic-verses{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .study-switch{padding:12px var(--pad);background:#f7faf9;border-bottom:1px solid var(--line)}
@@ -661,12 +712,11 @@ dialog::backdrop{background:#112d2a5c}
   <div id="bubble" role="tooltip" hidden></div>
   <div id="popup" hidden></div>
   <input id="bdagFile" type="file" accept=".json,application/json" hidden>
-  <input id="halotFile" type="file" accept=".json,application/json" hidden disabled>
   <input id="personalLexicons" type="file" accept=".json,application/json" hidden disabled>
   <dialog aria-labelledby="dialogTitle"></dialog>
   <div id="toast" role="status" hidden></div>
   <script>'use strict';
-const pristineShell="\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  \u003cmeta name=\"color-scheme\" content=\"light\">\n  \u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'\">\n  \u003ctitle>DTWorks ｜ 聖書研究\u003c/title>\n  \u003cstyle>:root{\n  --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;\n  --line:#dce4e2;--muted:#617371;--dim:#738380;--gold:#f4c878;--mark:#ffebad;--pad:clamp(16px,1.55vw,30px);\n  --sans:\"Segoe UI\",\"Noto Sans JP\",\"Yu Gothic UI\",\"Hiragino Kaku Gothic ProN\",Meiryo,sans-serif;\n  --jp:\"Yu Mincho\",\"Noto Serif JP\",\"Hiragino Mincho ProN\",serif;\n  --latin:Georgia,\"Times New Roman\",serif;--he:\"Noto Serif Hebrew\",\"Times New Roman\",serif;\n  --gr:\"Times New Roman\",\"Noto Serif\",serif;\n  --gap:16px;--s:clamp(13px,.98vw,15px);--title:clamp(16px,1.2vw,19px);\n}\n*{box-sizing:border-box}\nhtml,body,h1,h2,h3,p{margin:0}\nbody{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:var(--s)/1.55 var(--sans);-webkit-font-smoothing:antialiased}\nbutton,select,input,textarea{font:inherit;color:inherit}\nbutton,select,summary{cursor:pointer}\nbutton{border:0;padding:0;background:none;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:560;border-radius:6px;transition:background-color .13s,color .13s}\nbutton:hover{color:var(--teal);background:var(--hover)}\nbutton:disabled{opacity:.35;cursor:default}\nbutton:focus-visible,a:focus-visible,summary:focus-visible,.bar:focus-visible,.pick:focus-within{outline:2px solid #c38e36;outline-offset:2px}\nsvg{flex-shrink:0;display:block}\na{color:var(--teal);text-decoration:none;display:inline-flex;gap:4px;align-items:center}\na:hover{text-decoration:underline;text-underline-offset:3px}\n[hidden]{display:none!important}\n[lang=he],[lang=arc]{font-family:var(--he)}\n[lang=grc]{font-family:var(--gr)}\nbdi{unicode-bidi:isolate}\ninput,textarea{min-width:0;border:1px solid #c9d5d1;border-radius:6px;outline:0;padding:8px 10px}\ninput:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 2px #12675f1c}\nhr{border:0;border-top:1px solid var(--line);margin:6px 0}\nsmall{font-weight:500}\n.icon{width:32px;height:32px;color:var(--muted);flex-shrink:0}\n.outline,.solid{border:1px solid #d0dbd7;min-height:34px;padding:6px 11px;line-height:1.4;white-space:nowrap;background:white;box-shadow:0 1px 2px #17393205}\n.outline:hover{background:#f3f8f6;border-color:#9ab9b2}\n.solid,.submit{background:var(--teal);color:white;border-color:transparent}\n.solid:hover,.submit:hover{background:#0f524c;color:white}\n.full{width:100%}\n.pick{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;font-weight:540;white-space:nowrap;min-width:0;border-radius:6px}\n.pick span{overflow:hidden;text-overflow:ellipsis}\n.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0}\n.pick select option{color:var(--ink);background:white}\n.pick svg:last-of-type{opacity:.8}\n.divider{display:inline-block;height:21px;width:1px;background:var(--line);margin:0 5px}\n.topbar{flex:none;height:68px;background:var(--deep);display:flex;align-items:center;padding:0 clamp(18px,1.9vw,38px);color:#f8fcfa;gap:clamp(24px,3vw,55px)}\nh1{font:600 28px/1 var(--latin);letter-spacing:-.7px;display:flex;gap:11px;align-items:center}\n.symbol{width:39px;height:36px;color:#f2ce89}\n.topbar nav,.ref-group,.controls,.segment,.panel-head,.meta,.filters,.font-line,.modal-head,.modal-end,.copy-field,#summary,#summary>div,footer,footer>div{display:flex;align-items:center}\n.topbar button{color:#f8fcfa}\n.topbar button:enabled:hover,.ref-group .pick:hover{background:#ffffff20;color:#fff}\n.topbar .divider{background:#ffffff38}\n#passage{gap:6px}\n.ref-group{border:1px solid #ffffff38;border-radius:7px;background:#ffffff0e}\n.ref-group .pick{min-width:76px;gap:13px;padding:0 12px 1px;height:36px;font-size:calc(var(--s) + 1px);border-radius:0}\n.ref-group .pick+.pick{border-left:1px solid #ffffff36}\n.ref-group .book{min-width:124px}\n.ref-group .basis{min-width:74px}\n.ref-group .book span{max-width:clamp(105px,18vw,235px)}\n#actions{margin-left:auto;gap:12px}\n#actions .bare{padding:8px 9px;gap:8px;font-size:calc(var(--s) + .5px);font-weight:520}\n#actions .account{display:inline-flex;align-items:center;border-radius:7px;color:inherit;text-decoration:none;white-space:nowrap}\n#actions .account:hover{background:#ffffff20}\n#actions .share{padding:8px 16px;background:#f5faf8;color:#134d46;gap:8px;font-weight:660}\n#actions .share:hover{background:#daede7}\nmain{display:grid;grid-template-columns:clamp(465px,calc(var(--width) - var(--gap)/2),calc(100% - 350px - var(--gap))) var(--gap) minmax(0,1fr);flex:1;min-height:0;margin:var(--gap) var(--gap) 0}\n.left{display:grid;grid-template-rows:clamp(205px,calc(var(--height) - var(--gap)/2),calc(100% - 175px - var(--gap))) var(--gap) minmax(0,1fr);container-type:inline-size;min-height:0;min-width:0}\n.pane{background:#fff;display:flex;flex-direction:column;border:1px solid #d5dfdc;box-shadow:0 2px 4px #183b3611,0 1px 1px #183b3603;border-radius:12px;overflow:hidden;min-height:0;min-width:0}\n.bar{display:grid;place-items:center;touch-action:none;border-radius:4px}\n.bar:after{content:\"\";background:#b7c6c1;width:30px;height:3px;border-radius:3px}\n.bar:hover:after,.bar:focus-visible:after{background:var(--teal)}\n.horizontal{cursor:row-resize}\n.vertical{cursor:col-resize}\n.vertical:after{height:30px;width:3px}\n.dragging{user-select:none}\n.scroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#ccd8d4 transparent}\n.panel-head{justify-content:space-between;gap:8px;min-height:59px;padding:10px var(--pad);border-bottom:1px solid var(--line);flex:none}\nh2{font-size:var(--title);display:flex;align-items:center;gap:10px;letter-spacing:.03em;line-height:1.4;font-weight:670;white-space:nowrap}\nh2 svg{color:var(--teal);stroke-width:2}\n.controls{gap:11px}\n.segment{padding:3px;gap:2px;background:#edf2f0;border-radius:7px}\n.segment button{height:30px;padding:0 13px;color:#526663;font-weight:550}\n.segment button:hover{background:#dee7e4}\n.segment .on,.segment .on:hover{color:white;background:var(--teal);box-shadow:0 1px 3px #0f3a321c;border-radius:5px}\n.size{font:600 21px/1 var(--latin);letter-spacing:-.6px;gap:0;color:#3d5450}\n.size small{font-size:17px;font-weight:600;margin-top:3px}\n#reading{padding:0 calc(var(--pad) + 5px);display:flex;flex-direction:column}\n#verseNav{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:4px var(--pad);border-top:1px solid var(--line)}\n#verseNav button:disabled{pointer-events:none}\n.translation{flex:none;padding:4px 0 5px}\n.translation+.translation,.line+.line{border-top:1px solid #e1e8e5}\n.parallel-verse+.parallel-verse{margin-top:4px;padding-top:4px;border-top:1px solid #e1e8e5}\n.parallel .version-h,.parallel .version-j{line-height:1.45}\n.parallel .version-l,.parallel .version-g,.parallel .version-e{line-height:1.38}\n.edition-label{gap:7px;text-align:left;font:inherit;letter-spacing:inherit;min-height:25px;padding-right:5px;touch-action:none}\n.grip{display:grid;place-items:center;color:#768d88;touch-action:none}\n.grip svg{transform:rotate(90deg)}\n[data-move-edition]{cursor:grab;user-select:none;-webkit-touch-callout:none}\n.edition-menu{width:max-content}\n.edition-menu .menu-line{gap:9px;text-align:left;padding:8px}\n.edition-menu .box{flex:none;cursor:pointer}\n.edition-menu .grip{width:24px;min-height:26px}\n.moving-edition,.moving-edition *{cursor:grabbing!important;user-select:none}\n.moving-edition .word:hover{background:transparent;color:inherit}\n.moving-edition .moving-row{background:var(--selected);opacity:.6}\n.insert-before{box-shadow:inset 0 3px var(--teal)}\n.insert-after{box-shadow:inset 0 -3px var(--teal)}\n.move-preview{position:fixed;z-index:15;pointer-events:none;padding:6px 10px;background:white;border:1px solid #8bbab0;border-radius:7px;box-shadow:0 3px 12px #143d3a38}\n.alignment-note{font-size:.85em;color:#785c35;margin:3px 0}\n.basis-link{font-size:.82em;white-space:nowrap;color:var(--teal);padding:3px 6px}\n.meta{gap:10px;color:#536865;font-size:calc(var(--s) - .5px);letter-spacing:.02em;font-weight:550;line-height:1.4;min-height:23px}\n.badge{display:inline-flex;justify-content:center;align-items:center;min-width:43px;height:22px;font:700 12px/1 \"Segoe UI\",var(--sans);letter-spacing:.035em;border-radius:4px;padding:0 7px;flex-shrink:0}\n.b-h{background:#dcefe8;color:#176355}\n.b-l,.b-g{background:#e2e9fa;color:#405b96}\n.b-j{background:#f8ebd8;color:#905721}\n.b-e{background:#eee8f8;color:#65528a}\n.b-o,.b-t,.b-p,.b-n,.b-m{background:#f3e6db;color:#764b32}\n.version-o,.version-t,.version-p,.version-n,.version-m{font-family:var(--he);font-size:calc(24px * var(--size));line-height:1.75}\n.meta .copy{margin-left:auto;height:25px;width:26px;color:#849592}\n.copy:hover,.save:hover{color:var(--teal)}\n.script{font-weight:400;color:#162624;line-height:1.55;letter-spacing:0;overflow-wrap:anywhere}\n.version-h{font-size:calc(var(--size) * clamp(29px,2.42vw,42px));line-height:1.68;word-spacing:.045em}\n.version-l,.version-g{font-size:calc(var(--size) * clamp(22px,1.8vw,32px));line-height:1.45}\n.version-j{font-family:var(--jp);font-weight:520;font-size:calc(var(--size) * clamp(18px,1.38vw,25px));letter-spacing:.04em;line-height:1.7}\n.version-e{font:400 calc(var(--size) * clamp(18px,1.42vw,26px))/1.55 var(--latin)}\n.word{display:inline;font:inherit;line-height:1.31;letter-spacing:inherit;background:transparent;border-radius:4px;padding:0 .035em;margin:0 -.035em;cursor:pointer;-webkit-touch-callout:none;transition:none}\n.word.match{background:#fff3cc;box-shadow:inset 0 -1px #f0d58d}\n.word:hover,.word:focus-visible{background:#d9efe9;color:#12483e}\nmark,.word.chosen{border-radius:4px;background:var(--mark);color:#32270e;padding:0 .095em;margin:0 -.095em;box-shadow:0 1px 0 #e7ba62}\n.word.chosen:hover{background:#ffe18a}\n.sticky{background:white;position:sticky;top:0;z-index:1;flex:none;padding:12px 0;border-bottom:1px solid var(--line)}\n.line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 8px;align-items:baseline;flex:none}\n.line.active{background:#f2f8f5;box-shadow:inset 3px 0 var(--teal)}\n.number{font-size:14px;color:var(--teal);height:30px}\n.line .version-h{font-size:calc(var(--size) * clamp(25px,2.04vw,37px));line-height:1.8}\n.line .version-l,.line .version-g{font-size:calc(var(--size) * clamp(20px,1.66vw,30px));line-height:1.65}\n#dictHead{min-height:55px}\n#dictHead.holding h2:after{content:\"保持中\";background:var(--selected);color:var(--teal);font:600 12px/1.6 var(--sans);padding:1px 6px;border-radius:4px}\n#dictHead .pick{min-width:78px}\n#dictTitle{min-width:0}\n#dictForm{min-width:0;max-width:32vw;color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 clamp(19px,2vw,27px)/1.15 var(--latin)}\n#dictForm:empty{display:none}\n#dictForm[dir=rtl]{font-family:var(--he)}\n.pressed,.marked svg{color:var(--teal);fill:#d3ebe5}\n.pressed{background:var(--hover)}\n.dictionary-content{padding:14px var(--pad) 22px;font-size:calc(var(--s) + 2px);line-height:1.7;overflow-wrap:anywhere}\n.dictionary-note{margin-top:7px;color:var(--muted);font-size:13px}\n.muted{color:var(--muted);font-size:var(--s);font-weight:550;white-space:nowrap}\n.analysis-origin,.menu-origin,.supplement,.raw-parse,.usage{font-size:13px;line-height:1.6;color:var(--muted)}\n.analysis-origin{margin-top:3px;color:var(--teal);font-weight:550}\n.analysis-origin a,.supplement a{color:inherit}\n.analysis-origin.uncertain,.menu-origin,.supplement{color:#85571c}\n.context-note{max-width:100%;font-size:13px;line-height:1.55;color:#52625e;overflow-wrap:anywhere}\n.context-note strong,.result-ref small.context-result{color:#85571c;font-weight:600}\n.context-note bdi{font-size:19px;line-height:1.35}\n.context-note mark{border-radius:3px;background:#faeacf;color:#574022}\n.context-note a{color:var(--teal)}\n.context-dictionary mark{color:#15594b;background:#def2ea;padding:1px 4px;border-radius:3px}\n.context-dictionary details{font-size:14px;color:var(--muted);line-height:1.6}\n.context-dictionary summary{font-size:13px;color:var(--teal)}\n.raw-parse{margin-top:5px;overflow-wrap:anywhere}\n.menu-origin{padding:0 12px 5px}\n.usage p{margin:0 0 7px}\n.usage>div{margin-bottom:5px}\n.usage .link{display:block;max-width:100%;text-align:left;white-space:normal;line-height:1.7}\n.usage bdi{font-size:19px;font-weight:400}\n.usage mark{padding-inline:2px}\n.result-pages{display:flex;align-items:center;justify-content:space-between;padding:2px 12px;border-bottom:1px solid var(--line);color:var(--muted)}\n.bdag-entries{display:grid;gap:14px;min-width:0}\n.bdag-entry header,.bdb-entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:3px}\n.bdag-entry header bdi,.bdb-entry header bdi{font-weight:650}\n.bdag-entry header small,.bdb-entry header small{color:#627b75;font-size:12px}\n.bdag-text{white-space:pre-line}\n.bdb-entry header a{font-size:12px;color:var(--teal)}\n.bdb-entry header a svg{margin-left:4px;vertical-align:middle}\n.bdb-entry bdi[dir=rtl]{font-size:1.13em}\n.notice{color:#856023;font-size:var(--s)}\n.link{color:var(--teal);font-weight:600;padding:3px 4px;margin:0 -4px}\n.search{container-type:inline-size}\n#searchHead{border-bottom:0;padding-bottom:6px}\n.reset,.sort,.quiet{color:var(--muted);padding:5px 4px;font-size:calc(var(--s) - 1px);font-weight:510}\n#conditions{padding:7px var(--pad) 18px}\n#query{display:flex;gap:8px}\n.field{border:1px solid #bccdc8;border-radius:7px;display:flex;align-items:stretch;min-width:0;flex:1;height:44px;overflow:hidden}\n.field:focus-within{box-shadow:0 0 0 2px #1872671c;border-color:var(--teal)}\n.method{border-radius:0;padding:0 11px;background:#f7f9f8;border-right:1px solid var(--line);min-width:100px}\n#query input{flex:1;border:0;box-shadow:none;height:100%;padding:0 13px 3px;background:none;border-radius:0;font-size:18px;font-family:var(--gr),var(--sans)}\n#query input:dir(rtl){font-size:25px;font-family:var(--he)}\n#query input::placeholder{font:400 14px var(--sans);color:#82918e}\n.submit{width:44px;border-radius:7px}\n.filters{gap:10px;margin-top:13px}\n.filters>span{white-space:nowrap;color:var(--muted);font-weight:530}\n.scope{flex:1}\n.version{min-width:87px}\n#summary{flex:none;justify-content:space-between;padding:7px var(--pad);min-height:44px;background:#f6f8f7;border-block:1px solid var(--line);color:#506561;font-weight:550;font-size:var(--s)}\n#summary strong{font-size:17px;color:var(--teal);font-weight:700;margin:0 4px 0 10px}\n#summary>div{flex-wrap:wrap}\n.estimate-count{flex-basis:100%;font-size:12px;color:#80521c;margin-top:2px}\n.num-sep{margin:0 7px;color:#a0b0aa}\n.sort{font-size:var(--s);gap:6px}\n.result{position:relative;border-bottom:1px solid #e3e9e6}\n.result.active{background:var(--selected);box-shadow:inset 3px 0 var(--teal)}\n.result-link{display:block;border-radius:0;text-align:left;width:100%;padding:clamp(13px,1.72vh,22px) var(--pad);line-height:1.5;font-weight:400}\n.result-link:hover{background:#1662590a;color:inherit}\n.result-ref{font-size:calc(var(--s) + 1px);color:var(--teal);font-weight:670;display:block;line-height:1.55;letter-spacing:.01em;padding-right:34px}\n.result-ref small{font:550 11px var(--sans);margin-left:10px;background:#e8f1ee;color:#32665d;border-radius:4px;padding:2px 6px;white-space:nowrap}\n.result .save{position:absolute;right:calc(var(--pad) - 6px);top:calc(clamp(13px,1.72vh,22px) - 4px);color:#7c908b;width:29px;height:29px}\n.excerpt,.subline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.excerpt{margin:5px -3px 4px;padding:0 3px;font-size:19px;line-height:1.68}\n.excerpt.version-h{font-size:clamp(19px,1.53vw,27px);line-height:1.85}\n.excerpt.version-j,.excerpt.version-e{font-size:16px}\n.subline{color:#5e706d;font-size:calc(var(--s) + .4px);line-height:1.65}\n.empty{padding:30px 20px;color:var(--muted);display:flex;align-items:center;flex-direction:column;gap:15px;text-align:center;line-height:2}\nfooter{padding:0 calc(var(--gap) + 4px);height:38px;flex:none;justify-content:space-between}\nfooter>div{gap:9px;color:#637772;font-size:12px}\n#tip i{width:3px;height:3px;background:#92a29f;border-radius:50%;margin:0 4px}\n#mobile{display:none}\n#popup,#bubble,#toast{position:fixed;z-index:10;max-width:calc(100vw - 20px);box-shadow:0 6px 22px #04211e2b,0 2px 6px #1636340e;border-radius:10px}\n#popup{background:#fff;border:1px solid #d1deda;padding:7px;max-height:calc(100dvh - 20px);overflow:auto}\n#bubble,#toast{color:white;background:#143d3a;padding:12px 16px;pointer-events:none}\n#bubble{max-width:min(425px,calc(100vw - 20px));color:#ecf5f1}\n.word-summary{display:grid;gap:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}\n.word-popup .word-summary{padding:7px 12px 8px}\n.word-summary-head{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline}\n.word-summary-head>bdi{font-size:23px;line-height:1.3}\n.word-summary-head span,.word-summary-head em,.word-grammar,.word-analysis{font-size:12px}\n.word-grammar bdi{font-size:15px}\n.word-gloss{display:grid;gap:1px;border-top:1px solid var(--line);padding-top:5px}\n.word-gloss-title,.word-analysis{color:var(--muted);font-size:12px}\n.word-gloss-title{font-weight:650}\n#bubble .word-gloss{border-color:#ffffff38}\n#bubble .word-gloss-title{color:#c1ded4}\n#bubble .word-analysis{color:#f7d994}\n.word-popup{width:min(390px,calc(100vw - 20px))}\n.word-menu-detail{margin:0 12px 8px;font-size:13px;color:var(--muted)}\n#toast{bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap}\n.menu-line{width:100%;gap:12px;padding:10px 12px;display:flex;justify-content:flex-start;font-size:14px;min-height:41px}\n.menu-line bdi{font-size:20px;font-weight:400;margin-left:auto}\n.menu-line svg{color:var(--teal)}\n.caption{font-size:13px;color:var(--muted);font-weight:520;padding:7px 10px}\n.box{display:grid;place-items:center;width:17px;height:17px;border:1px solid #c4d3ce;border-radius:4px}\n.checked{background:var(--teal);border-color:var(--teal)}\n.checked svg{color:white;stroke-width:2.5}\n.font-line{justify-content:space-between;gap:12px;padding:5px}\ndialog{padding:0;max-height:86dvh;width:min(94vw,550px);border:0;box-shadow:0 15px 80px #0925223b;border-radius:14px;color:var(--ink)}\ndialog::backdrop{background:#112d2a5c}\n.modal-head{justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 22px;position:sticky;top:0;background:white;z-index:1}\n.modal-body{font-size:14px;padding:20px 24px 24px;line-height:1.8;overflow-wrap:anywhere}\n.modal-body p{margin-bottom:16px;color:#465a56}\n.modal-body .export-note{text-align:center;font-size:12px;color:var(--muted);margin-top:5px}\n.modal-body h3,.modal-body summary{font-size:15px;font-weight:660;margin-bottom:6px}\n.modal-body details{margin:14px 0}\n.modal-body a{display:inline;overflow-wrap:anywhere}\n.modal-body a svg{display:inline;vertical-align:middle;margin-left:3px}\n.modal-body textarea{width:100%;height:130px}\n.sources-modal{width:min(94vw,660px)}\n.copy-field{gap:8px;margin-bottom:12px}\n.copy-field input{flex:1;font:13px/1.5 Consolas,monospace}\n.copy-field button{min-height:38px}\n.modal-end,.library-line{justify-content:space-between}\n#copyStatus{font-size:13px;color:var(--teal)}\n.library-line{display:flex;width:100%;border-bottom:1px solid var(--line);text-align:left;padding:12px 7px}\n.library-line small{display:block;color:var(--muted);margin-top:4px;font-size:13px;overflow-wrap:anywhere}\n@container (max-width:635px){\n  .controls{gap:6px}.controls .divider{display:none}\n  .segment button{padding:0 9px;gap:4px}\n  .segment svg{display:none}.panel-head{padding-inline:14px}\n  #reading{padding-inline:17px}\n}\n@container (max-width:505px){\n  .panel-head{flex-wrap:wrap;gap:8px}\n  #readingHead h2{display:none}.controls{justify-content:space-between;width:100%}\n  #dictHead .controls{width:auto}\n}\n@container (max-width:385px){\n  .filters{gap:7px}.filters .outline{min-width:0;padding-inline:7px}\n  .filters .version{min-width:65px}.field .method{min-width:84px;gap:4px;padding:0 8px}\n}\n@media (min-height:1000px) and (min-width:1400px){\n  :root{--gap:20px}.topbar{height:74px}.panel-head{min-height:66px}\n  .version-h{font-size:calc(2.55vw * var(--size))}\n  .result-link{padding-block:21px}\n}\n@media (max-height:825px){\n  :root{--gap:12px}\n  .topbar{height:59px}.panel-head{min-height:51px;padding-block:7px}\n  #dictHead{min-height:49px}#searchHead{padding-bottom:2px}\n  .result-link{padding-block:12px}.excerpt{margin-block:3px}\n  footer{height:32px}\n}\n@media (max-height:720px){\n  footer{display:none}\n  main{margin-bottom:var(--gap)}\n  .version-h{font-size:calc(var(--size) * 28px)}\n  .version-l,.version-g{font-size:calc(var(--size) * 22px)}\n}\n@media(max-width:1060px){\n  #actions .bare span{display:none}#actions{gap:4px}#actions .divider{margin:0 8px}\n  .topbar{gap:16px;padding-inline:16px}.ref-group .book{min-width:96px}\n  .ref-group .pick{gap:6px;padding-inline:9px;min-width:62px}\n  .version-l,.version-g{font-size:calc(21px * var(--size))}\n}\n@media(max-width:840px){\n  :root{--gap:10px;--pad:16px;--s:14px;--title:16px}\n  .topbar{display:grid;grid-template-columns:1fr auto;gap:9px;height:auto;padding:10px 14px 12px}\n  h1{font-size:24px;gap:9px}.symbol{width:34px;height:29px}\n  #actions{grid-column:2;grid-row:1;gap:1px}\n  #actions .bare{padding:6px}#actions .share{padding:7px 10px;height:32px}\n  #actions .divider{margin:0 6px}#actions .share span{display:none}\n  #passage{grid-column:1 / -1;justify-content:center;gap:4px}\n  .ref-group{flex:1;max-width:550px;min-width:0}.ref-group .book{flex:1;min-width:0}\n  .ref-group .pick{font-size:14px;height:34px}\n  main{display:block;margin:10px}\n  .left,.pane{height:100%}\n  .left{display:block}\n  .bar,footer,.pane{display:none}\n  body[data-pane=search] .left{display:none}\n  body[data-pane=reader] .reader,body[data-pane=dict] .dictionary,body[data-pane=search] .search{display:flex}\n  #mobile{display:flex;flex:none;background:white;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}\n  #mobile button{height:52px;flex:1;color:var(--muted);border-radius:0;gap:7px}\n  #mobile .on{color:var(--teal);box-shadow:inset 0 3px var(--teal);background:#f0f8f5}\n  .edition-label{min-height:32px}\n  .parallel .meta{gap:4px}\n  #readingHead{min-height:55px}\n  .word{touch-action:manipulation;user-select:none}\n  #toast{bottom:70px;font-size:13px}\n}\n@media(max-width:405px){\n  .controls button{font-size:12px;gap:4px}.controls .size{font-size:19px;gap:0}\n  .controls .outline{padding-inline:8px}.controls .outline svg:first-child{display:none}\n  .segment button{padding-inline:7px}\n  .ref-group .pick{padding-inline:6px}.topbar{padding-inline:10px}\n  .filters .pick{font-size:13px}#actions .icon{width:30px}\n}\n@media(max-width:355px){\n  #actions .divider,.controls .size{display:none}\n  .ref-group .pick{min-width:54px;font-size:13px}.ref-group .book{min-width:0}\n  .ref-group .basis{min-width:58px}\n  #mobile button{font-size:12px}\n}\n\n.nt-launch{gap:0;color:var(--teal);background:#f3f9f7;border-color:#c9dfd9}\n.b-ms{color:#705129;background:#f6ecdb}\n.nt-origin{color:#805525;line-height:1.65;font-size:12px;margin-top:6px}\n.nt-comparison{font-size:12px}\n.nt-comparison .badge{vertical-align:middle}\n.nt-comparison bdi{font-size:17px;vertical-align:middle}\n.nt-comparison .link{padding:2px 0;font-size:12px;height:auto}\n.ms-supplied,.ms-lost{color:#8a5224}\n.ms-damaged{text-decoration:underline dotted #9d5c2b;text-underline-offset:.14em}\n.ms-short{text-decoration:overline;text-decoration-thickness:1px}\n.ms-tools{font:12px/1.65 var(--sans);display:flex;flex-wrap:wrap;align-items:flex-start;color:var(--muted);column-gap:16px;margin:3px 0}\n.line .ms-tools{grid-column:2;margin-top:-9px}\n.ms-tools details{min-width:0}\n.ms-tools details[open]{width:100%}\n.ms-tools summary{width:fit-content;color:var(--teal)}\n.ms-raw{white-space:pre-wrap;font-size:18px;color:var(--ink);padding:6px 12px;overflow-wrap:anywhere;background:#f5f8f7;border-radius:6px;margin:6px 0}\n.ms-guide,.nt-neighbor{font-size:12px;color:var(--teal);line-height:1.65;gap:4px}\n.nt-neighbor{white-space:nowrap;margin-left:6px}\n.nt-skip{padding:7px 12px;font-size:12px;color:var(--muted);background:#f5f7f6;border-block:1px solid #e8eeeb}\n.nt-ranges h3{margin-top:15px}\n.nt-ranges button{margin:0 6px 6px 0;font-variant-numeric:tabular-nums}\n.nt-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}\n.sticky .meta{flex-wrap:wrap;row-gap:4px}\n.script .word:has(.ms-lost,.ms-supplied){white-space:nowrap}\n.script .word span{pointer-events:none}\n.nt-dialog{width:min(94vw,685px);height:min(86dvh,760px);overflow:hidden}\n.nt-dialog[open],.nt-dialog .modal-body{display:flex;flex-direction:column;min-height:0}\n.nt-dialog .modal-body{padding:0;flex:1}\n.nt-bar,.nt-info,.nt-confirm,.nt-item,.nt-item label,.nt-input{display:flex;align-items:center;gap:12px}\n.nt-bar,.nt-info,.nt-confirm{padding:14px 22px 0;justify-content:space-between}\n.nt-bar .pick{flex:none;min-width:146px;height:41px}\n.nt-bar .pick>span{display:block}\n.nt-input{flex:1;border:1px solid #c6d4d0;border-radius:7px;background:#fbfcfc;min-width:0;color:var(--muted);padding:0 12px;gap:8px}\n.nt-input:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #17665e1a}\n.nt-input input{background:none;min-width:0;border:0;height:39px;flex:1;outline:none;color:var(--ink);padding:0}\n.nt-info{padding-block:10px;color:var(--teal);font-weight:600;font-size:13px}\n.nt-info small,.nt-catalog h3 small{font-weight:500;font-size:12px;color:var(--muted)}\n.nt-catalog{overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable;overscroll-behavior:contain;border-top:1px solid var(--line)}\n.nt-catalog h3{margin:0;padding:6px 22px;font-size:13px;color:#47635c;background:#eff4f2;display:flex;gap:9px;position:sticky;top:0;z-index:1}\n.nt-item{border-top:1px solid #e9efec;padding:0 18px 0 22px;min-height:58px}\n.nt-item:has(:checked){background:#f1f9f5}\n.nt-item:hover{background:#ecf5f2}\n.nt-item label{flex:1;cursor:pointer;align-self:stretch;padding:9px 0;line-height:1.45;font-weight:550}\n.nt-item input{accent-color:var(--teal);width:17px;height:17px;margin:0;flex:none}\n.nt-item .badge{width:64px;font-size:11px;padding:0 3px}\n.nt-item small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}\n.nt-state{font-size:12px;color:var(--muted);white-space:nowrap}\n.nt-state.present{color:var(--teal)}\n.nt-confirm{border-top:1px solid var(--line);padding-block:13px;color:var(--teal);font-size:13px}\n.nt-confirm .solid{font-size:14px;padding:8px 18px}\n@container(max-width:710px){\n  #readingHead .controls{gap:6px}\n  #readingHead .segment button{padding-inline:9px}\n  #readingHead .segment svg,#readingHead .controls>.divider{display:none}\n}\n@container(max-width:565px){\n  #readingHead h2{display:none}\n  #readingHead .controls{width:100%;justify-content:space-between}\n  #readingHead .meta{flex-wrap:wrap}\n}\n@container(max-width:455px){\n  #readingHead .controls{gap:4px}\n  #readingHead .controls .size,.nt-launch>span,#readingHead .outline svg:first-child{display:none}\n  #readingHead .segment button,#readingHead .outline{font-size:12px;gap:3px;padding-inline:7px}\n  .meta:has(.nt-neighbor){flex-wrap:wrap}\n}\n@container(max-width:340px){\n  #readingHead .segment button,#readingHead .outline{padding-inline:4px}\n  #readingHead .outline svg{display:none}\n}\n@media(max-width:540px){\n  .nt-dialog .modal-head,.nt-bar,.nt-info,.nt-confirm,.nt-catalog h3{padding-inline:14px}\n  .nt-bar,.nt-item,.nt-item label{gap:7px}\n  .nt-item{padding-inline:12px;flex-wrap:wrap;display:grid;grid-template-columns:1fr auto;row-gap:0}\n  .nt-item label{font-size:13px;grid-row:1 / span 2}\n  .nt-item .badge{width:auto;min-width:38px;font-size:10px}\n  .nt-item small,.nt-state{font-size:11px}\n  .nt-state{text-align:center;align-self:end;padding-top:4px}\n  .nt-item button{font-size:12px;min-height:28px;align-self:start;margin-bottom:6px;padding-block:4px}\n  .nt-bar .pick{min-width:106px;padding-inline:8px;gap:4px;font-size:12px}\n  .nt-input{padding-inline:8px;gap:5px}\n  .nt-input input{font-size:16px}\n  .nt-input input::placeholder{font-size:12px}\n  .nt-dialog{height:90dvh;max-height:90dvh}\n}\n\n#dictHead{flex-wrap:wrap;gap:6px 12px;padding-block:8px}\r\n#dictHead .segment button{padding-inline:10px}\r\n#dictTitle{flex:1;gap:0}\r\n.reference-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}\r\n#dictHead .controls{gap:6px;min-width:0}\r\n#dictHead .pick{max-width:min(25vw,225px)}\r\n#dictHead .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\r\n#dictHead.holding h2:after{margin-left:5px}\r\n.reference-volume{padding-top:8px}\r\n.scan-page{overflow:auto}\r\n.scan-page img{width:100%;cursor:zoom-in}\r\n.scan-page .actual{width:auto;max-width:none;cursor:zoom-out}\r\n.ref-tools,.ref-source,.ref-links{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font:500 13px/1.6 var(--sans)}\r\n.ref-tools{padding:2px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}\r\n.ref-tools bdi{font-size:18px;color:var(--teal)}\r\n.ref-tools .outline,.ref-tools .link{padding:0 8px;min-width:26px;height:28px}\r\n.ref-tools button:disabled{opacity:.4}\r\n#volumeSearch{border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;padding:0 2px 0 8px;flex:1 1 132px;max-width:285px}\r\n#volumeSearch input{min-width:0;flex:1;height:28px;border:none;background:transparent}\r\n.ref-note,.ref-related,.ref-source{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:4px}\r\n.ref-source{margin:12px 0 2px;border-top:1px solid var(--line);padding-top:8px}\r\n.ref-source summary,.ref-related summary{cursor:pointer}\r\n.reference-volume h3{font:600 20px/1.35 var(--latin);margin:6px 0;color:var(--teal)}\r\n.reference-text{white-space:pre-line;font:calc(var(--s) + 4px)/1.58 var(--latin);unicode-bidi:plaintext}\r\n.ref-links{margin:8px 0}\r\n.citation,.chapter-link{color:#8d450e;background:#fff3db;border:1px solid #f1d4aa;padding:3px 10px;border-radius:5px;font-weight:600;font-size:13px;white-space:nowrap}\r\n.chapter-link{display:inline;padding:0 2px;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px}\r\n.citation:hover,.chapter-link:hover{background:#f9e1b6}\r\n#readingHead:has(#bookReturn){flex-wrap:wrap}\r\n#readingHead:has(#bookReturn) h2{display:none}\r\n@media(max-width:840px){\r\n  #dictHead{padding:6px 10px}\r\n  #dictHead .segment button{padding-inline:7px}\r\n  #dictHead .pick{max-width:50vw}\r\n  #dictHead .controls{margin-left:auto}\r\n  #dictForm{max-width:42vw}\r\n  #dictTitle{flex:1 1 64px}\r\n  #readingHead:has(#bookReturn){padding-block:5px}\r\n  #bookReturn{margin-inline:auto}\r\n  .ref-tools{gap:6px}\r\n  .ref-tools .link{padding:0 4px}\r\n}\r\n\r\n.hr-panel{padding:8px 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line);font:13px/1.55 var(--sans)}\r\n.hr-panel .ref-note{margin:4px 0 0;font-size:12px}\r\n.hr-heading,.hr-words,.hr-evidence{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap}\r\n.hr-heading{justify-content:space-between;color:var(--muted);font-size:12px}\r\n.hr-heading strong,.hr-checked{color:var(--teal);font-size:13px}\r\n.hr-pair{padding:4px 0}\r\n.hr-words bdi{font:20px/1.52 var(--latin)}\r\n.hr-words span{overflow-wrap:anywhere;max-width:100%}\r\n.hr-word{padding:1px 9px;height:auto;color:var(--teal);background:var(--soft,#eef6f4);border:1px solid var(--line);border-radius:6px}\r\n.hr-word bdi{font-size:24px}\r\n.hr-word:hover{border-color:var(--teal)}\r\n.hr-evidence{font-size:12px;color:var(--muted)}\r\n.hr-evidence .link{font:inherit;padding:1px 0;height:auto}\r\n.hr-evidence a{display:inline-flex;align-items:center;gap:3px;color:inherit}\r\n.hr-others summary{padding:5px 0;cursor:pointer;color:var(--teal)}\r\n\r\n\u003c/style>\n\u003c/head>\n\u003cbody>\n  \u003cheader class=\"topbar\">\n    \u003ch1>\n      \u003csvg class=\"symbol\" viewBox=\"0 0 44 38\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.8\" aria-hidden=\"true\">\n        \u003cpath d=\"M22 34Q14 29 2 30V10l4 .4m16 23.5Q30 29 42 30V10l-4 .4\"/>\n        \u003cpath d=\"M22 33C18 28 12 26 6.5 25.5V6C12 6.5 18 9 22 13.2 26 9 32 6.5 37.5 6v19.5C32 26 26 28 22 33ZM22 13.5v19\"/>\n        \u003cpath d=\"m22 1 1.5 3.6L27 6l-3.5 1.3L22 11l-1.6-3.7L17 6l3.4-1.4Z\" stroke=\"none\" fill=\"currentColor\"/>\n      \u003c/svg>\n      DTWorks\n    \u003c/h1>\n    \u003cnav id=\"passage\" aria-label=\"聖書箇所\">\u003c/nav>\n    \u003cnav id=\"actions\" aria-label=\"ツール\">\u003c/nav>\n  \u003c/header>\n  \u003cmain>\n    \u003cdiv class=\"left\">\n      \u003csection class=\"pane reader\" aria-labelledby=\"readingTitle\">\n        \u003cdiv class=\"panel-head\" id=\"readingHead\">\u003c/div>\n        \u003cdiv id=\"reading\" class=\"scroll\">\u003c/div>\n        \u003cnav id=\"verseNav\" aria-label=\"並列表示の節移動\" hidden>\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"prev\" aria-label=\"前の節\">◀ 前の節\u003c/button>\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"next\" aria-label=\"次の節\">次の節 ▶\u003c/button>\n        \u003c/nav>\n      \u003c/section>\n      \u003cdiv id=\"splitY\" class=\"bar horizontal\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と辞書の高さ\" aria-orientation=\"horizontal\">\u003c/div>\n      \u003csection class=\"pane dictionary\" aria-labelledby=\"dictTitle\">\n        \u003cdiv class=\"panel-head\" id=\"dictHead\">\u003c/div>\n        \u003cdiv class=\"scroll\" id=\"definition\">\u003c/div>\n      \u003c/section>\n    \u003c/div>\n    \u003cdiv id=\"splitX\" class=\"bar vertical\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と検索の幅\" aria-orientation=\"vertical\">\u003c/div>\n    \u003csection class=\"pane search\" aria-labelledby=\"searchTitle\">\n      \u003cdiv class=\"panel-head\" id=\"searchHead\">\u003c/div>\n      \u003cdiv id=\"conditions\">\u003c/div>\n      \u003cdiv id=\"summary\">\u003c/div>\n      \u003cdiv id=\"results\" class=\"scroll\">\u003c/div>\n    \u003c/section>\n  \u003c/main>\n  \u003cfooter>\u003cdiv id=\"tip\">\u003c/div>\u003cdiv id=\"sources\">\u003c/div>\u003c/footer>\n  \u003cnav id=\"mobile\" aria-label=\"表示パネル\">\u003c/nav>\n  \u003cdiv id=\"bubble\" role=\"tooltip\" hidden>\u003c/div>\n  \u003cdiv id=\"popup\" hidden>\u003c/div>\n  \u003cinput id=\"bdagFile\" type=\"file\" accept=\".json,application/json\" hidden>\n  \u003cinput id=\"halotFile\" type=\"file\" accept=\".json,application/json\" hidden disabled>\n  \u003cinput id=\"personalLexicons\" type=\"file\" accept=\".json,application/json\" hidden disabled>\n  \u003cdialog aria-labelledby=\"dialogTitle\">\u003c/dialog>\n  \u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n  \u003cscript>/*logic*/\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+const pristineShell="\u003c!doctype html>\r\n\u003chtml lang=\"ja\">\r\n\u003chead>\r\n  \u003cmeta charset=\"utf-8\">\r\n  \u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n  \u003cmeta name=\"color-scheme\" content=\"light\">\r\n  \u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'\">\r\n  \u003ctitle>DTWorks ｜ 聖書研究\u003c/title>\r\n  \u003cstyle>:root{\n  --bg:#edf1f0;--ink:#1d302f;--deep:#123c3b;--teal:#17665e;--hover:#e5f1ed;--selected:#ecf7f3;\n  --line:#dce4e2;--muted:#617371;--dim:#738380;--gold:#f4c878;--mark:#ffebad;--pad:clamp(16px,1.55vw,30px);\n  --sans:\"Segoe UI\",\"Noto Sans JP\",\"Yu Gothic UI\",\"Hiragino Kaku Gothic ProN\",Meiryo,sans-serif;\n  --jp:\"Yu Mincho\",\"Noto Serif JP\",\"Hiragino Mincho ProN\",serif;\n  --latin:Georgia,\"Times New Roman\",serif;--he:\"Noto Serif Hebrew\",\"Times New Roman\",serif;\n  --gr:\"Times New Roman\",\"Noto Serif\",serif;\n  --gap:16px;--s:clamp(13px,.98vw,15px);--title:clamp(16px,1.2vw,19px);\n}\n*{box-sizing:border-box}\nhtml,body,h1,h2,h3,p{margin:0}\nbody{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:var(--s)/1.55 var(--sans);-webkit-font-smoothing:antialiased}\nbutton,select,input,textarea{font:inherit;color:inherit}\nbutton,select,summary{cursor:pointer}\nbutton{border:0;padding:0;background:none;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:560;border-radius:6px;transition:background-color .13s,color .13s}\nbutton:hover{color:var(--teal);background:var(--hover)}\nbutton:disabled{opacity:.35;cursor:default}\nbutton:focus-visible,a:focus-visible,summary:focus-visible,.bar:focus-visible,.pick:focus-within{outline:2px solid #c38e36;outline-offset:2px}\nsvg{flex-shrink:0;display:block}\na{color:var(--teal);text-decoration:none;display:inline-flex;gap:4px;align-items:center}\na:hover{text-decoration:underline;text-underline-offset:3px}\n[hidden]{display:none!important}\n[lang=he],[lang=arc]{font-family:var(--he)}\n[lang=grc]{font-family:var(--gr)}\nbdi{unicode-bidi:isolate}\ninput,textarea{min-width:0;border:1px solid #c9d5d1;border-radius:6px;outline:0;padding:8px 10px}\ninput:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 2px #12675f1c}\nhr{border:0;border-top:1px solid var(--line);margin:6px 0}\nsmall{font-weight:500}\n.icon{width:32px;height:32px;color:var(--muted);flex-shrink:0}\n.outline,.solid{border:1px solid #d0dbd7;min-height:34px;padding:6px 11px;line-height:1.4;white-space:nowrap;background:white;box-shadow:0 1px 2px #17393205}\n.outline:hover{background:#f3f8f6;border-color:#9ab9b2}\n.solid,.submit{background:var(--teal);color:white;border-color:transparent}\n.solid:hover,.submit:hover{background:#0f524c;color:white}\n.full{width:100%}\n.pick{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;font-weight:540;white-space:nowrap;min-width:0;border-radius:6px}\n.pick span{overflow:hidden;text-overflow:ellipsis}\n.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0}\n.pick select option{color:var(--ink);background:white}\n.pick svg:last-of-type{opacity:.8}\n.divider{display:inline-block;height:21px;width:1px;background:var(--line);margin:0 5px}\n.topbar{flex:none;height:68px;background:var(--deep);display:flex;align-items:center;padding:0 clamp(18px,1.9vw,38px);color:#f8fcfa;gap:clamp(24px,3vw,55px)}\nh1{font:600 28px/1 var(--latin);letter-spacing:-.7px;display:flex;gap:11px;align-items:center}\n.symbol{width:39px;height:36px;color:#f2ce89}\n.topbar nav,.ref-group,.controls,.segment,.panel-head,.meta,.filters,.font-line,.modal-head,.modal-end,.copy-field,#summary,#summary>div,footer,footer>div{display:flex;align-items:center}\n.topbar button{color:#f8fcfa}\n.topbar button:enabled:hover,.ref-group .pick:hover{background:#ffffff20;color:#fff}\n.topbar .divider{background:#ffffff38}\n#passage{gap:6px}\n.ref-group{border:1px solid #ffffff38;border-radius:7px;background:#ffffff0e}\n.ref-group .pick{min-width:76px;gap:13px;padding:0 12px 1px;height:36px;font-size:calc(var(--s) + 1px);border-radius:0}\n.ref-group .pick+.pick{border-left:1px solid #ffffff36}\n.ref-group .book{min-width:124px}\n.ref-group .basis{min-width:74px}\n.ref-group .book span{max-width:clamp(105px,18vw,235px)}\n#actions{margin-left:auto;gap:12px}\n#actions .bare{padding:8px 9px;gap:8px;font-size:calc(var(--s) + .5px);font-weight:520}\n#actions .account{display:inline-flex;align-items:center;border-radius:7px;color:inherit;text-decoration:none;white-space:nowrap}\n#actions .account:hover{background:#ffffff20}\n#actions .share{padding:8px 16px;background:#f5faf8;color:#134d46;gap:8px;font-weight:660}\n#actions .share:hover{background:#daede7}\nmain{display:grid;grid-template-columns:clamp(465px,calc(var(--width) - var(--gap)/2),calc(100% - 350px - var(--gap))) var(--gap) minmax(0,1fr);flex:1;min-height:0;margin:var(--gap) var(--gap) 0}\n.left{display:grid;grid-template-rows:clamp(205px,calc(var(--height) - var(--gap)/2),calc(100% - 175px - var(--gap))) var(--gap) minmax(0,1fr);container-type:inline-size;min-height:0;min-width:0}\n.pane{background:#fff;display:flex;flex-direction:column;border:1px solid #d5dfdc;box-shadow:0 2px 4px #183b3611,0 1px 1px #183b3603;border-radius:12px;overflow:hidden;min-height:0;min-width:0}\n.bar{display:grid;place-items:center;touch-action:none;border-radius:4px}\n.bar:after{content:\"\";background:#b7c6c1;width:30px;height:3px;border-radius:3px}\n.bar:hover:after,.bar:focus-visible:after{background:var(--teal)}\n.horizontal{cursor:row-resize}\n.vertical{cursor:col-resize}\n.vertical:after{height:30px;width:3px}\n.dragging{user-select:none}\n.scroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#ccd8d4 transparent}\n.panel-head{justify-content:space-between;gap:8px;min-height:59px;padding:10px var(--pad);border-bottom:1px solid var(--line);flex:none}\nh2{font-size:var(--title);display:flex;align-items:center;gap:10px;letter-spacing:.03em;line-height:1.4;font-weight:670;white-space:nowrap}\nh2 svg{color:var(--teal);stroke-width:2}\n.controls{gap:11px}\n.segment{padding:3px;gap:2px;background:#edf2f0;border-radius:7px}\n.segment button{height:30px;padding:0 13px;color:#526663;font-weight:550}\n.segment button:hover{background:#dee7e4}\n.segment .on,.segment .on:hover{color:white;background:var(--teal);box-shadow:0 1px 3px #0f3a321c;border-radius:5px}\n.size{font:600 21px/1 var(--latin);letter-spacing:-.6px;gap:0;color:#3d5450}\n.size small{font-size:17px;font-weight:600;margin-top:3px}\n#reading{padding:0 calc(var(--pad) + 5px);display:flex;flex-direction:column}\n#verseNav{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:4px var(--pad);border-top:1px solid var(--line)}\n#verseNav button:disabled{pointer-events:none}\n.translation{flex:none;padding:4px 0 5px}\n.translation+.translation,.line+.line{border-top:1px solid #e1e8e5}\n.parallel-verse+.parallel-verse{margin-top:4px;padding-top:4px;border-top:1px solid #e1e8e5}\n.parallel .version-h,.parallel .version-j{line-height:1.45}\n.parallel .version-l,.parallel .version-g,.parallel .version-e{line-height:1.38}\n.edition-label{gap:7px;text-align:left;font:inherit;letter-spacing:inherit;min-height:25px;padding-right:5px;touch-action:none}\n.grip{display:grid;place-items:center;color:#768d88;touch-action:none}\n.grip svg{transform:rotate(90deg)}\n[data-move-edition]{cursor:grab;user-select:none;-webkit-touch-callout:none}\n.edition-menu{width:max-content}\n.edition-menu .menu-line{gap:9px;text-align:left;padding:8px}\n.edition-menu .box{flex:none;cursor:pointer}\n.edition-menu .grip{width:24px;min-height:26px}\n.moving-edition,.moving-edition *{cursor:grabbing!important;user-select:none}\n.moving-edition .word:hover{background:transparent;color:inherit}\n.moving-edition .moving-row{background:var(--selected);opacity:.6}\n.insert-before{box-shadow:inset 0 3px var(--teal)}\n.insert-after{box-shadow:inset 0 -3px var(--teal)}\n.move-preview{position:fixed;z-index:15;pointer-events:none;padding:6px 10px;background:white;border:1px solid #8bbab0;border-radius:7px;box-shadow:0 3px 12px #143d3a38}\n.alignment-note{font-size:.85em;color:#785c35;margin:3px 0}\n.basis-link{font-size:.82em;white-space:nowrap;color:var(--teal);padding:3px 6px}\n.meta{gap:10px;color:#536865;font-size:calc(var(--s) - .5px);letter-spacing:.02em;font-weight:550;line-height:1.4;min-height:23px}\n.badge{display:inline-flex;justify-content:center;align-items:center;min-width:43px;height:22px;font:700 12px/1 \"Segoe UI\",var(--sans);letter-spacing:.035em;border-radius:4px;padding:0 7px;flex-shrink:0}\n.b-h{background:#dcefe8;color:#176355}\n.b-l,.b-g{background:#e2e9fa;color:#405b96}\n.b-j{background:#f8ebd8;color:#905721}\n.b-e{background:#eee8f8;color:#65528a}\n.b-o,.b-t,.b-p,.b-n,.b-m{background:#f3e6db;color:#764b32}\n.version-o,.version-t,.version-p,.version-n,.version-m{font-family:var(--he);font-size:calc(24px * var(--size));line-height:1.75}\n.meta .copy{margin-left:auto;height:25px;width:26px;color:#849592}\n.copy:hover,.save:hover{color:var(--teal)}\n.script{font-weight:400;color:#162624;line-height:1.55;letter-spacing:0;overflow-wrap:anywhere}\n.version-h{font-size:calc(var(--size) * clamp(29px,2.42vw,42px));line-height:1.68;word-spacing:.045em}\n.version-l,.version-g{font-size:calc(var(--size) * clamp(22px,1.8vw,32px));line-height:1.45}\n.version-j{font-family:var(--jp);font-weight:520;font-size:calc(var(--size) * clamp(18px,1.38vw,25px));letter-spacing:.04em;line-height:1.7}\n.version-e{font:400 calc(var(--size) * clamp(18px,1.42vw,26px))/1.55 var(--latin)}\n.word{display:inline;font:inherit;line-height:1.31;letter-spacing:inherit;background:transparent;border-radius:4px;padding:0 .035em;margin:0 -.035em;cursor:pointer;-webkit-touch-callout:none;transition:none}\n.word.match{background:#fff3cc;box-shadow:inset 0 -1px #f0d58d}\n.word:hover,.word:focus-visible{background:#d9efe9;color:#12483e}\nmark,.word.chosen{border-radius:4px;background:var(--mark);color:#32270e;padding:0 .095em;margin:0 -.095em;box-shadow:0 1px 0 #e7ba62}\n.word.chosen:hover{background:#ffe18a}\n.word.spoken-word{background:#d8ecef;color:#123a49;box-shadow:inset 0 -2px #247089}\n.sticky{background:white;position:sticky;top:0;z-index:1;flex:none;padding:12px 0;border-bottom:1px solid var(--line)}\n.line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 8px;align-items:baseline;flex:none}\n.line.active{background:#f2f8f5;box-shadow:inset 3px 0 var(--teal)}\n.number{font-size:14px;color:var(--teal);height:30px}\n.line .version-h{font-size:calc(var(--size) * clamp(25px,2.04vw,37px));line-height:1.8}\n.line .version-l,.line .version-g{font-size:calc(var(--size) * clamp(20px,1.66vw,30px));line-height:1.65}\n#dictHead{min-height:55px}\n#dictHead.holding h2:after{content:\"保持中\";background:var(--selected);color:var(--teal);font:600 12px/1.6 var(--sans);padding:1px 6px;border-radius:4px}\n#dictHead .pick{min-width:78px}\n#dictTitle{min-width:0}\n#dictForm{min-width:0;max-width:32vw;color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 clamp(19px,2vw,27px)/1.15 var(--latin)}\n#dictForm:empty{display:none}\n#dictForm[dir=rtl]{font-family:var(--he)}\n.pressed,.marked svg{color:var(--teal);fill:#d3ebe5}\n.pressed{background:var(--hover)}\n.dictionary-content{padding:14px var(--pad) 22px;font-size:calc(var(--s) + 2px);line-height:1.7;overflow-wrap:anywhere}\n.dictionary-note{margin-top:7px;color:var(--muted);font-size:13px}\n.muted{color:var(--muted);font-size:var(--s);font-weight:550;white-space:nowrap}\n.analysis-origin,.menu-origin,.supplement,.raw-parse,.usage{font-size:13px;line-height:1.6;color:var(--muted)}\n.analysis-origin{margin-top:3px;color:var(--teal);font-weight:550}\n.analysis-origin a,.supplement a{color:inherit}\n.analysis-origin.uncertain,.menu-origin,.supplement{color:#85571c}\n.context-note{max-width:100%;font-size:13px;line-height:1.55;color:#52625e;overflow-wrap:anywhere}\n.context-note strong,.result-ref small.context-result{color:#85571c;font-weight:600}\n.context-note bdi{font-size:19px;line-height:1.35}\n.context-note mark{border-radius:3px;background:#faeacf;color:#574022}\n.context-note a{color:var(--teal)}\n.context-dictionary mark{color:#15594b;background:#def2ea;padding:1px 4px;border-radius:3px}\n.context-dictionary details{font-size:14px;color:var(--muted);line-height:1.6}\n.context-dictionary summary{font-size:13px;color:var(--teal)}\n.raw-parse{margin-top:5px;overflow-wrap:anywhere}\n.menu-origin{padding:0 12px 5px}\n.usage p{margin:0 0 7px}\n.usage>div{margin-bottom:5px}\n.usage .link{display:block;max-width:100%;text-align:left;white-space:normal;line-height:1.7}\n.usage bdi{font-size:19px;font-weight:400}\n.usage mark{padding-inline:2px}\n.result-pages{display:flex;align-items:center;justify-content:space-between;padding:2px 12px;border-bottom:1px solid var(--line);color:var(--muted)}\n.bdag-entries{display:grid;gap:14px;min-width:0}\n.bdag-entry header,.bdb-entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:3px}\n.bdag-entry header bdi,.bdb-entry header bdi{font-weight:650}\n.bdag-entry header small,.bdb-entry header small{color:#627b75;font-size:12px}\n.bdag-text{white-space:pre-line}\n.bdb-entry header a{font-size:12px;color:var(--teal)}\n.bdb-entry header a svg{margin-left:4px;vertical-align:middle}\n.bdb-entry bdi[dir=rtl]{font-size:1.13em}\n.notice{color:#856023;font-size:var(--s)}\n.link{color:var(--teal);font-weight:600;padding:3px 4px;margin:0 -4px}\n.search{container-type:inline-size}\n#searchHead{border-bottom:0;padding-bottom:6px}\n.reset,.sort,.quiet{color:var(--muted);padding:5px 4px;font-size:calc(var(--s) - 1px);font-weight:510}\n#conditions{padding:7px var(--pad) 18px}\n#query{display:flex;gap:8px}\n.field{border:1px solid #bccdc8;border-radius:7px;display:flex;align-items:stretch;min-width:0;flex:1;height:44px;overflow:hidden}\n.field:focus-within{box-shadow:0 0 0 2px #1872671c;border-color:var(--teal)}\n.method{border-radius:0;padding:0 11px;background:#f7f9f8;border-right:1px solid var(--line);min-width:100px}\n#query input{flex:1;border:0;box-shadow:none;height:100%;padding:0 13px 3px;background:none;border-radius:0;font-size:18px;font-family:var(--gr),var(--sans)}\n#query input:dir(rtl){font-size:25px;font-family:var(--he)}\n#query input::placeholder{font:400 14px var(--sans);color:#82918e}\n.submit{width:44px;border-radius:7px}\n.filters{gap:10px;margin-top:13px}\n.filters>span{white-space:nowrap;color:var(--muted);font-weight:530}\n.scope{flex:1}\n.version{min-width:87px}\n#summary{flex:none;justify-content:space-between;padding:7px var(--pad);min-height:44px;background:#f6f8f7;border-block:1px solid var(--line);color:#506561;font-weight:550;font-size:var(--s)}\n#summary strong{font-size:17px;color:var(--teal);font-weight:700;margin:0 4px 0 10px}\n#summary>div{flex-wrap:wrap}\n.estimate-count{flex-basis:100%;font-size:12px;color:#80521c;margin-top:2px}\n.num-sep{margin:0 7px;color:#a0b0aa}\n.sort{font-size:var(--s);gap:6px}\n.result{position:relative;border-bottom:1px solid #e3e9e6}\n.result.active{background:var(--selected);box-shadow:inset 3px 0 var(--teal)}\n.result-link{display:block;border-radius:0;text-align:left;width:100%;padding:clamp(13px,1.72vh,22px) var(--pad);line-height:1.5;font-weight:400}\n.result-link:hover{background:#1662590a;color:inherit}\n.result-ref{font-size:calc(var(--s) + 1px);color:var(--teal);font-weight:670;display:block;line-height:1.55;letter-spacing:.01em;padding-right:34px}\n.result-ref small{font:550 11px var(--sans);margin-left:10px;background:#e8f1ee;color:#32665d;border-radius:4px;padding:2px 6px;white-space:nowrap}\n.result .save{position:absolute;right:calc(var(--pad) - 6px);top:calc(clamp(13px,1.72vh,22px) - 4px);color:#7c908b;width:29px;height:29px}\n.excerpt,.subline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.excerpt{margin:5px -3px 4px;padding:0 3px;font-size:19px;line-height:1.68}\n.excerpt.version-h{font-size:clamp(19px,1.53vw,27px);line-height:1.85}\n.excerpt.version-j,.excerpt.version-e{font-size:16px}\n.subline{color:#5e706d;font-size:calc(var(--s) + .4px);line-height:1.65}\n.empty{padding:30px 20px;color:var(--muted);display:flex;align-items:center;flex-direction:column;gap:15px;text-align:center;line-height:2}\nfooter{padding:0 calc(var(--gap) + 4px);height:38px;flex:none;justify-content:space-between}\nfooter>div{gap:9px;color:#637772;font-size:12px}\n#tip i{width:3px;height:3px;background:#92a29f;border-radius:50%;margin:0 4px}\n#mobile{display:none}\n#popup,#bubble,#toast{position:fixed;z-index:10;max-width:calc(100vw - 20px);box-shadow:0 6px 22px #04211e2b,0 2px 6px #1636340e;border-radius:10px}\n#popup{background:#fff;border:1px solid #d1deda;padding:7px;max-height:calc(100dvh - 20px);overflow:auto}\n#bubble,#toast{color:white;background:#143d3a;padding:12px 16px;pointer-events:none}\n#bubble{max-width:min(425px,calc(100vw - 20px));color:#ecf5f1}\n.word-summary{display:grid;gap:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}\n.word-popup .word-summary{padding:7px 12px 8px}\n.word-summary-head{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline}\n.word-summary-head>bdi{font-size:23px;line-height:1.3}\n.word-summary-head span,.word-summary-head em,.word-grammar,.word-analysis{font-size:12px}\n.word-grammar bdi{font-size:15px}\n.word-gloss{display:grid;gap:1px;border-top:1px solid var(--line);padding-top:5px}\n.word-gloss-title,.word-analysis{color:var(--muted);font-size:12px}\n.word-gloss-title{font-weight:650}\n#bubble .word-gloss{border-color:#ffffff38}\n#bubble .word-gloss-title{color:#c1ded4}\n#bubble .word-analysis{color:#f7d994}\n.word-popup{width:min(390px,calc(100vw - 20px))}\n.word-menu-detail{margin:0 12px 8px;font-size:13px;color:var(--muted)}\n#toast{bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap}\n.menu-line{width:100%;gap:12px;padding:10px 12px;display:flex;justify-content:flex-start;font-size:14px;min-height:41px}\n.menu-line bdi{font-size:20px;font-weight:400;margin-left:auto}\n.menu-line svg{color:var(--teal)}\n.caption{font-size:13px;color:var(--muted);font-weight:520;padding:7px 10px}\n.box{display:grid;place-items:center;width:17px;height:17px;border:1px solid #c4d3ce;border-radius:4px}\n.checked{background:var(--teal);border-color:var(--teal)}\n.checked svg{color:white;stroke-width:2.5}\n.font-line{justify-content:space-between;gap:12px;padding:5px}\ndialog{padding:0;max-height:86dvh;width:min(94vw,550px);border:0;box-shadow:0 15px 80px #0925223b;border-radius:14px;color:var(--ink)}\ndialog::backdrop{background:#112d2a5c}\n.modal-head{justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 22px;position:sticky;top:0;background:white;z-index:1}\n.modal-body{font-size:14px;padding:20px 24px 24px;line-height:1.8;overflow-wrap:anywhere}\n.modal-body p{margin-bottom:16px;color:#465a56}\n.modal-body .export-note{text-align:center;font-size:12px;color:var(--muted);margin-top:5px}\n.modal-body h3,.modal-body summary{font-size:15px;font-weight:660;margin-bottom:6px}\n.modal-body details{margin:14px 0}\n.modal-body a{display:inline;overflow-wrap:anywhere}\n.modal-body a svg{display:inline;vertical-align:middle;margin-left:3px}\n.modal-body textarea{width:100%;height:130px}\n.sources-modal{width:min(94vw,660px)}\n.copy-field{gap:8px;margin-bottom:12px}\n.copy-field input{flex:1;font:13px/1.5 Consolas,monospace}\n.copy-field button{min-height:38px}\n.modal-end,.library-line{justify-content:space-between}\n#copyStatus{font-size:13px;color:var(--teal)}\n.library-line{display:flex;width:100%;border-bottom:1px solid var(--line);text-align:left;padding:12px 7px}\n.library-line small{display:block;color:var(--muted);margin-top:4px;font-size:13px;overflow-wrap:anywhere}\n@container (max-width:635px){\n  .controls{gap:6px}.controls .divider{display:none}\n  .segment button{padding:0 9px;gap:4px}\n  .segment svg{display:none}.panel-head{padding-inline:14px}\n  #reading{padding-inline:17px}\n}\n@container (max-width:505px){\n  .panel-head{flex-wrap:wrap;gap:8px}\n  #readingHead h2{display:none}.controls{justify-content:space-between;width:100%}\n  #dictHead .controls{width:auto}\n}\n@container (max-width:385px){\n  .filters{gap:7px}.filters .outline{min-width:0;padding-inline:7px}\n  .filters .version{min-width:65px}.field .method{min-width:84px;gap:4px;padding:0 8px}\n}\n@media (min-height:1000px) and (min-width:1400px){\n  :root{--gap:20px}.topbar{height:74px}.panel-head{min-height:66px}\n  .version-h{font-size:calc(2.55vw * var(--size))}\n  .result-link{padding-block:21px}\n}\n@media (max-height:825px){\n  :root{--gap:12px}\n  .topbar{height:59px}.panel-head{min-height:51px;padding-block:7px}\n  #dictHead{min-height:49px}#searchHead{padding-bottom:2px}\n  .result-link{padding-block:12px}.excerpt{margin-block:3px}\n  footer{height:32px}\n}\n@media (max-height:720px){\n  footer{display:none}\n  main{margin-bottom:var(--gap)}\n  .version-h{font-size:calc(var(--size) * 28px)}\n  .version-l,.version-g{font-size:calc(var(--size) * 22px)}\n}\n@media(max-width:1060px){\n  #actions .bare span{display:none}#actions{gap:4px}#actions .divider{margin:0 8px}\n  .topbar{gap:16px;padding-inline:16px}.ref-group .book{min-width:96px}\n  .ref-group .pick{gap:6px;padding-inline:9px;min-width:62px}\n  .version-l,.version-g{font-size:calc(21px * var(--size))}\n}\n@media(max-width:840px){\n  :root{--gap:10px;--pad:16px;--s:14px;--title:16px}\n  .topbar{display:grid;grid-template-columns:1fr auto;gap:9px;height:auto;padding:10px 14px 12px}\n  h1{font-size:24px;gap:9px}.symbol{width:34px;height:29px}\n  #actions{grid-column:2;grid-row:1;gap:1px}\n  #actions .bare{padding:6px}#actions .share{padding:7px 10px;height:32px}\n  #actions .divider{margin:0 6px}#actions .share span{display:none}\n  #passage{grid-column:1 / -1;justify-content:center;gap:4px}\n  .ref-group{flex:1;max-width:550px;min-width:0}.ref-group .book{flex:1;min-width:0}\n  .ref-group .pick{font-size:14px;height:34px}\n  main{display:block;margin:10px}\n  .left,.pane{height:100%}\n  .left{display:block}\n  .bar,footer,.pane{display:none}\n  body[data-pane=search] .left{display:none}\n  body[data-pane=reader] .reader,body[data-pane=dict] .dictionary,body[data-pane=search] .search{display:flex}\n  #mobile{display:flex;flex:none;background:white;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}\n  #mobile button{height:52px;flex:1;color:var(--muted);border-radius:0;gap:7px}\n  #mobile .on{color:var(--teal);box-shadow:inset 0 3px var(--teal);background:#f0f8f5}\n  .edition-label{min-height:32px}\n  .parallel .meta{gap:4px}\n  #readingHead{min-height:55px}\n  .word{touch-action:manipulation;user-select:none}\n  #toast{bottom:70px;font-size:13px}\n}\n@media(max-width:405px){\n  .controls button{font-size:12px;gap:4px}.controls .size{font-size:19px;gap:0}\n  .controls .outline{padding-inline:8px}.controls .outline svg:first-child{display:none}\n  .segment button{padding-inline:7px}\n  .ref-group .pick{padding-inline:6px}.topbar{padding-inline:10px}\n  .filters .pick{font-size:13px}#actions .icon{width:30px}\n}\n@media(max-width:355px){\n  #actions .divider,.controls .size{display:none}\n  .ref-group .pick{min-width:54px;font-size:13px}.ref-group .book{min-width:0}\n  .ref-group .basis{min-width:58px}\n  #mobile button{font-size:12px}\n}\n\n.nt-launch{gap:0;color:var(--teal);background:#f3f9f7;border-color:#c9dfd9}\n.b-ms{color:#705129;background:#f6ecdb}\n.nt-origin{color:#805525;line-height:1.65;font-size:12px;margin-top:6px}\n.nt-comparison{font-size:12px}\n.nt-comparison .badge{vertical-align:middle}\n.nt-comparison bdi{font-size:17px;vertical-align:middle}\n.nt-comparison .link{padding:2px 0;font-size:12px;height:auto}\n.ms-supplied,.ms-lost{color:#8a5224}\n.ms-damaged{text-decoration:underline dotted #9d5c2b;text-underline-offset:.14em}\n.ms-short{text-decoration:overline;text-decoration-thickness:1px}\n.ms-tools{font:12px/1.65 var(--sans);display:flex;flex-wrap:wrap;align-items:flex-start;color:var(--muted);column-gap:16px;margin:3px 0}\n.line .ms-tools{grid-column:2;margin-top:-9px}\n.ms-tools details{min-width:0}\n.ms-tools details[open]{width:100%}\n.ms-tools summary{width:fit-content;color:var(--teal)}\n.ms-raw{white-space:pre-wrap;font-size:18px;color:var(--ink);padding:6px 12px;overflow-wrap:anywhere;background:#f5f8f7;border-radius:6px;margin:6px 0}\n.ms-guide,.nt-neighbor{font-size:12px;color:var(--teal);line-height:1.65;gap:4px}\n.nt-neighbor{white-space:nowrap;margin-left:6px}\n.nt-skip{padding:7px 12px;font-size:12px;color:var(--muted);background:#f5f7f6;border-block:1px solid #e8eeeb}\n.nt-ranges h3{margin-top:15px}\n.nt-ranges button{margin:0 6px 6px 0;font-variant-numeric:tabular-nums}\n.nt-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13px}\n.sticky .meta{flex-wrap:wrap;row-gap:4px}\n.script .word:has(.ms-lost,.ms-supplied){white-space:nowrap}\n.script .word span{pointer-events:none}\n.nt-dialog{width:min(94vw,685px);height:min(86dvh,760px);overflow:hidden}\n.nt-dialog[open],.nt-dialog .modal-body{display:flex;flex-direction:column;min-height:0}\n.nt-dialog .modal-body{padding:0;flex:1}\n.nt-bar,.nt-info,.nt-confirm,.nt-item,.nt-item label,.nt-input{display:flex;align-items:center;gap:12px}\n.nt-bar,.nt-info,.nt-confirm{padding:14px 22px 0;justify-content:space-between}\n.nt-bar .pick{flex:none;min-width:146px;height:41px}\n.nt-bar .pick>span{display:block}\n.nt-input{flex:1;border:1px solid #c6d4d0;border-radius:7px;background:#fbfcfc;min-width:0;color:var(--muted);padding:0 12px;gap:8px}\n.nt-input:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #17665e1a}\n.nt-input input{background:none;min-width:0;border:0;height:39px;flex:1;outline:none;color:var(--ink);padding:0}\n.nt-info{padding-block:10px;color:var(--teal);font-weight:600;font-size:13px}\n.nt-info small,.nt-catalog h3 small{font-weight:500;font-size:12px;color:var(--muted)}\n.nt-catalog{overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable;overscroll-behavior:contain;border-top:1px solid var(--line)}\n.nt-catalog h3{margin:0;padding:6px 22px;font-size:13px;color:#47635c;background:#eff4f2;display:flex;gap:9px;position:sticky;top:0;z-index:1}\n.nt-item{border-top:1px solid #e9efec;padding:0 18px 0 22px;min-height:58px}\n.nt-item:has(:checked){background:#f1f9f5}\n.nt-item:hover{background:#ecf5f2}\n.nt-item label{flex:1;cursor:pointer;align-self:stretch;padding:9px 0;line-height:1.45;font-weight:550}\n.nt-item input{accent-color:var(--teal);width:17px;height:17px;margin:0;flex:none}\n.nt-item .badge{width:64px;font-size:11px;padding:0 3px}\n.nt-item small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}\n.nt-state{font-size:12px;color:var(--muted);white-space:nowrap}\n.nt-state.present{color:var(--teal)}\n.nt-confirm{border-top:1px solid var(--line);padding-block:13px;color:var(--teal);font-size:13px}\n.nt-confirm .solid{font-size:14px;padding:8px 18px}\n@container(max-width:710px){\n  #readingHead .controls{gap:6px}\n  #readingHead .segment button{padding-inline:9px}\n  #readingHead .segment svg,#readingHead .controls>.divider{display:none}\n}\n@container(max-width:565px){\n  #readingHead h2{display:none}\n  #readingHead .controls{width:100%;justify-content:space-between}\n  #readingHead .meta{flex-wrap:wrap}\n}\n@container(max-width:455px){\n  #readingHead .controls{gap:4px}\n  #readingHead .controls .size,.nt-launch>span,#readingHead .outline svg:first-child{display:none}\n  #readingHead .segment button,#readingHead .outline{font-size:12px;gap:3px;padding-inline:7px}\n  .meta:has(.nt-neighbor){flex-wrap:wrap}\n}\n@container(max-width:340px){\n  #readingHead .segment button,#readingHead .outline{padding-inline:4px}\n  #readingHead .outline svg{display:none}\n}\n@media(max-width:540px){\n  .nt-dialog .modal-head,.nt-bar,.nt-info,.nt-confirm,.nt-catalog h3{padding-inline:14px}\n  .nt-bar,.nt-item,.nt-item label{gap:7px}\n  .nt-item{padding-inline:12px;flex-wrap:wrap;display:grid;grid-template-columns:1fr auto;row-gap:0}\n  .nt-item label{font-size:13px;grid-row:1 / span 2}\n  .nt-item .badge{width:auto;min-width:38px;font-size:10px}\n  .nt-item small,.nt-state{font-size:11px}\n  .nt-state{text-align:center;align-self:end;padding-top:4px}\n  .nt-item button{font-size:12px;min-height:28px;align-self:start;margin-bottom:6px;padding-block:4px}\n  .nt-bar .pick{min-width:106px;padding-inline:8px;gap:4px;font-size:12px}\n  .nt-input{padding-inline:8px;gap:5px}\n  .nt-input input{font-size:16px}\n  .nt-input input::placeholder{font-size:12px}\n  .nt-dialog{height:90dvh;max-height:90dvh}\n}\n\n#dictHead{flex-wrap:wrap;gap:6px 12px;padding-block:8px}\r\n#dictHead .segment button{padding-inline:10px}\r\n#dictTitle{flex:1 1 270px;gap:8px;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin}\r\n#dictTitle #dictForm{flex:none;max-width:none;overflow:visible;padding-block:3px}\r\n#dictQuick{display:flex;flex:none;gap:8px;align-items:baseline;white-space:nowrap;font:500 13px/1.45 var(--sans);letter-spacing:normal}\r\n#dictQuick:empty{display:none}\r\n.dict-quick-gloss{color:var(--ink)}\r\n.dict-quick-grammar{border-inline-start:1px solid var(--line);padding-inline-start:8px;color:var(--muted)}\r\n.dict-quick-grammar:empty{display:none}\r\n.reference-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}\r\n#dictHead .controls{gap:6px;min-width:0}\r\n#dictHead .pick{max-width:min(25vw,225px)}\r\n#dictHead .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\r\n#dictHead.holding h2:after{margin-left:5px}\r\n.reference-volume{padding-top:8px}\r\n.scan-page{overflow:auto}\r\n.scan-page img{width:100%;cursor:zoom-in}\r\n.scan-page .actual{width:auto;max-width:none;cursor:zoom-out}\r\n.ref-tools,.ref-source,.ref-links{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font:500 13px/1.6 var(--sans)}\r\n.ref-tools{padding:2px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}\r\n.ref-tools bdi{font-size:18px;color:var(--teal)}\r\n.ref-tools .outline,.ref-tools .link{padding:0 8px;min-width:26px;height:28px}\r\n.ref-tools button:disabled{opacity:.4}\r\n#volumeSearch{border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;padding:0 2px 0 8px;flex:1 1 132px;max-width:285px}\r\n#volumeSearch input{min-width:0;flex:1;height:28px;border:none;background:transparent}\r\n.ref-note,.ref-related,.ref-source{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:4px}\r\n.ref-source{margin:12px 0 2px;border-top:1px solid var(--line);padding-top:8px}\r\n.ref-source summary,.ref-related summary{cursor:pointer}\r\n.reference-volume h3{font:600 20px/1.35 var(--latin);margin:6px 0;color:var(--teal)}\r\n.reference-text{white-space:pre-line;font:calc(var(--s) + 4px)/1.58 var(--latin);unicode-bidi:plaintext}\r\n.ref-links{margin:8px 0}\r\n.citation,.chapter-link{color:#8d450e;background:#fff3db;border:1px solid #f1d4aa;padding:3px 10px;border-radius:5px;font-weight:600;font-size:13px;white-space:nowrap}\r\n.chapter-link{display:inline;padding:0 2px;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px}\r\n.citation:hover,.chapter-link:hover{background:#f9e1b6}\r\n#readingHead:has(#bookReturn){flex-wrap:wrap}\r\n#readingHead:has(#bookReturn) h2{display:none}\r\n@media(max-width:840px){\r\n  #dictHead{padding:6px 10px}\r\n  #dictHead .segment button{padding-inline:7px}\r\n  #dictHead .pick{max-width:50vw}\r\n  #dictHead .controls{margin-left:auto}\r\n  #dictTitle{order:1;flex-basis:100%}\r\n  #readingHead:has(#bookReturn){padding-block:5px}\r\n  #bookReturn{margin-inline:auto}\r\n  .ref-tools{gap:6px}\r\n  .ref-tools .link{padding:0 4px}\r\n}\r\n\r\n.hr-panel{padding:8px 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line);font:13px/1.55 var(--sans)}\r\n.hr-panel .ref-note{margin:4px 0 0;font-size:12px}\r\n.hr-heading,.hr-words,.hr-evidence{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap}\r\n.hr-heading{justify-content:space-between;color:var(--muted);font-size:12px}\r\n.hr-heading strong,.hr-checked{color:var(--teal);font-size:13px}\r\n.hr-pair{padding:4px 0}\r\n.hr-words bdi{font:20px/1.52 var(--latin)}\r\n.hr-words span{overflow-wrap:anywhere;max-width:100%}\r\n.hr-word{padding:1px 9px;height:auto;color:var(--teal);background:var(--soft,#eef6f4);border:1px solid var(--line);border-radius:6px}\r\n.hr-word bdi{font-size:24px}\r\n.hr-word:hover{border-color:var(--teal)}\r\n.hr-evidence{font-size:12px;color:var(--muted)}\r\n.hr-evidence .link{font:inherit;padding:1px 0;height:auto}\r\n.hr-evidence a{display:inline-flex;align-items:center;gap:3px;color:inherit}\r\n.hr-others summary{padding:5px 0;cursor:pointer;color:var(--teal)}\r\n\r\n\n.add-book{white-space:nowrap;font:600 13px var(--sans);color:var(--teal);padding-inline:9px}\n.remove-book{color:var(--muted)}\n.remove-book:hover,.private-alert{background:#fff1eb;color:#963f26}\ndialog.converter{width:min(94vw,610px)}\n.converter .modal-body{padding:18px 23px 22px;line-height:1.65}\n.converter .private-info{background:var(--selected);border-left:3px solid var(--teal);border-radius:5px;padding:11px 14px;color:var(--deep);font-size:13px}\n.private-info strong{font-size:15px}\n.converter .private-rights,.converter #privateStep p,.converter details{font-size:13px;margin:10px 0 14px}\n.converter #privateStep{border-top:1px solid var(--line);padding-top:12px}\n.converter input[type=file],.converter textarea{display:block;width:100%;padding:12px;background:#f7f9f9;border:1px dashed #92aca8;border-radius:8px;height:auto;font-size:14px}\n.converter input::file-selector-button{color:var(--teal);background:white;padding:8px 12px;border:1px solid #a7bdb9;border-radius:6px;margin-right:12px;cursor:pointer}\n.converter input[type=number]{width:92px;padding:4px 7px;border:1px solid var(--line);border-radius:5px}\n.converter textarea{height:190px;background:white;font:16px/1.55 var(--sans)}\n.converter summary{cursor:pointer;color:var(--teal);font-size:13px}\n.private-range{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}\n.private-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}\n.private-actions button{padding:8px 14px;height:auto}\n.private-actions .danger{background:#963f26;color:white;border-radius:6px}\n.private-actions button:disabled{opacity:.5;cursor:not-allowed}\n.private-state:not(:empty){padding:10px 0 0;color:var(--deep);font-weight:600}\n.converter progress{width:100%;accent-color:var(--teal)}\n.private-count{color:var(--teal);font-size:22px;font-weight:650;display:inline-block;margin-right:16px}\n.private-preview{border:1px solid var(--line);padding:10px 14px;border-radius:8px;margin:8px 0}\n.private-preview bdi{font:24px var(--he);margin-inline:18px}\n.private-preview div{max-height:100px;overflow:auto;margin-top:6px;font:16px/1.45 var(--latin)}\n.converter .private-alert{padding:7px 10px;border-radius:6px}\n.verse-link{height:auto;white-space:normal;text-align:start;cursor:pointer}\n@media(max-width:600px){.converter .modal-body{padding:13px}.private-actions button{padding:7px 9px}#dictHead .controls{gap:3px}}\r\n.converter .book-fields,.converter .book-title{display:flex;align-items:end;flex-wrap:wrap;gap:9px;margin:12px 0}\n.converter .book-title{align-items:center;font-weight:600}\n.converter .book-fields label{flex:1;min-width:135px;font-size:13px;font-weight:600}\n.converter .book-fields select,.converter .book-title input{display:block;position:static;opacity:1;width:100%;font:14px var(--sans);color:var(--ink);border:1px solid #acbebb;background:white;padding:6px;border-radius:6px;min-height:34px}\n.converter .book-title input{flex:1;min-width:145px}\n.converter .book-evidence{color:var(--deep);background:var(--selected);font-size:13px;border-radius:8px;padding:10px 13px}\n.converter .book-evidence strong{font-size:16px}\n.converter .book-evidence.uncertain{background:#fff3dd;color:#754216}\n.converter .book-check{display:flex;align-items:start;gap:8px;font-weight:550}\n.converter input[type=checkbox]{position:static;opacity:1;width:17px;height:17px;flex:none;accent-color:var(--teal)}\n.converter .private-preview div{white-space:pre-wrap}\n.private-toc summary{font-size:14px;cursor:pointer;color:var(--teal);padding:6px 0}\n.private-toc div{display:grid;max-height:225px;overflow:auto;justify-items:start}\n.private-toc button{white-space:normal;text-align:start;height:auto}\n#dictHead .controls:has(.add-book){flex-wrap:wrap}\n#dictHead .add-book{flex-shrink:0}\r\n\u003c/style>\r\n\u003c/head>\r\n\u003cbody>\r\n  \u003cheader class=\"topbar\">\r\n    \u003ch1>\r\n      \u003csvg class=\"symbol\" viewBox=\"0 0 44 38\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.8\" aria-hidden=\"true\">\r\n        \u003cpath d=\"M22 34Q14 29 2 30V10l4 .4m16 23.5Q30 29 42 30V10l-4 .4\"/>\r\n        \u003cpath d=\"M22 33C18 28 12 26 6.5 25.5V6C12 6.5 18 9 22 13.2 26 9 32 6.5 37.5 6v19.5C32 26 26 28 22 33ZM22 13.5v19\"/>\r\n        \u003cpath d=\"m22 1 1.5 3.6L27 6l-3.5 1.3L22 11l-1.6-3.7L17 6l3.4-1.4Z\" stroke=\"none\" fill=\"currentColor\"/>\r\n      \u003c/svg>\r\n      DTWorks\r\n    \u003c/h1>\r\n    \u003cnav id=\"passage\" aria-label=\"聖書箇所\">\u003c/nav>\r\n    \u003cnav id=\"actions\" aria-label=\"ツール\">\u003c/nav>\r\n  \u003c/header>\r\n  \u003cmain>\r\n    \u003cdiv class=\"left\">\r\n      \u003csection class=\"pane reader\" aria-labelledby=\"readingTitle\">\r\n        \u003cdiv class=\"panel-head\" id=\"readingHead\">\u003c/div>\r\n        \u003cdiv id=\"reading\" class=\"scroll\">\u003c/div>\r\n        \u003cnav id=\"verseNav\" aria-label=\"並列表示の節移動\" hidden>\r\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"prev\" aria-label=\"前の節\">◀ 前の節\u003c/button>\r\n          \u003cbutton type=\"button\" class=\"outline\" data-do=\"next\" aria-label=\"次の節\">次の節 ▶\u003c/button>\r\n        \u003c/nav>\r\n      \u003c/section>\r\n      \u003cdiv id=\"splitY\" class=\"bar horizontal\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と辞書の高さ\" aria-orientation=\"horizontal\">\u003c/div>\r\n      \u003csection class=\"pane dictionary\" aria-labelledby=\"dictTitle\">\r\n        \u003cdiv class=\"panel-head\" id=\"dictHead\">\u003c/div>\r\n        \u003cdiv class=\"scroll\" id=\"definition\">\u003c/div>\r\n      \u003c/section>\r\n    \u003c/div>\r\n    \u003cdiv id=\"splitX\" class=\"bar vertical\" role=\"separator\" tabindex=\"0\" aria-label=\"本文と検索の幅\" aria-orientation=\"vertical\">\u003c/div>\r\n    \u003csection class=\"pane search\" aria-labelledby=\"searchTitle\">\r\n      \u003cdiv class=\"panel-head\" id=\"searchHead\">\u003c/div>\r\n      \u003cdiv id=\"conditions\">\u003c/div>\r\n      \u003cdiv id=\"summary\">\u003c/div>\r\n      \u003cdiv id=\"results\" class=\"scroll\">\u003c/div>\r\n    \u003c/section>\r\n  \u003c/main>\r\n  \u003cfooter>\u003cdiv id=\"tip\">\u003c/div>\u003cdiv id=\"sources\">\u003c/div>\u003c/footer>\r\n  \u003cnav id=\"mobile\" aria-label=\"表示パネル\">\u003c/nav>\r\n  \u003cdiv id=\"bubble\" role=\"tooltip\" hidden>\u003c/div>\r\n  \u003cdiv id=\"popup\" hidden>\u003c/div>\r\n  \u003cinput id=\"bdagFile\" type=\"file\" accept=\".json,application/json\" hidden>\r\n  \u003cinput id=\"personalLexicons\" type=\"file\" accept=\".json,application/json\" hidden disabled>\r\n  \u003cdialog aria-labelledby=\"dialogTitle\">\u003c/dialog>\r\n  \u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\r\n  \u003cscript>/*logic*/\u003c/script>\r\n\u003c/body>\r\n\u003c/html>\r\n";
 /*
 ISC License
 
@@ -1937,22 +1987,29 @@ function markOtherHits(){
     }
   }
 }
-function wordSummary(t){
+function wordGloss(t){
   const gloss=(t.lex[glossIndex(t)]||'').split(' | ')[0].trim();
   const glossIsJapanese=/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(gloss);
   const english=glossIsJapanese?(t.id.startsWith('W:')?window.DT_HEB_LEX[t.id.slice(2)]?.[1]||'':''):gloss;
   const translations=window.DT_JA_GLOSSES||{};
   const japanese=(glossIsJapanese?gloss:jaHints[t.id])||(Object.hasOwn(translations,english)?translations[english]:'');
+  return {english,japanese};
+}
+function wordGrammar(t,inline=false){
   const parts=morphemes(t);
-  const grammar=parts.length>1?parts.map(({form,tags})=>
-    `<div><bdi ${attr(t.v)}>${esc(form)}</bdi> ${tags.map(esc).join('・')}</div>`).join(''):
-    morphology(t).map(esc).join('・');
+  if(parts.length<=1)return morphology(t).map(esc).join('・');
+  const tag=inline?'span':'div';
+  return parts.map(({form,tags})=>
+    `<${tag}><bdi ${attr(t.v)}>${esc(form)}</bdi> ${tags.map(esc).join('・')}</${tag}>`).join(inline?' / ':'');
+}
+function wordSummary(t){
+  const {english,japanese}=wordGloss(t);
   const lemma=t.form!==t.head&&lemmaAvailable(t)?
     `<span>${speculative(t.source)?'レーマ候補':'レーマ'} <bdi ${attr(t.v)}>${esc(t.head)}</bdi></span>`:'';
   const transliteration=t.lex[2]?`<em>${esc(t.lex[2])}</em>`:'';
   return `<div class="word-summary">
     <div class="word-summary-head"><bdi ${attr(t.v)}>${esc(t.form)}</bdi>${transliteration}${lemma}</div>
-    <div class="word-grammar">${grammar}</div>
+    <div class="word-grammar">${wordGrammar(t)}</div>
     <div class="word-gloss"><div class="word-gloss-title">DT簡易辞書</div>
       <div lang="en">${english?esc(english):'<span lang="ja">英語の語義は未収録</span>'}</div>
       <div lang="ja">${japanese?esc(japanese):'日本語訳は未収録'}</div>
@@ -2102,6 +2159,168 @@ function render(prev=null){
   }
   if(!prev||changed('ref','pane','order','scope'))bringIntoView($('#results .active'),$('#results'));
   if(!prev||changed('pane','height','split','size'))restorePositions();
+}
+
+// Keep the printed notation. Resolve only explicit book/chapter/verse references
+// present in the reader. A range opens at the first verse.
+const citationNames=new Map();
+for(const [id,label] of Object.entries(books)){
+  if(id.startsWith('lxx-'))continue;
+  citationNames.set(id,id);
+  citationNames.set(label,id);
+}
+for(const [id,aliases] of Object.entries({
+  Gen:'Gn Ge Genesis 創',Exod:'Ex Exo Exodus 出',Lev:'Lv Le Leviticus レビ',Num:'Nu Nm Numbers 民',Deut:'Dt De Deuteronomy 申',
+  Josh:'Jos Joshua',Judg:'Ju Jdg Judges',Ruth:'Ru','1Sam':'1S 1Sa 1Samuel','2Sam':'2S 2Sa 2Samuel',
+  '1Kgs':'1K 1Ki 1Kings','2Kgs':'2K 2Ki 2Kings','1Chr':'1C 1Ch 1Chron','2Chr':'2C 2Ch 2Chron',
+  Ezra:'Ezr Esr',Esth:'Est Esther',Job:'Jb Hi',Ps:'Psa Pss Psalm Psalms 詩篇 詩',Prov:'Pr Prv Proverbs',Eccl:'Qoh Eccles',
+  Song:'Cant',Isa:'Is Jes Isaiah イザ',Jer:'Jr Jeremiah',Lam:'La',Ezek:'Ezk Eze Ezekiel',Dan:'Da Daniel ダニ',
+  Joel:'Jl',Amos:'Am',Obad:'Ob',Jonah:'Jon',Mic:'Mi',Zeph:'Zp',Hag:'Hg',Zech:'Zc',
+  Matt:'Mt Mat Matthew マタ',Mark:'Mk Mc',Luke:'Lk Lc',John:'Jn Joh J ヨハ',Acts:'Ac 使徒',Rom:'Ro Romans ロマ',
+  '1Cor':'1Co','2Cor':'2Co',Gal:'Ga',Eph:'Ep',Phil:'Php','1Thess':'1Th','2Thess':'2Th',
+  '1Tim':'1Ti','2Tim':'2Ti',Titus:'Tit',Phlm:'Phm',Heb:'He Hb',Jas:'James Js','1Pet':'1Pe 1Pt','2Pet':'2Pe 2Pt',
+  '1John':'1Jn 1J','2John':'2Jn 2J','3John':'3Jn 3J',Rev:'Re Rv Revelation 黙',
+  'lxx-sirach':'Sir Sirach','lxx-wisdom':'Wis Wsd','lxx-judith':'Jdt Jdth','lxx-tobit':'Tob',
+  'lxx-1-maccabees':'1Macc 1Mac','lxx-2-maccabees':'2Macc 2Mac',
+  'lxx-3-maccabees':'3Macc 3Mac','lxx-4-maccabees':'4Macc 4Mac',
+  'lxx-1-esdras':'1Esdr','lxx-2-esdras':'2Esdr','lxx-baruch':'Bar',
+  'lxx-1-samuel':'1Km','lxx-2-samuel':'2Km','lxx-1-kings':'3Km','lxx-2-kings':'4Km'
+})){
+  for(const alias of aliases.split(' '))citationNames.set(alias,id);
+}
+// Preserve the edition for references in LXX resources; leave ambiguous recensions alone.
+const greekCitations={
+  Gen:'genesis',Exod:'exodus',Lev:'leviticus',Num:'numbers',Deut:'deuteronomy',Ruth:'ruth',
+  '1Sam':'1-samuel','2Sam':'2-samuel','1Kgs':'1-kings','2Kgs':'2-kings','1Chr':'1-chronicles','2Chr':'2-chronicles',
+  Esth:'esther-greek',Job:'job-lxx',Ps:'psalms-lxx',Prov:'proverbs',Eccl:'ecclesiastes',Song:'song-of-solomon',
+  Isa:'isaiah',Jer:'jeremiah-lxx',Lam:'lamentations',Ezek:'ezekiel',Hos:'hosea',Joel:'joel',Amos:'amos',
+  Obad:'obadiah',Jonah:'jonah',Mic:'micah',Nah:'nahum',Hab:'habakkuk',Zeph:'zephaniah',Hag:'haggai',Zech:'zechariah',Mal:'malachi'
+};
+// The same abbreviation can stand for different books in different editions.
+const extraCitations={
+  Exod:'Exd',Num:'Nb',Deut:'Deu',Judg:'Jud Jdgs Ri',Ruth:'Rth',
+  '1Sam':'1Sm','2Sam':'2Sm','1Kgs':'1Kg 1Kn','2Kgs':'2Kg 2Kn',
+  '1Chr':'1Chronicles','2Chr':'2Chronicles',Neh:'Ne Nehemiah',
+  Job:'Hiob',Ps:'ψ Ψ',Prov:'Pro Spr',Eccl:'Ec Ecc Koh Ecclesiastes',Song:'Ct Hl Ca',
+  Jer:'Je',Ezek:'Ez Ezech',Dan:'Dn',Hos:'Ho Hosea',Joel:'Joe',Obad:'Obadiah',Jonah:'Jnh',Mic:'Micah',
+  Nah:'Na Nahum',Hab:'Habakkuk',Zeph:'Zep Zephaniah',Hag:'Haggai',Zech:'Zechariah',Mal:'Malachi',
+  Matt:'Matth',Mark:'Mar Mr Marc',Luke:'Lu Luk',John:'Jno',Acts:'Act',Rom:'Rm',Gal:'Galatians',
+  Eph:'Ephes',Phil:'Phl Ph',Col:'Colossians','1Thess':'1Thes','2Thess':'2Thes',
+  Titus:'Tt',Phlm:'Philem Philemon Phm',Heb:'Hebrews',Jas:'Ja',Rev:'Ap Apoc',
+  'lxx-wisdom':'Wisdom','lxx-sirach':'Ecclus','lxx-judith':'Judith','lxx-tobit':'Tobit',
+  'lxx-1-maccabees':'1Ma','lxx-2-maccabees':'2Ma','lxx-3-maccabees':'3Ma','lxx-4-maccabees':'4Ma'
+};
+for(const [id,aliases] of Object.entries(extraCitations)){
+  for(const alias of aliases.split(' '))citationNames.set(alias,id);
+}
+const hrBooks={
+  Jo:'Josh',Jd:'Judg',Ju:'lxx-judith',Si:'lxx-sirach',Wi:'lxx-wisdom',To:'lxx-tobit',
+  '1Ki':'1Sam','2Ki':'2Sam','3Ki':'1Kgs','4Ki':'2Kgs','1Es':'lxx-1-esdras','2Es':'lxx-2-esdras',
+  Es:'Esth',Ba:'lxx-baruch',Hb:'Hab',Jh:'Jonah',Jn:'Jonah',Ml:'Mal'
+};
+const romanBook=['','I','II','III','IV'];
+const chapterRoman=new Map();
+for(let n=1;n<=151;n++){
+  const tens=['','x','xx','xxx','xl','l','lx','lxx','lxxx','xc'];
+  const ones=['','i','ii','iii','iv','v','vi','vii','viii','ix'];
+  chapterRoman.set((n>=100?'c':'')+tens[Math.floor(n/10)%10]+ones[n%10],n);
+}
+const citationRegexes=new Map();
+function citationFormat(source){
+  if(citationRegexes.has(source))return citationRegexes.get(source);
+  const names=new Map(citationNames);
+  const extend=entries=>Object.entries(entries).forEach(([key,id])=>names.set(key,id));
+  if(source==='10')extend(hrBooks);
+  else if(['01','08','13','14','15','16','17','bdag'].includes(source)){
+    extend({Jo:'John','1Jo':'1John','2Jo':'2John','3Jo':'3John',Ju:'Jude'});
+    if(source==='16')extend({Me:'Mark',L:'Luke',A:'Acts',R:'Rom',H:'Heb','1P':'1Pet','2P':'2Pet','1C':'1Cor','2C':'2Cor'});
+  }else if(['bdb','18','19','20','21','05','06','12'].includes(source))extend({Jo:'Josh',Js:'Josh'});
+  if(source==='07')extend({G:'Gen',E:'Exod',L:'Lev',N:'Num',D:'Deut',Js:'Josh'});
+  if(source==='22'||source==='23')extend({Ez:'Ezra'});
+  if(source==='11')for(const k of ['Ac','J','Is','He','Am','Ep','Re','Ph','ψ','Ψ'])names.delete(k);
+  const titles=[...names.keys()].sort((a,b)=>b.length-a.length)
+    .map(k=>k.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&').replace(/^([1-4])/,n=>'(?:(?:'+n+'|'+romanBook[n]+')\\.?\\s*)')).join('|');
+  const chapter='(\\d{1,3}|[iIvVxXlLcC]{1,9})';
+  const numbers='(?:\\s*(?:\\(\\d{1,3}\\)\\s*)?[:：.,章]\\s*(\\d{1,3})節?|\\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}))';
+  const compact=['05','13','14'].includes(source)?'|([ivxlcIVXLC]{1,9})[ \\t]*(\\d{1,3})':'';
+  const regex=new RegExp('(?<![A-Za-z0-9])('+titles+')(?=[.\\s\\d])\\.?\\s*(?:'+chapter+numbers+compact+')(?![\\d⁰¹²³⁴⁵⁶⁷⁸⁹])','gu');
+  const format={names,regex};
+  citationRegexes.set(source,format);
+  return format;
+}
+function citationBook(id,greekSource,context){
+  if(!id||!greekSource||isLxx(id)||ntBooks.has(id))return id;
+  if(greekCitations[id])return 'lxx-'+greekCitations[id];
+  const variants={Josh:['joshua-vaticanus-b','joshua'],Judg:['judges','judges-vaticanus-b'],Dan:['daniel','daniel-theodotion']};
+  if(!Object.hasOwn(variants,id))return null;
+  const keys=variants[id].map(k=>'lxx-'+k);
+  return keys.includes(context)?context:keys[0];
+}
+function linkedScripture(text,query='',trusted=false,greekSource=false,source='',context='',pageRefs=null){
+  const plain=s=>trusted?s:query?markText(s,query):esc(s);
+  const {names,regex}=citationFormat(source);
+  let out='',at=0;
+  function add(start,end,id,c,v){
+    const ref=[id,c,Number(v)].join('.');
+    if(start<at||!refOrder.has(ref))return false;
+    out+=plain(text.slice(at,start))+btn('readCitation:'+ref,plain(text.slice(start,end)),
+      'chapter-link verse-link',refTitle(ref)+'を開く');
+    at=end;
+    return true;
+  }
+  for(const m of text.matchAll(regex)){
+    if(m.index<at)continue;
+    const key=m[1].replace(/\s/g,'').replace(/^(IV|III|II|I)\.?(?=[A-Z])/,(_,n)=>romanBook.indexOf(n)).replace(/^(\d)\./,'$1');
+    const prefix=text.slice(Math.max(0,m.index-12),m.index);
+    if(source==='15'&&/\bP(?:ap)?\.?\s*$/i.test(prefix))continue;
+    const lxx=/\bLXX\s*$/i.test(prefix)||greekSource&&!/\b(?:MT|WLC)\s*$/i.test(prefix);
+    const id=citationBook(names.get(key),lxx,context);
+    if(!id)continue;
+    let ch=Number(m[2])||chapterRoman.get((m[2]??m[5]).toLowerCase());
+    const v=m[3]||m[6]||m[4].replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c));
+    if(!ch||!add(m.index,m.index+m[0].length,id,ch,v))continue;
+    // H&R uses an em dash for repeated chapters. Only expand bare numbers
+    // corroborated by a concordance record on this exact scanned leaf.
+    if(source==='10'&&pageRefs?.size){
+      const rest=text.slice(at).split(/\b(?:[IV1-4]+\s*)?[A-Z][a-z]{1,4}\.?\s*\d+[.,]/,1)[0];
+      const start=at;
+      for(const item of rest.matchAll(/(?:^|\n|\)\s+|[—–]\s*)(?:(\d{1,3})\.\s*)?(\d{1,3})[.,](?=\s)/g)){
+        if(item[1])ch=Number(item[1]);
+        else if(!/[—–]/.test(item[0]))continue;
+        if(!pageRefs.has(id+'.'+ch+'.'+Number(item[2])))continue;
+        const pos=start+item.index+item[0].search(/\d/);
+        add(pos,start+item.index+item[0].length-1,id,ch,item[2]);
+      }
+      continue;
+    }
+    // Only inherit a book across adjacent numbers, never across intervening prose.
+    const next=/(\s*[,;]\s*|\s+)(?:(\d{1,3}|[ivxlcIVXLC]{1,9})\s*([:.])\s*)?(\d{1,3})(?![\d:])/uy;
+    while(at<text.length){
+      next.lastIndex=at;
+      const part=next.exec(text);
+      if(!part||(!part[2]&&!part[1].includes(',')))break;
+      if(part[2]){
+        if(part[3]==='.'&&!part[1].includes(';'))break;
+        ch=Number(part[2])||chapterRoman.get(part[2].toLowerCase());
+      }
+      if(!ch||!add(at+part[1].length,next.lastIndex,id,ch,part[4]))break;
+    }
+  }
+  return out+plain(text.slice(at));
+}
+// BDB is sanitized by build_bdb.py. Only turn text nodes into links.
+function linkedBDB(body){
+  return body.split(/(<[^>]*>)/g).map((s,i)=>i%2?s:linkedScripture(s,'',true,false,'bdb')).join('');
+}
+function publicScripture(id,t,text,query='',row=null){
+  let refsOnPage;
+  if(id==='10'&&row){
+    refsOnPage=new Set();
+    for(const [,,evidence] of window.DT_HR){
+      for(const [ref,vol,leaf] of evidence)if(vol===row[2]+1&&leaf===row[3])refsOnPage.add(ref);
+    }
+  }
+  return linkedScripture(text,query,false,['05','06','09','10','12'].includes(id),id,book(t.ref),refsOnPage);
 }
 
 const lxxRev=lxx.rev;
@@ -2321,20 +2540,21 @@ function halotDefinition(t){
     return `<p class="dictionary-note">HALOTに対応する項目が見つかりません。${fallback?'BDBの項目を表示しています。':''}</p>${fallback}`;
   }
   return `<div class="bdag-entries">${matches.map(({head,reference,text})=>
-    `<section class="bdag-entry"><header><bdi lang="${t.lang}" dir="rtl">${esc(head)}</bdi><small lang="en">HALOT${reference?', '+esc(reference):''}</small></header><div lang="en" class="bdag-text">${esc(text)}</div></section>`
+    `<section class="bdag-entry"><header><bdi lang="${t.lang}" dir="rtl">${esc(head)}</bdi><small lang="en">HALOT${reference?', '+esc(reference):''}</small></header><div lang="en" class="bdag-text">${linkedScripture(text)}</div></section>`
   ).join('')}</div>`;
 }
 
 function paintHALOTSettings(){
   const settings=$('#halotSettings');
-  if(settings)settings.innerHTML=(halotSession?.entries?btn('importHALOT','HALOT辞書データを入れ替える','outline'):'')+
-    (halotSession?btn('importPersonal',halotSession.lxx?'七十人訳の個人用辞典を入れ替える':'七十人訳の個人用辞典を読み込む','outline'):'');
+  if(settings)settings.innerHTML=(halotSession?.converter?btn('importHALOT',halotSession.entries?'HALOTを入れ替える':'HALOTを追加する','outline'):'')+
+    (halotSession?.owner?btn('importPersonal',halotSession.lxx?'七十人訳の個人用辞典を入れ替える':'七十人訳の個人用辞典を読み込む','outline'):'')+
+    (halotSession?.owner&&halotSession.lxx?btn('removePersonal','七十人訳の個人用辞典を外す','outline'):'');
 }
 
 function refreshHALOTDictionary(){
   const t=token($('#definition').dataset.key);
-  $('#personalLexicons').disabled=!halotSession;
-  if(shelf.tab==='dict'&&(t?.v==='h'||t?.v==='l'))paintDict(t,true);
+  $('#personalLexicons').disabled=!halotSession?.owner;
+  if(shelf.tab!=='examples')paintDict(t,true);
   paintHALOTSettings();
 }
 
@@ -2342,8 +2562,9 @@ function lockHALOT(){
   halotRequest?.abort();
   halotRequest=null;
   if(!halotSession)return;
+  cancelPrivateDialog();
   halotSession=null;
-  $('#halotFile').disabled=true;
+  for(const name in shelf.choices)if(shelf.choices[name]?.startsWith('local-'))delete shelf.choices[name];
   refreshHALOTDictionary();
 }
 
@@ -2360,19 +2581,25 @@ async function verifyHALOTSession(){
       if(!request.signal.aborted&&(response.status===401||response.status===403))preferHALOT=true;
       throw Error();
     }
-    const {key:grant}=await response.json();
+    const {key:grant,slot,owner=false,converter=false}=await response.json();
+    if(!/^[\w-]{43}$/.test(slot))throw Error();
     if(typeof grant!=='string'||!/^[\w-]{43}$/.test(grant))throw Error();
-    if(request.signal.aborted||grant===halotSession?.grant)return;
+    if(request.signal.aborted||(grant===halotSession?.grant&&owner===halotSession.owner&&converter===halotSession.converter))return;
     if(halotSession){
+      cancelPrivateDialog();
       halotSession=null;
-      $('#halotFile').disabled=true;
       refreshHALOTDictionary();
     }
     const bytes=Uint8Array.from(atob(grant.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
     const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);
-    let entries=null;
+    const storage=halotStoreKey+':'+slot;
+    let entries=null,legacy=false;
     try{
-      const saved=await dictionaryStorage(halotStoreKey,'readonly');
+      let saved=await dictionaryStorage(storage,'readonly');
+      if(!saved&&owner){
+        saved=await dictionaryStorage(halotStoreKey,'readonly');
+        legacy=!!saved;
+      }
       if(saved){
         const source=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},key,saved.ciphertext);
         entries=parseHALOT(new TextDecoder().decode(source));
@@ -2381,10 +2608,11 @@ async function verifyHALOTSession(){
       // An inaccessible local copy can be replaced after authorization.
     }
     if(request.signal.aborted)return;
-    const lxx=await restorePersonalLexicons(key);
+    const lxx=owner?await restorePersonalLexicons(key):null;
     if(request.signal.aborted)return;
-    halotSession={grant,key,entries,lxx};
-    $('#halotFile').disabled=false;
+    const books=converter?await privateCatalog(key,storage).catch(()=>new Map()):new Map();
+    if(request.signal.aborted)return;
+    halotSession={grant,key,entries,lxx,storage,owner,legacy,converter,books};
     refreshHALOTDictionary();
   }catch{
     if(!request.signal.aborted)lockHALOT();
@@ -2470,7 +2698,7 @@ async function restorePersonalLexicons(key){
 async function importPersonalLexicons(input){
   const session=halotSession,file=input.files[0];
   input.value='';
-  if(!session||!file||input.disabled)return;
+  if(!session?.owner||!file||input.disabled)return;
   input.disabled=true;
   try{
     if(file.size>48*1024*1024)throw Error();
@@ -2491,38 +2719,6 @@ async function importPersonalLexicons(input){
   }
 }
 
-async function importHALOT(input){
-  const session=halotSession,file=input.files[0];
-  input.value='';
-  if(!session||!file||input.disabled)return;
-  input.disabled=true;
-  try{
-    if(file.size>48*1024*1024)throw Error();
-    const source=await file.text();
-    const entries=parseHALOT(source);
-    const iv=crypto.getRandomValues(new Uint8Array(12));
-    const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},session.key,new TextEncoder().encode(source));
-    if(halotSession!==session)return;
-    try{
-      await dictionaryStorage(halotStoreKey,'readwrite',{iv,ciphertext});
-    }catch{
-      if(halotSession!==session)return;
-      session.entries=entries;
-      refreshHALOTDictionary();
-      message('HALOT辞書データを読み込みました。このブラウザーには保存できませんでした。');
-      return;
-    }
-    if(halotSession!==session)return;
-    session.entries=entries;
-    refreshHALOTDictionary();
-    message('HALOT辞書データを暗号化してこのブラウザーに保存しました。');
-  }catch{
-    if(halotSession===session)message('HALOT辞書データを読み込めませんでした。DTWorks-HALOT.jsonを確認してください。');
-  }finally{
-    if(halotSession===session)input.disabled=false;
-  }
-}
-
 function hostedDTWorks(){
   return document.documentElement.hasAttribute('data-membership')&&location.pathname==='/dtworks'&&isSecureContext;
 }
@@ -2530,6 +2726,8 @@ function hostedDTWorks(){
 function startHALOT(){
   if(!hostedDTWorks())return;
   if('BroadcastChannel' in window){
+    libraryChannel=new BroadcastChannel('dtworks-library');
+    libraryChannel.onmessage=()=>{lockHALOT();verifyHALOTSession()};
     const authEvents=new BroadcastChannel('midrash-auth');
     authEvents.onmessage=event=>{
       if(event.data!=='signed-out')return;
@@ -2545,169 +2743,644 @@ function startHALOT(){
   verifyHALOTSession();
 }
 
-// Public volumes are fetched independently. Personal dictionaries only exist in the verified session.
-// Keep the printed notation. Resolve only explicit book/chapter/verse references
-// present in the reader. A range opens at the first verse.
-const citationNames=new Map();
-for(const [id,label] of Object.entries(books)){
-  if(id.startsWith('lxx-'))continue;
-  citationNames.set(id,id);
-  citationNames.set(label,id);
+// Only use structural evidence from the current PDF. Never classify from its filename.
+const volumeFormat='dtworks-reference-v1';
+const typeLabels={dict:'辞書',grammar:'文法書'};
+function privateTerm(value){
+  return value.normalize('NFKD').replace(/\p{M}+/gu,'').toLowerCase().replace(/ς/g,'σ')
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
 }
-for(const [id,aliases] of Object.entries({
-  Gen:'Gn Ge Genesis 創',Exod:'Ex Exo Exodus 出',Lev:'Lv Le Leviticus レビ',Num:'Nu Nm Numbers 民',Deut:'Dt De Deuteronomy 申',
-  Josh:'Jos Joshua',Judg:'Ju Jdg Judges',Ruth:'Ru','1Sam':'1S 1Sa 1Samuel','2Sam':'2S 2Sa 2Samuel',
-  '1Kgs':'1K 1Ki 1Kings','2Kgs':'2K 2Ki 2Kings','1Chr':'1C 1Ch 1Chron','2Chr':'2C 2Ch 2Chron',
-  Ezra:'Ezr Esr',Esth:'Est Esther',Job:'Jb Hi',Ps:'Psa Pss Psalm Psalms 詩篇 詩',Prov:'Pr Prv Proverbs',Eccl:'Qoh Eccles',
-  Song:'Cant',Isa:'Is Jes Isaiah イザ',Jer:'Jr Jeremiah',Lam:'La',Ezek:'Ezk Eze Ezekiel',Dan:'Da Daniel ダニ',
-  Joel:'Jl',Amos:'Am',Obad:'Ob',Jonah:'Jon',Mic:'Mi',Zeph:'Zp',Hag:'Hg',Zech:'Zc',
-  Matt:'Mt Mat Matthew マタ',Mark:'Mk Mc',Luke:'Lk Lc',John:'Jn Joh J ヨハ',Acts:'Ac 使徒',Rom:'Ro Romans ロマ',
-  '1Cor':'1Co','2Cor':'2Co',Gal:'Ga',Eph:'Ep',Phil:'Php','1Thess':'1Th','2Thess':'2Th',
-  '1Tim':'1Ti','2Tim':'2Ti',Titus:'Tit',Phlm:'Phm',Heb:'He Hb',Jas:'James Js','1Pet':'1Pe 1Pt','2Pet':'2Pe 2Pt',
-  '1John':'1Jn 1J','2John':'2Jn 2J','3John':'3Jn 3J',Rev:'Re Rv Revelation 黙',
-  'lxx-sirach':'Sir Sirach','lxx-wisdom':'Wis Wsd','lxx-judith':'Jdt Jdth','lxx-tobit':'Tob',
-  'lxx-1-maccabees':'1Macc 1Mac','lxx-2-maccabees':'2Macc 2Mac',
-  'lxx-3-maccabees':'3Macc 3Mac','lxx-4-maccabees':'4Macc 4Mac',
-  'lxx-1-esdras':'1Esdr','lxx-2-esdras':'2Esdr','lxx-baruch':'Bar',
-  'lxx-1-samuel':'1Km','lxx-2-samuel':'2Km','lxx-1-kings':'3Km','lxx-2-kings':'4Km'
-})){
-  for(const alias of aliases.split(' '))citationNames.set(alias,id);
-}
-// Preserve the edition for references in LXX resources; leave ambiguous recensions alone.
-const greekCitations={
-  Gen:'genesis',Exod:'exodus',Lev:'leviticus',Num:'numbers',Deut:'deuteronomy',Ruth:'ruth',
-  '1Sam':'1-samuel','2Sam':'2-samuel','1Kgs':'1-kings','2Kgs':'2-kings','1Chr':'1-chronicles','2Chr':'2-chronicles',
-  Esth:'esther-greek',Job:'job-lxx',Ps:'psalms-lxx',Prov:'proverbs',Eccl:'ecclesiastes',Song:'song-of-solomon',
-  Isa:'isaiah',Jer:'jeremiah-lxx',Lam:'lamentations',Ezek:'ezekiel',Hos:'hosea',Joel:'joel',Amos:'amos',
-  Obad:'obadiah',Jonah:'jonah',Mic:'micah',Nah:'nahum',Hab:'habakkuk',Zeph:'zephaniah',Hag:'haggai',Zech:'zechariah',Mal:'malachi'
-};
-// The same abbreviation can stand for different books in different editions.
-const extraCitations={
-  Exod:'Exd',Num:'Nb',Deut:'Deu',Judg:'Jud Jdgs Ri',Ruth:'Rth',
-  '1Sam':'1Sm','2Sam':'2Sm','1Kgs':'1Kg 1Kn','2Kgs':'2Kg 2Kn',
-  '1Chr':'1Chronicles','2Chr':'2Chronicles',Neh:'Ne Nehemiah',
-  Job:'Hiob',Ps:'ψ Ψ',Prov:'Pro Spr',Eccl:'Ec Ecc Koh Ecclesiastes',Song:'Ct Hl Ca',
-  Jer:'Je',Ezek:'Ez Ezech',Dan:'Dn',Hos:'Ho Hosea',Joel:'Joe',Obad:'Obadiah',Jonah:'Jnh',Mic:'Micah',
-  Nah:'Na Nahum',Hab:'Habakkuk',Zeph:'Zep Zephaniah',Hag:'Haggai',Zech:'Zechariah',Mal:'Malachi',
-  Matt:'Matth',Mark:'Mar Mr Marc',Luke:'Lu Luk',John:'Jno',Acts:'Act',Rom:'Rm',Gal:'Galatians',
-  Eph:'Ephes',Phil:'Phl Ph',Col:'Colossians','1Thess':'1Thes','2Thess':'2Thes',
-  Titus:'Tt',Phlm:'Philem Philemon Phm',Heb:'Hebrews',Jas:'Ja',Rev:'Ap Apoc',
-  'lxx-wisdom':'Wisdom','lxx-sirach':'Ecclus','lxx-judith':'Judith','lxx-tobit':'Tobit',
-  'lxx-1-maccabees':'1Ma','lxx-2-maccabees':'2Ma','lxx-3-maccabees':'3Ma','lxx-4-maccabees':'4Ma'
-};
-for(const [id,aliases] of Object.entries(extraCitations)){
-  for(const alias of aliases.split(' '))citationNames.set(alias,id);
-}
-const hrBooks={
-  Jo:'Josh',Jd:'Judg',Ju:'lxx-judith',Si:'lxx-sirach',Wi:'lxx-wisdom',To:'lxx-tobit',
-  '1Ki':'1Sam','2Ki':'2Sam','3Ki':'1Kgs','4Ki':'2Kgs','1Es':'lxx-1-esdras','2Es':'lxx-2-esdras',
-  Es:'Esth',Ba:'lxx-baruch',Hb:'Hab',Jh:'Jonah',Jn:'Jonah',Ml:'Mal'
-};
-const romanBook=['','I','II','III','IV'];
-const chapterRoman=new Map();
-for(let n=1;n<=151;n++){
-  const tens=['','x','xx','xxx','xl','l','lx','lxx','lxxx','xc'];
-  const ones=['','i','ii','iii','iv','v','vi','vii','viii','ix'];
-  chapterRoman.set((n>=100?'c':'')+tens[Math.floor(n/10)%10]+ones[n%10],n);
-}
-const citationRegexes=new Map();
-function citationFormat(source){
-  if(citationRegexes.has(source))return citationRegexes.get(source);
-  const names=new Map(citationNames);
-  const extend=entries=>Object.entries(entries).forEach(([key,id])=>names.set(key,id));
-  if(source==='10')extend(hrBooks);
-  else if(['01','08','13','14','15','16','17','bdag'].includes(source)){
-    extend({Jo:'John','1Jo':'1John','2Jo':'2John','3Jo':'3John',Ju:'Jude'});
-    if(source==='16')extend({Me:'Mark',L:'Luke',A:'Acts',R:'Rom',H:'Heb','1P':'1Pet','2P':'2Pet','1C':'1Cor','2C':'2Cor'});
-  }else if(['bdb','18','19','20','21','05','06','12'].includes(source))extend({Jo:'Josh',Js:'Josh'});
-  if(source==='07')extend({G:'Gen',E:'Exod',L:'Lev',N:'Num',D:'Deut',Js:'Josh'});
-  if(source==='22'||source==='23')extend({Ez:'Ezra'});
-  if(source==='11')for(const k of ['Ac','J','Is','He','Am','Ep','Re','Ph','ψ','Ψ'])names.delete(k);
-  const titles=[...names.keys()].sort((a,b)=>b.length-a.length)
-    .map(k=>k.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&').replace(/^([1-4])/,n=>'(?:(?:'+n+'|'+romanBook[n]+')\\.?\\s*)')).join('|');
-  const chapter='(\\d{1,3}|[iIvVxXlLcC]{1,9})';
-  const numbers='(?:\\s*(?:\\(\\d{1,3}\\)\\s*)?[:：.,章]\\s*(\\d{1,3})節?|\\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}))';
-  const compact=['05','13','14'].includes(source)?'|([ivxlcIVXLC]{1,9})[ \\t]*(\\d{1,3})':'';
-  const regex=new RegExp('(?<![A-Za-z0-9])('+titles+')(?=[.\\s\\d])\\.?\\s*(?:'+chapter+numbers+compact+')(?![\\d⁰¹²³⁴⁵⁶⁷⁸⁹])','gu');
-  const format={names,regex};
-  citationRegexes.set(source,format);
-  return format;
-}
-function citationBook(id,greekSource,context){
-  if(!id||!greekSource||isLxx(id)||ntBooks.has(id))return id;
-  if(greekCitations[id])return 'lxx-'+greekCitations[id];
-  const variants={Josh:['joshua-vaticanus-b','joshua'],Judg:['judges','judges-vaticanus-b'],Dan:['daniel','daniel-theodotion']};
-  if(!Object.hasOwn(variants,id))return null;
-  const keys=variants[id].map(k=>'lxx-'+k);
-  return keys.includes(context)?context:keys[0];
-}
-function linkedScripture(text,query='',trusted=false,greekSource=false,source='',context='',pageRefs=null){
-  const plain=s=>trusted?s:query?markText(s,query):esc(s);
-  const {names,regex}=citationFormat(source);
-  let out='',at=0;
-  function add(start,end,id,c,v){
-    const ref=[id,c,Number(v)].join('.');
-    if(start<at||!refOrder.has(ref))return false;
-    out+=plain(text.slice(at,start))+btn('readCitation:'+ref,plain(text.slice(start,end)),
-      'chapter-link verse-link',refTitle(ref)+'を開く');
-    at=end;
-    return true;
+function validateVolume(book){
+  if(!book||book.format!==volumeFormat||typeof book.kind!=='string'||!Object.hasOwn(typeLabels,book.kind)||
+    typeof book.title!=='string'||!book.title.trim()||book.title.length>100||
+    !Array.isArray(book.entries)||!book.entries.length||book.entries.length>250000)throw Error('metadata');
+  for(const entry of book.entries){
+    if(!entry||typeof entry.head!=='string'||!entry.head.trim()||entry.head.length>160||
+       !privateTerm(entry.head)||typeof entry.text!=='string'||!entry.text.trim()||
+       !Number.isSafeInteger(entry.page)||entry.page<1)throw Error('entry');
   }
-  for(const m of text.matchAll(regex)){
-    if(m.index<at)continue;
-    const key=m[1].replace(/\s/g,'').replace(/^(IV|III|II|I)\.?(?=[A-Z])/,(_,n)=>romanBook.indexOf(n)).replace(/^(\d)\./,'$1');
-    const prefix=text.slice(Math.max(0,m.index-12),m.index);
-    if(source==='15'&&/\bP(?:ap)?\.?\s*$/i.test(prefix))continue;
-    const lxx=/\bLXX\s*$/i.test(prefix)||greekSource&&!/\b(?:MT|WLC)\s*$/i.test(prefix);
-    const id=citationBook(names.get(key),lxx,context);
-    if(!id)continue;
-    let ch=Number(m[2])||chapterRoman.get((m[2]??m[5]).toLowerCase());
-    const v=m[3]||m[6]||m[4].replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c));
-    if(!ch||!add(m.index,m.index+m[0].length,id,ch,v))continue;
-    // H&R uses an em dash for repeated chapters. Only expand bare numbers
-    // corroborated by a concordance record on this exact scanned leaf.
-    if(source==='10'&&pageRefs?.size){
-      const rest=text.slice(at).split(/\b(?:[IV1-4]+\s*)?[A-Z][a-z]{1,4}\.?\s*\d+[.,]/,1)[0];
-      const start=at;
-      for(const item of rest.matchAll(/(?:^|\n|\)\s+|[—–]\s*)(?:(\d{1,3})\.\s*)?(\d{1,3})[.,](?=\s)/g)){
-        if(item[1])ch=Number(item[1]);
-        else if(!/[—–]/.test(item[0]))continue;
-        if(!pageRefs.has(id+'.'+ch+'.'+Number(item[2])))continue;
-        const pos=start+item.index+item[0].search(/\d/);
-        add(pos,start+item.index+item[0].length-1,id,ch,item[2]);
-      }
-      continue;
-    }
-    // Only inherit a book across adjacent numbers, never across intervening prose.
-    const next=/(\s*[,;]\s*|\s+)(?:(\d{1,3}|[ivxlcIVXLC]{1,9})\s*([:.])\s*)?(\d{1,3})(?![\d:])/uy;
-    while(at<text.length){
-      next.lastIndex=at;
-      const part=next.exec(text);
-      if(!part||(!part[2]&&!part[1].includes(',')))break;
-      if(part[2]){
-        if(part[3]==='.'&&!part[1].includes(';'))break;
-        ch=Number(part[2])||chapterRoman.get(part[2].toLowerCase());
-      }
-      if(!ch||!add(at+part[1].length,next.lastIndex,id,ch,part[4]))break;
+  return book;
+}
+const grammarTerms=/文法|名詞|動詞|形容詞|副詞|前置詞|接続詞|分詞|活用|時制|冠詞|代名詞|語形|構文|子音|母音|語順|不定詞|統語|語根|語幹|格変化|完了形|句法|\b(?:gramma(?:r|tik|ire)|syntax|phonology|morphology|conjugation|declension|participle|infinitive|nouns?|verbs?|adjectives?|pronouns?|particles?|prepositions?|adverbs?|articles?|consonants?|vowels?|suffix(?:es)?|prefix(?:es)?|tense|perfect|imperfect|aorist|subjunctive|indicative|nominative|accusative|genitive|dative|plural|singular|construct state|qal|hiphil|substantiv|verbum|verbe|pronom|adjektiv|vokal|konsonant)\b/giu;
+const numberedSection=/^(?:§{1,2}\s*\d+[a-z]?(?:\.\d+)*|第\s*[一二三四五六七八九十百〇\d]+\s*[節課章]|(?:lesson|chapter|unit|section|kapitel|leçon)\s+(?:\d+|[IVXLCDM]+)\b|\d+(?:\.\d+){1,4}\.?(?=\s|[^\d.])|\d+[.)、]\s+|[IVXLCDM]+[.)]\s+)/i;
+const posTag=/^(?:n|v|adj|adv|prep|conj|pron|part|subst|vb|f|m|pl|sing|tr|intr)\.(?:\s|$)|^(?:noun|verb|adjective|adverb)\b|^[（(【\[]\s*(?:名|動|形|副|前|接|代|n|v|adj|adv|prep|noun|verb)[^\s]{0,7}[）)】\]]/i;
+const scriptWord=/^[\p{Script=Hebrew}\p{Script=Greek}\p{M}־᾽'’]+$/u;
+function classifyLine(line,bold){
+  const s=line.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().normalize('NFC');
+  if(!s||/^[.\d\s‐–—-]+$/.test(s)||/[.·…]{3,}\s*\d+$/.test(s))return null;
+  const numbered=numberedSection.test(s);
+  if(s.length<=140&&!/[。!?！？]$/.test(s)&&numbered&&!/\w\.$/.test(s)){
+    return {kind:'grammar',head:s,rest:'',style:'section'};
+  }
+  if(s.length<=48&&!/[.,。;!?！？:：=＝—–【（(]/.test(s)&&s.match(grammarTerms)&&
+     (bold===s||s.match(grammarTerms).includes(s)||/^(?:the |[a-z]+ )?(?:noun|verb|adjective|pronoun|particle|preposition|adverb|article|consonant|vowel|suffix|prefix|tense)s?$/i.test(s)||
+      s.length<=14&&/^(?:[\p{Script=Han}]+の)?[\p{Script=Han}]+$/u.test(s))){
+    return {kind:'grammar',head:s,rest:'',style:'term'};
+  }
+  const term=s.replace(/^(?:\d{1,5}[.)]?\s+|[•†*]\s*)/,'');
+  const match=term.match(/^(.{1,45}?)(?:\s*[:：=＝—–]\s*|\s+-\s+|\t+|\s{3,})(.+)$/u);
+  const valid=h=>h.length<=45&&h.split(/\s+/).length<=4&&/[\p{L}]/u.test(h)&&!/[。!?！？,;:：。]/.test(h);
+  if(match&&valid(match[1])&&!/\d$/.test(match[1])&&!/^[\d\s]+$/.test(match[2])&&!
+    /^(?:date|time|name|author|address|location|title|日付|名前|場所|著者|時間|天気|今日の天気|住所|氏名|書名|日時|質問|回答|例|注|表|図|第.+章)$/i.test(match[1])&&!/^(?:chapter|part|section|page|figure|table|note|example|第.+章|例|注|図|表)\b/i.test(match[1])){
+    return {kind:'dict',head:match[1].trim(),rest:match[2],style:'separator'};
+  }
+  const words=term.match(/^(\S{1,40})\s+(.+)$/u);
+  if(words&&valid(words[1])&&!/^(?:a|an|the|this|that|each|every|some|no|one|two|many)$/i.test(words[1])&&posTag.test(words[2]))return {kind:'dict',head:words[1],rest:words[2],style:'pos'};
+  if(bold&&term.startsWith(bold)&&valid(bold)&&(bold.length<term.length||scriptWord.test(bold)))return {kind:'dict',head:bold,rest:term.slice(bold.length).trim(),style:'bold'};
+  if(words&&scriptWord.test(words[1])&&/[a-zA-Zぁ-んァ-ヶ一-龯]/u.test(words[2])){
+    return {kind:'dict',head:words[1],rest:words[2],style:'script'};
+  }
+  const jp=term.match(/^(.{1,24}?)\s*([【（(](?:名詞|動詞|形容詞|副詞|名|動|形|副)[】）)].+)$/);
+  if(jp&&valid(jp[1]))return {kind:'dict',head:jp[1],rest:jp[2],style:'pos'};
+  if(valid(term)&&term.length<=28&&!/\s/.test(term)&&/^[\p{L}\p{M}'’־-]+$/u.test(term)){
+    return {kind:'dict',head:term,rest:'',style:'isolated'};
+  }
+  return null;
+}
+function inspectVolume(pages){
+  const lines=[],heads=new Map();
+  // Japanese OCR inserts spaces between glyphs. Preserve spaces between Latin words.
+  const pageLines=p=>p.text.split(/\r?\n/).map(line=>p.scanned?line.replace(
+    /(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])[ \t]+(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}。、\d])|(?<=\d)[ \t]+(?=[節章課])/gu,''):line);
+  // Ignore recurring running titles and page numbers when looking for headings.
+  for(const p of pages){
+    const parts=pageLines(p);
+    for(const text of new Set([parts[0],parts.at(-1)]))heads.set(text,(heads.get(text)||0)+1);
+  }
+  for(const p of pages){
+    const parts=pageLines(p);
+    for(let i=0;i<parts.length;i++){
+      const raw=parts[i],s=raw.trim();
+      if(!s)continue;
+      const edge=i===0||i===parts.length-1;
+      if(edge&&(/^[–—-]?\s*\d+\s*[–—-]?$/.test(s)||heads.get(raw)>=Math.max(3,pages.length*.6)))continue;
+      lines.push({s,page:p.page,mark:classifyLine(s,p.bold?.[i])});
     }
   }
-  return out+plain(text.slice(at));
-}
-// BDB is sanitized by build_bdb.py. Only turn text nodes into links.
-function linkedBDB(body){
-  return body.split(/(<[^>]*>)/g).map((s,i)=>i%2?s:linkedScripture(s,'',true,false,'bdb')).join('');
-}
-function publicScripture(id,t,text,query='',row=null){
-  let refsOnPage;
-  if(id==='10'&&row){
-    refsOnPage=new Set();
-    for(const [,,evidence] of window.DT_HR){
-      for(const [ref,vol,leaf] of evidence)if(vol===row[2]+1&&leaf===row[3])refsOnPage.add(ref);
-    }
+  const dict=lines.filter(l=>l.mark?.kind==='dict'),sections=lines.filter(l=>l.mark?.kind==='grammar');
+  const distinct=a=>new Set(a.map(l=>privateTerm(l.mark.head))).size;
+  const countStyle=style=>dict.filter(l=>l.mark.style===style).length;
+  const strong=dict.filter(l=>l.mark.style!=='isolated');
+  const signal=new Set();
+  let toc=0,grammarHeadings=0;
+  for(const {s,mark} of lines){
+    if(/[.·…]{3,}\s*\d+$/.test(s))toc++;
+    for(const t of s.match(grammarTerms)||[])signal.add(t.toLowerCase());
+    if(mark?.kind==='grammar'&&s.match(grammarTerms))grammarHeadings++;
   }
-  return linkedScripture(text,query,false,['05','06','09','10','12'].includes(id),id,book(t.ref),refsOnPage);
+  // A repeated colon alone is also common in dialogues, forms and lists.
+  const pairs=strong.filter(l=>l.mark.style==='separator');
+  const keys=pairs.map(l=>privateTerm(l.mark.head));
+  const ordered=keys.filter((k,i)=>i&&keys[i-1]<k).length;
+  const lexicalPairs=pairs.length>=3&&new Set(keys).size>=.8*pairs.length&&
+    !pairs.some(l=>/[!?！？「」“”]/.test(l.mark.rest))&&
+    (ordered>=(keys.length-1)*.66||pairs.filter(l=>posTag.test(l.mark.rest)||scriptWord.test(l.mark.head)).length>=2);
+  const dictionary=distinct(strong)>=3&&strong.length*20>=lines.length&&
+    (lexicalPairs||Math.max(...['pos','script','bold'].map(countStyle))>=3);
+  const grammar=distinct(sections)>=2&&signal.size>=2&&
+    (grammarHeadings>=2||sections.filter(l=>l.s.startsWith('§')).length>=2||signal.size>=5);
+  const contents=toc>=2&&toc*3>=lines.length||
+    sections.length>=2&&sections.length===lines.length;
+  const kind=contents||dictionary===grammar?'':grammar?'grammar':'dict';
+  const reason=contents?'目次の可能性があります。本文のページを指定してください。':
+    dictionary&&grammar?'辞書と文法書の両方の特徴があります。':
+    kind==='grammar'?'節見出しと文法用語が繰り返し現れます。':
+    kind==='dict'?'見出し語と説明が同じ形式で繰り返されています。':
+    !lines.length?'文字を読み取れません。OCR言語とページを確認してください。':
+    '一般書の可能性があります。辞書の見出しや文法の節構造を十分に確認できません。';
+  return {kind,reason,lines,dict:distinct(strong),sections:distinct(sections),terms:signal.size,
+    weak:distinct(dict)-distinct(strong),empty:pages.filter(p=>!p.text.trim()).length};
+}
+function proposeEntries(report,kind,style='auto'){
+  const rows=[];
+  let page=0;
+  for(const {s,mark,page:p} of report.lines){
+    if(page!==p){page=p;rows.push('@page '+p)}
+    const include=style!=='manual'&&mark?.kind===kind&&(kind==='grammar'||style==='all'||mark.style!=='isolated');
+    if(!include){rows.push(s);continue}
+    rows.push('# '+mark.head);
+    if(mark.rest)rows.push(mark.rest);
+  }
+  return rows.join('\n');
+}
+function parseMarkedVolume(value){
+  let page=1,skipped=0,row;
+  const entries=[];
+  for(const line of value.split(/\r?\n/)){
+    const marker=line.trim().match(/^@page\s+(\d+)$/);
+    if(marker){page=Number(marker[1]);continue}
+    const title=line.match(/^#\s+(.+)$/);
+    if(title){row={head:title[1].trim(),text:'',page};entries.push(row);continue}
+    if(!row){if(line.trim())skipped++;continue}
+    row.text+=(row.text?'\n':'')+line;
+  }
+  for(const e of entries)e.text=e.text.trim();
+  return {entries,skipped};
 }
 
+// List only encrypted metadata at sign-in. Open a volume on demand, using a
+// distinct authenticated context for every account, book and record type.
+const bookPrefix=storage=>storage+':books:';
+const bookSlot=(session,id)=>bookPrefix(session.storage)+id;
+const metaSlot=(session,id)=>bookPrefix(session.storage)+'meta:'+id;
+const bookCipher=(iv,slot)=>({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(slot)});
+async function sealBook(session,slot,value){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const bytes=new TextEncoder().encode(JSON.stringify(value));
+  const ciphertext=await crypto.subtle.encrypt(bookCipher(iv,slot),session.key,bytes);
+  return {iv,ciphertext};
+}
+async function readBookRecord(key,slot){
+  const record=await dictionaryStorage(slot,'readonly');
+  if(!record)throw Error('missing');
+  const bytes=await crypto.subtle.decrypt(bookCipher(record.iv,slot),key,record.ciphertext);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function privateCatalog(key,storage){
+  const prefix=bookPrefix(storage)+'meta:';
+  const names=await new Promise((resolve,reject)=>{
+    const open=indexedDB.open('dtworks-dictionaries',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('dictionaries');
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>{
+      const db=open.result;
+      const tx=db.transaction('dictionaries','readonly');
+      const req=tx.objectStore('dictionaries').getAllKeys(IDBKeyRange.bound(prefix,prefix+'\uffff'));
+      tx.oncomplete=()=>{resolve(req.result);db.close()};
+      tx.onabort=()=>{reject(tx.error);db.close()};
+    };
+  });
+  const catalog=new Map();
+  for(const name of names){
+    const id=name.slice(prefix.length);
+    if(!/^local-[a-f0-9-]{36}$/.test(id))continue;
+    try{
+      const meta=await readBookRecord(key,name);
+      if(typeof meta.title==='string'&&Object.hasOwn(typeLabels,meta.kind))catalog.set(id,meta);
+    }catch{/* Do not let a corrupt copy block other books. */}
+  }
+  return catalog;
+}
+async function commitBook(job,remove){
+  const {session,bookId:id,book}=job;
+  const meta={kind:book.kind,title:book.title,count:book.entries?.length};
+  const record=remove?null:{
+    meta:await sealBook(session,metaSlot(session,id),meta),
+    volume:await sealBook(session,bookSlot(session,id),book)
+  };
+  if(!job.current())return;
+  await writePrivateDictionary(job,record);
+  if(!job.current())return;
+  if(remove){
+    session.books.delete(id);
+    if(session.lastBook?.id===id)session.lastBook=null;
+    for(const k of Object.keys(shelf.choices))if(shelf.choices[k]===id)delete shelf.choices[k];
+  }else{
+    session.books.set(id,meta);
+    shelf.tab=book.kind;
+    const t=token($('#definition').dataset.key)||token(s.word);
+    if(t)shelf.choices[book.kind+shelfFamily(t)]=id;
+  }
+  cancelPrivateDialog();
+  refreshHALOTDictionary();
+  message(remove?'このブラウザから資料を外しました。':typeLabels[book.kind]+'に追加しました。');
+}
+async function openPrivateVolume(t,id,request){
+  const session=halotSession;
+  try{
+    const book=validateVolume(await readBookRecord(session.key,bookSlot(session,id)));
+    if(request!==shelf.request||session!==halotSession)return;
+    const index=new Map();
+    if(book.kind==='dict')book.entries.forEach((row,i)=>{
+      const key=privateTerm(row.head);
+      if(!index.has(key))index.set(key,[]);
+      index.get(key).push(i);
+    });
+    session.lastBook={id,book,index};
+    showPrivateVolume(t,id,book);
+  }catch{
+    if(request===shelf.request&&session===halotSession)$('#definition').textContent='個人資料を開けません。保存したJSONからもう一度追加してください。';
+  }
+}
+function showPrivateVolume(t,id,book){
+  const dict=book.kind==='dict',rows=book.entries;
+  const reader={private:true,t,id,rows,dict,title:book.title,query:'',at:0,matches:[],note:''};
+  shelf.reader=reader;
+  if(dict){
+    const terms=[t.head,t.form].filter(Boolean).map(privateTerm).filter(Boolean);
+    for(const term of terms){
+      reader.matches=halotSession.lastBook.index.get(term)||[];
+      if(reader.matches.length)break;
+    }
+    reader.at=reader.matches[0]??-1;
+    if(reader.at<0)reader.note='選択語と一致する見出しがありません。書き方を変えて検索するか、先頭から閲覧できます。';
+  }
+  drawPrivateVolume(reader);
+}
+function searchPrivateVolume(r,value){
+  const q=privateTerm(value);
+  if(!q)return showPrivateVolume(r.t,r.id,halotSession.lastBook.book);
+  const results=[[],[],[]];
+  r.rows.forEach((e,i)=>{
+    const title=privateTerm(e.head);
+    if(title===q||!r.dict&&/^\d+$/.test(q)&&e.head.match(/\d+/)?.[0]===q)results[0].push(i);
+    else if(title.includes(q))results[1].push(i);
+    else if(privateTerm(e.text).includes(q))results[2].push(i);
+  });
+  r.matches=results.flat();r.at=r.matches[0]??-1;r.query=value;
+  r.note=r.at<0?'一致する見出し・本文がありません。':'';
+  drawPrivateVolume(r);
+}
+function drawPrivateVolume(r){
+  const {rows,at,matches,dict}=r,row=rows[at],j=matches.indexOf(at);
+  const step=(to,label,title)=>btn('bookPage:'+to,label,'outline',title,rows[to]?'':'disabled');
+  let html='<div class="ref-tools">';
+  if(row)html+=step(at-1,'‹','前へ')+'<bdi>'+esc(row.head)+'</bdi>'+step(at+1,'›','次へ');
+  else html+=step(0,'先頭から読む','先頭から読む');
+  const label=dict?'見出し語・本文':'節番号・見出し・本文';
+  html+='<form id="volumeSearch" autocomplete="off"><input spellcheck="false" type="search" maxlength="100" aria-label="'+label+'" placeholder="'+label+'" value="'+esc(r.query)+'">'+
+    '<button type="submit" class="link" aria-label="資料内を検索">'+ic('Search',16)+'</button></form>';
+  if(matches.length>1){
+    html+=step(matches[j<=0?matches.length-1:j-1],'‹','前の一致')+(j+1)+' / '+matches.length+
+      step(matches[(j+1)%matches.length],'›','次の一致');
+  }
+  html+=btn('bookReset',dict?'選択語へ':'先頭へ','link')+'</div>';
+  if(r.note)html+='<p class="ref-note">'+esc(r.note)+'</p>';
+  if(!dict){
+    html+='<details class="private-toc"><summary>目次（'+rows.length+'節）</summary><div>';
+    for(let i=0;i<rows.length;i++)html+=btn('bookPage:'+i,esc(rows[i].head),'link');
+    html+='</div></details>';
+  }
+  if(row)html+='<div class="reference-text" dir="auto">'+linkedScripture(row.text,'',false,r.t.v==='l')+'</div>';
+  html+='<div class="ref-note">個人用 · '+esc(r.title)+(row?'　PDF '+row.page+'頁　'+(at+1)+' / '+rows.length:'')+'</div>';
+  const box=$('#definition');
+  box.innerHTML='<div class="dictionary-content reference-volume">'+html+'</div>';box.scrollTop=0;
+}
+
+// Private dictionary controls. No document, text, filename or processing telemetry
+// is sent by the converter. A session and the static worker are the only GETs.
+let conversion=null,libraryChannel=null;
+function notifyLibrary(){libraryChannel?.postMessage('changed')}
+function cancelPrivateDialog(){
+  const job=conversion;
+  if(!job)return;
+  conversion=null;
+  job.worker?.terminate();
+  clearTimeout(job.timer);
+  job.abort.abort();
+  if(dialog.classList.contains('converter')){
+    if(dialog.open)dialog.close();
+    dialog.replaceChildren();
+  }
+}
+function writePrivateDictionary(job,record){
+  return new Promise((resolve,reject)=>{
+    const open=indexedDB.open('dtworks-dictionaries',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('dictionaries');
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>{
+      const db=open.result;
+      if(!job.current()){db.close();return reject(Error())}
+      try{
+        const tx=db.transaction('dictionaries','readwrite'),store=tx.objectStore('dictionaries');
+        const abort=()=>{try{tx.abort()}catch{}};
+        job.abort.signal.addEventListener('abort',abort,{once:true});
+        if(job.personal)store.delete(personalKey);
+        else if(job.generic){
+          const head=metaSlot(job.session,job.bookId),data=bookSlot(job.session,job.bookId);
+          if(record){store.add(record.meta,head);store.add(record.volume,data)}
+          else{store.delete(head);store.delete(data)}
+        }else if(record)store.put(record,job.session.storage);
+        else store.delete(job.session.storage);
+        // Retire the old owner-only slot atomically and only after successful decryption.
+        if(!job.generic&&!job.personal&&job.session.legacy&&job.session.entries)store.delete(halotStoreKey);
+        tx.oncomplete=()=>{db.close();resolve()};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+      }catch(e){db.close();reject(e)}
+    };
+  });
+}
+function openBookImport(){
+  if(!hostedDTWorks())return;
+  if(halotSession?.converter)return openPrivateDialog(false,true);
+  modal('個人の辞書・文法書を追加',
+    '<p>辞書・文法書の追加は月額500円会員向けです</p>'+
+    href('/library','月額500円会員の入会ページへ'));
+}
+function openPrivateDialog(remove=false,generic=false,bookId=''){
+  const session=halotSession;
+  const existing=generic?session?.books?.get(bookId):null;
+  const personal=remove&&bookId==='personal-lxx';
+  if(!session?.converter||(remove&&!(personal?session.owner&&session.lxx:generic?existing:session.entries)))return;
+  const title=personal?'七十人訳の個人用辞典を外しますか？':generic?(remove?'個人資料を外しますか？':'個人の辞書・文法書を追加'):remove?'HALOTを外しますか？':session.entries?'HALOTを入れ替える':'HALOTを追加する';
+  const rights='<div class="private-info"><strong>このPCで変換します</strong><br>PDF・認識結果・JSONは送信しません。会員確認とツールの取得には通信します。</div>'+
+    '<p class="private-rights">ご自身が利用できる資料を、私的な学習など認められた範囲でお使いください。電子版の利用条件を確認し、コピー保護の解除や無許可の共有・再配布はしないでください。業務利用には別途許諾が必要な場合があります。</p>';
+  modal(title,remove?
+    (personal?'<p>このブラウザからMuraokaとLEHを外します。元のPDFや保存済みのJSONは残ります。</p>':
+    generic?'<p>このブラウザから「'+esc(existing.title)+'」だけを削除します。元のPDF・保存済みJSON・ほかの本は残ります。</p>':
+    '<p>このアカウントでこのブラウザに保存したHALOTを削除し、BDBに戻します。元のPDFや保存済みのJSONは残ります。</p>')+
+    '<div class="private-actions"><button data-local="cancel" autofocus>キャンセル</button><button data-local="remove" class="danger">'+(personal?'MuraokaとLEHを外す':generic?'この資料を外す':'HALOTを外す')+'</button></div>':
+    rights+'<div id="privateStep"></div>', 'converter');
+  const job={session,generic,personal,book:existing,bookId:generic?(bookId||'local-'+crypto.randomUUID()):'',worker:null,abort:new AbortController(),current:()=>conversion===job&&dialog.open&&session===halotSession};
+  conversion=job;
+  const opt={signal:job.abort.signal},step=$('#privateStep');
+  dialog.addEventListener('close',()=>{if(!dialog.open&&conversion===job)cancelPrivateDialog()},opt);
+  const status=document.createElement('div');
+  status.className='private-state';status.setAttribute('role','status');
+  dialog.querySelector('.modal-body').append(status);
+  const action=(name,label,cls='outline')=>'<button type="button" data-local="'+name+'" class="'+cls+'">'+label+'</button>';
+  const row=html=>'<div class="private-actions">'+html+'</div>';
+  function fail(reason){
+    if(!job.current())return;
+    job.worker?.terminate();clearTimeout(job.timer);
+    status.textContent=reason;
+    if(step)step.innerHTML=row(action('cancel','閉じる')+action('again','選び直す','solid'));
+  }
+  function select(){
+    job.edit=null;
+    if(generic)return chooseGeneral();
+    job.raw=null;job.pages=null;status.textContent='';
+    step.innerHTML='<h3>1　HALOTのファイルを選択</h3>'+
+      '<input id="localPdf" aria-label="HALOTのPDFまたはJSON" type="file" accept=".pdf,.json,application/pdf,application/json">'+
+      '<p>対応するCD-ROM版PDFは全項目を自動抽出します。画像だけのPDFはヘブライ語と英語のOCRで読み取ります。見出しの確認・修正が必要です。DTWorksのHALOT用JSONも使えます。</p>'+
+      '<details><summary>画像・別の版の読み取り設定</summary>'+
+      '<label><input id="forceOcr" type="checkbox"> すべて画像としてOCRする</label>'+
+      '<div class="private-range">PDFのページ <input id="fromPage" aria-label="開始ページ" type="number" min="1" placeholder="1"> 〜 <input id="toPage" aria-label="終了ページ" type="number" min="1" placeholder="最後"></div>'+
+      '画像のOCRには時間がかかります。まず数ページでお試しください。対応版の自動抽出では範囲指定を使いません。</details>'+
+      '<p>ほかのタブへの切り替えや最小化で作業は中止されます。'+(session.entries?'確定するまで今の辞書は残ります。':'')+'</p>'+
+      row(action('cancel','キャンセル')+action('start','読み取りを開始','solid'));
+    step.querySelector('[data-local=start]').disabled=true;
+    $('#localPdf').onchange=e=>{step.querySelector('[data-local=start]').disabled=!e.target.files.length};
+  }
+  async function start(){
+    const file=$('#localPdf').files[0],mode=generic?$('#readMode').value:$('#forceOcr').checked?'ocr':'auto';
+    if(generic){
+      job.title=$('#bookTitle').value.trim();
+      if(!job.title&&!/\.json$/i.test(file?.name)){status.textContent='書名を入力してください。';return}
+    }
+    const options=generic?{generic,languages:$('#ocrLanguage').value,columns:$('#columns').value}:{};
+    const first=Number($('#fromPage').value||1),last=Number($('#toPage').value||0);
+    if(!file||!Number.isInteger(first)||first<1||!Number.isInteger(last)||last<0||last&&last<first){
+      status.textContent='ファイルとページ範囲を確認してください。';return;
+    }
+    if(/\.json$/i.test(file.name)){
+      if(file.size>(generic?96:48)*1024*1024)return fail('JSONの容量が上限を超えました。');
+      const raw=await file.text();
+      if(!job.current())return;
+      const parsed=JSON.parse(raw);
+      if(generic){
+        if(parsed.format==='dtworks-halot-v1')return fail('専用のHALOT用JSONは辞書欄の「HALOT」または「入替」から追加してください。');
+        if(job.title)parsed.title=job.title;
+        previewBook(parsed);
+      }else preview(parsed.entries,raw);
+      return;
+    }
+    if(!/\.pdf$/i.test(file.name))return fail('PDFまたはDTWorks用JSONを選択してください。');
+    step.innerHTML='<h3>資料の読み取り</h3><progress aria-label="変換の進み具合"></progress>'+row(action('cancel','変換を中止'));
+    status.textContent='変換ツールを準備しています…';
+    const worker=job.worker=new Worker('/api/dtworks/halot-worker',{type:'module',credentials:'same-origin'});
+    job.timer=setTimeout(()=>fail('変換ツールの準備がタイムアウトしました。'),90000);
+    worker.onerror=()=>fail('変換ツールを起動できません。ログイン状態とブラウザを確認してください。');
+    worker.onmessage=({data:d})=>{
+      if(!job.current()||worker!==job.worker)return;
+      if(d.ready){
+        clearTimeout(job.timer);
+        status.textContent='PDFの形式を確認しています…';
+        worker.postMessage({file,mode,first,last,...options});return;
+      }
+      if(d.progress!=null){
+        const meter=step.querySelector('progress');
+        meter.max=d.total;meter.value=d.progress;
+        status.textContent=(d.ocr?'画像をOCR中':'文字を抽出中')+'　PDF '+d.page+'ページ　（'+d.progress+' / '+d.total+'）';return;
+      }
+      if(!d.error&&!Array.isArray(d.pages)&&!Array.isArray(d.entries))return;
+      worker.terminate();job.worker=null;
+      if(d.error)return fail(d.error);
+      try{
+        if(generic){
+          if(d.pages)review(d.pages,d.scans);
+          else previewBook({format:volumeFormat,kind:'dict',title:job.title,entries:d.entries.map(e=>({head:e.head,text:e.text,page:Number(e.reference.split(' ').at(-1))}))});
+        }else if(d.pages)correct(d.pages,d.scans);
+        else preview(d.entries);
+      }catch{fail('辞書の検証に失敗しました。保存していません。')}
+    };
+  }
+  function chooseGeneral(){
+    job.raw=null;job.book=null;job.pages=null;job.report=null;status.textContent='';
+    step.innerHTML='<h3>1　辞書・文法書を選択</h3>'+
+      '<input id="localPdf" type="file" aria-label="辞書・文法書のPDFまたはJSON" accept=".pdf,.json,application/pdf,application/json">'+
+      '<label class="book-title">書名<input id="bookTitle" autocomplete="off" spellcheck="false" type="text" maxlength="100" placeholder="リストに表示する書名"></label>'+
+      '<div id="pdfOptions"><div class="book-fields">'+
+      '<label>読み取り<select id="readMode"><option value="auto">自動（画像はOCR）</option><option value="ocr">すべてOCR</option><option value="text">文字層のみ</option></select></label>'+
+      '<label>OCRの言語<select id="ocrLanguage">'+
+      [['heb+eng','ヘブライ語＋英語'],['grc+eng','古典ギリシャ語＋英語'],['jpn+eng','日本語＋英語'],['heb+jpn+eng','ヘブライ語＋日本語＋英語'],['grc+jpn+eng','古典ギリシャ語＋日本語＋英語'],['eng','英語'],['deu+eng','ドイツ語＋英語'],['fra+eng','フランス語＋英語'],['heb+deu','ヘブライ語＋ドイツ語'],['grc+deu','古典ギリシャ語＋ドイツ語']].map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select></label>'+
+      '<label>段組み<select id="columns"><option value="auto">自動</option><option value="single">一段</option><option value="ltr">二段・左から</option><option value="rtl">二段・右から</option></select></label></div>'+
+      '<div class="private-range">PDFのページ <input id="fromPage" aria-label="開始ページ" type="number" min="1" placeholder="1"> 〜 <input id="toPage" aria-label="終了ページ" type="number" min="1" placeholder="最後"></div>'+
+      '<p>初回は本文の数ページでお試しください。目次や序文を除くと判定しやすくなります。読めない文字が多いときは「すべてOCR」をお試しください。</p></div>'+
+      '<p>タブの切り替え・最小化で中止します。今ある資料は残ります。</p>'+
+      row(action('cancel','キャンセル')+action('start','読み取って判定','solid'));
+    const input=$('#localPdf'),begin=step.querySelector('[data-local=start]');
+    begin.disabled=true;
+    input.onchange=()=>{
+      const f=input.files[0];begin.disabled=!f;
+      if(!f)return;
+      const json=/\.json$/i.test(f.name);
+      $('#bookTitle').value=json?'':f.name.replace(/\.pdf$/i,'').slice(0,100);
+      $('#bookTitle').placeholder=json?'JSONに記録された書名を使用':'リストに表示する書名';
+      $('#pdfOptions').hidden=json;
+    };
+  }
+  function review(pages,scans){
+    job.pages=pages;job.scans=scans;job.report=inspectVolume(pages);
+    const r=job.report;
+    if(!r.lines.length)return fail('文字が読み取れませんでした。OCR言語とページ範囲を変えてお試しください。');
+    const heading=r.kind?typeLabels[r.kind]+'の候補':'判定保留　自動では追加しません';
+    const stats='見出し語候補 '+r.dict+'　節見出し '+r.sections+'　文法用語 '+r.terms+'種類';
+    step.innerHTML='<h3>2　種類と項目の区切りを確認</h3>'+
+      '<div class="book-evidence '+(r.kind?'':'uncertain')+'"><strong>'+heading+'</strong><br>'+esc(r.reason)+'<br>'+stats+
+      '<br>全'+pages.length+'ページ中 OCR '+scans+'ページ'+(r.empty?' · 空白または認識できないページ '+r.empty:'')+'</div>'+
+      '<p>判定は目安です。一般書や目次だけの資料は対象外です。'+(!r.kind?'辞書・文法書であることを確認できる場合のみ、種類を選び、区切りを指定してください。':'')+'</p>'+
+      '<div class="book-fields"><label>種類<select id="bookKind"><option value="">選択してください</option><option value="dict">辞書</option><option value="grammar">文法書</option></select></label>'+
+      '<label>区切り方<select id="bookStyle"><option value="auto">見出しを推定</option><option value="all">単独行の単語も含む</option><option value="manual">手動で指定</option></select></label></div>'+
+      '<p>「# 」に続けて見出しを書き、次の行から本文を置きます。@page はPDFのページです。最初の見出しより前は除外します。'+
+      '種類や区切り方を変えると、元の読み取り結果からやり直します。</p>'+
+      '<textarea id="bookText" aria-label="見出しと本文を修正" spellcheck="false"></textarea>'+
+      row(action('again','ファイル選択へ')+action('bookCheck','項目を確認','solid'));
+    const kind=$('#bookKind'),style=$('#bookStyle'),area=$('#bookText');
+    kind.value=r.kind;style.value=r.kind?'auto':'manual';
+    function apply(){
+      style.disabled=!kind.value;
+      style.querySelector('[value=all]').disabled=kind.value!=='dict';
+      if(kind.value!=='dict'&&style.value==='all')style.value='auto';
+      area.value=proposeEntries(r,kind.value,style.value);
+      area.readOnly=!kind.value;
+      step.querySelector('[data-local=bookCheck]').disabled=!kind.value;
+      status.textContent='';
+    }
+    kind.onchange=style.onchange=apply;apply();
+  }
+  function confirmBook(){
+    const kind=$('#bookKind').value;
+    if(!kind)return;
+    const {entries,skipped}=parseMarkedVolume($('#bookText').value);
+    if(!entries.length){
+      status.textContent='区切りがありません。資料の種類を確認し、見出しの行頭に半角の # と空白を入れてください。';return;
+    }
+    const bad=entries.find(e=>!privateTerm(e.head)||e.head.length>160||!e.text);
+    if(bad){
+      status.textContent='PDF '+bad.page+'頁の「'+bad.head.slice(0,45)+'」を確認してください。見出しは160字以内で、各項目に本文が必要です。不要な # は外してください。';return;
+    }
+    if(!job.report.kind&&entries.length<2){
+      status.textContent='判定保留の資料は少なくとも2項目の見出しと説明を確認してください。一般書は対象外です。';return;
+    }
+    const candidate={format:volumeFormat,kind,title:job.title,entries};
+    try{validateVolume(candidate)}catch{status.textContent='ページ番号は1以上の整数、項目数は25万件以内で指定してください。';return}
+    const edit=document.createDocumentFragment();
+    edit.append(...step.childNodes);job.edit=edit;
+    previewBook(candidate,skipped);
+  }
+  function previewBook(book,skipped=0){
+    validateVolume(book);
+    job.book=book;
+    job.raw=JSON.stringify(book);
+    if(new Blob([job.raw]).size>96*1024*1024)return fail('96 MBを超えます。ページ範囲を指定して分けて取り込んでください。');
+    const count=book.entries.length;
+    const reviewNeeded=!job.report?.kind||job.report.kind!==book.kind||job.scans>0;
+    step.innerHTML='<h3>3　'+esc(book.title)+'</h3><strong class="private-count">'+count.toLocaleString()+' 項目</strong>'+
+      typeLabels[book.kind]+'に追加'+
+      (skipped?'<p class="private-alert">先頭の見出しより前の '+skipped+' 行は取り込みません。</p>':'')+
+      '<div class="private-preview"><label>項目 <input id="entryNumber" type="number" min="1" max="'+count+'" value="1"></label>'+
+      '<small id="bookPage"></small><bdi dir="auto"></bdi><div dir="auto"></div></div>'+
+      '<p>原本と照合してください。このブラウザに暗号化して保存します。サイトデータを消すと資料も消えます。書き出すJSONは平文です。</p>'+
+      '<label class="book-check"><input id="approveBook" type="checkbox"> '+(reviewNeeded?'種類と区切りを確認し、':'')+'辞書または文法書の項目として使えることを確認しました</label>'+
+      row((job.edit?action('editBook','修正に戻る'):action('again','選び直す'))+action('download','JSONを保存')+action('install',typeLabels[book.kind]+'に追加','solid'));
+    const approval=$('#approveBook');
+    function toggle(){for(const op of ['download','install'])step.querySelector('[data-local='+op+']').disabled=!approval.checked}
+    approval.onchange=toggle;toggle();
+    function show(){
+      const e=book.entries[$('#entryNumber').valueAsNumber-1];
+      $('#bookPage').textContent=e?'　PDF '+e.page+'頁　':'';
+      $('.private-preview bdi').textContent=e?.head||'';
+      $('.private-preview div').textContent=e?.text||'';
+    }
+    $('#entryNumber').oninput=show;show();status.textContent='';
+  }
+
+  function correct(pages,scans){
+    job.pages=pages;job.scans=scans;status.textContent='';
+    step.innerHTML='<h3>見出しと本文を確認　'+pages.length+'ページ中 '+scans+'ページをOCR</h3>'+
+      '<p>認識結果には誤りがあります。見出しの行を「# אב」のように書き、その下に説明を置きます。アラム語は「# arc אב」です。次の見出しまでが1項目です。</p>'+
+      '<textarea id="ocrText" aria-label="読み取った文字の修正" spellcheck="false"></textarea>'+
+      row(action('cancel','中止')+action('check','項目を確認','solid'));
+    $('#ocrText').value=pages.map(p=>'@page '+p.page+'\n'+p.text.replace(/^[\s\d.]*([א-ת\u0591-\u05c7]{1,30})[ \t]*$/gm,'# $1')).join('\n');
+    job.corrected=$('#ocrText').value;
+  }
+  function readCorrections(){
+    job.corrected=$('#ocrText').value;
+    const entries=[];let page=1,row,orphan=false;
+    for(const line of job.corrected.split('\n')){
+      const marker=line.match(/^@page (\d+)$/);
+      if(marker){page=Number(marker[1]);continue}
+      const m=line.match(/^#\s+(?:(arc|he)\s+)?(.+)$/);
+      if(m){row={lang:m[1]||'he',head:m[2].trim(),reference:'OCR · PDF p. '+page,text:''};entries.push(row)}
+      else if(row)row.text+=(row.text?'\n':'')+line;
+      else if(line.trim())orphan=true;
+    }
+    if(orphan||!entries.length||entries.some(e=>!/[א-ת]/.test(e.head)||!e.text.trim())){
+      status.textContent='各項目の先頭に # と空白、ヘブライ文字の見出しを置き、次の行に本文を入力してください。最初の見出しより前の余分な行は削除します。';return;
+    }
+    preview(entries);
+  }
+  function preview(entries,raw){
+    const json=raw||JSON.stringify({format:'dtworks-halot-v1',entries});
+    if(new Blob([json]).size>48*1024*1024)return fail('変換結果が48 MBを超えます。ページ範囲を狭めてください。');
+    parseHALOT(json);
+    job.raw=json;status.textContent='';
+    const arc=entries.filter(e=>e.lang==='arc').length;
+    step.innerHTML='<h3>3　JSONを確認して辞書に追加</h3>'+
+      '<div class="private-count">'+entries.length.toLocaleString()+' 項目</div>ヘブライ語 '+(entries.length-arc).toLocaleString()+'　アラム語 '+arc.toLocaleString()+
+      '<div class="private-preview"><label>項目の確認　<input id="entryNumber" type="number" min="1" max="'+entries.length+'" value="1"></label><bdi dir="rtl"></bdi><div dir="auto"></div></div>'+
+      '<p>このブラウザにアカウント別に暗号化して保存します。ブラウザのデータを消すと辞書も消えます。別途保存するJSONは暗号化されません。</p>'+
+      (session.entries?'<p class="private-alert">現在のHALOT全体を上記の項目で置き換えます。元のPDFは残ります。</p>':'')+
+      row((job.pages?action('revise','修正に戻る'):action('again','選び直す'))+action('download','JSONを保存')+action('install',session.entries?'入れ替えを確定':'辞書に追加','solid'));
+    function show(){
+      const item=entries[$('#entryNumber').valueAsNumber-1];
+      $('.private-preview bdi').textContent=item?.head||'';
+      $('.private-preview div').textContent=item?item.text.slice(0,500):'';
+    }
+    $('#entryNumber').oninput=show;show();
+  }
+  async function save(){
+    if(job.busy||(!remove&&!job.raw))return;
+    job.busy=true;
+    status.textContent='会員資格を確認しています…';
+    try{
+      // Never send the input or the output, even to confirm a write.
+      const res=await fetch('/api/dtworks/halot-session',{cache:'no-store',signal:job.abort.signal});
+      const auth=res.ok?await res.json():null;
+      if(!job.current())return;
+      if(auth?.key!==session.grant||!auth.converter||personal&&!auth.owner||halotStoreKey+':'+auth.slot!==session.storage){
+        lockHALOT();message('会員資格を確認できません。変更は保存されませんでした。');return;
+      }
+      if(personal){
+        await writePrivateDictionary(job,null);
+        if(!job.current())return;
+        session.lxx=null;
+        if(['mur','leh'].includes(shelf.choices.dictlxx))delete shelf.choices.dictlxx;
+        cancelPrivateDialog();refreshHALOTDictionary();notifyLibrary();
+        message('このブラウザからMuraokaとLEHを外しました。');
+        return;
+      }
+      if(generic){
+        await commitBook(job,remove);
+        if(!job.current())notifyLibrary();
+        return;
+      }
+      let entries=null,record=null;
+      if(!remove){
+        entries=parseHALOT(job.raw);
+        const iv=crypto.getRandomValues(new Uint8Array(12));
+        const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},session.key,new TextEncoder().encode(job.raw));
+        record={iv,ciphertext};
+      }
+      if(!job.current())return;
+      await writePrivateDictionary(job,record);
+      if(!job.current())return;
+      session.entries=entries;session.legacy=false;
+      preferHALOT=!remove;
+      delete shelf.choices.dictheb;delete shelf.choices.dictarc;
+      cancelPrivateDialog();refreshHALOTDictionary();
+      message(remove?'HALOTを外してBDBに戻しました。':'HALOTをこのブラウザに追加しました。');
+      notifyLibrary();
+    }catch{
+      if(job.current())status.textContent='変更を保存できません。通信とブラウザの空き容量を確認してください。';
+    }finally{job.busy=false}
+  }
+  dialog.addEventListener('click',async event=>{
+    const op=event.target.closest('[data-local]')?.dataset.local;
+    if(!job.current()||!op)return;
+    if(op==='cancel')return cancelPrivateDialog();
+    if(job.busy)return;
+    try{
+      if(op==='again')select();
+      if(op==='start')await start();
+      if(op==='bookCheck')confirmBook();
+      if(op==='editBook'){step.replaceChildren(job.edit);job.edit=null;job.raw=null;job.book=null;status.textContent=''}
+      if(op==='check')readCorrections();
+      if(op==='revise'){const text=job.corrected;correct(job.pages,job.scans);$('#ocrText').value=text}
+      if(generic&&['download','install'].includes(op)&&!$('#approveBook')?.checked)return;
+      if(op==='download'){
+        const a=document.createElement('a');a.download=generic?'DTWorks-'+job.book.title.replace(/[\\/:*?"<>|]/g,'_')+'.json':'DTWorks-HALOT.json';
+        a.href=URL.createObjectURL(new Blob([job.raw],{type:'application/json'}));a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      }
+      if(op==='install'||op==='remove')await save();
+    }catch{fail('PDFまたはDTWorks用JSONの形式を確認してください。変更は保存していません。')}
+  },opt);
+  if(!remove)select();
+}
+
+// Public volumes are fetched independently. Personal dictionaries only exist in the verified session.
 const shelf={tab:'dict',choices:{},request:0,reader:null,back:null,jumping:false};
 const shelfTabs={dict:'辞書',grammar:'文法',examples:'用例'};
 const loadedVolumes=new Map();
@@ -2762,11 +3435,14 @@ function volumeMenu(t,tab=shelf.tab){
   else if(tab==='grammar')ids=({
     heb:['03','20','21'],arc:['04','22','23'],sp:['03','20','21'],targ:['07','23'],lxx:['05','06','12'],nt:['08','16','17']
   })[family];
-  else if(t.v==='h')ids=[...(halotSession?['halot']:[]),'bdb','18','19',...(family==='arc'?['04']:[])];
-  else if(family==='lxx')ids=[...(halotSession?['mur','leh']:[]),'11','09','01','bdag'];
+  else if(t.v==='h')ids=[...(halotSession?.entries?['halot']:[]),'bdb','18','19',...(family==='arc'?['04']:[])];
+  else if(family==='lxx')ids=[...(halotSession?.owner?['mur','leh']:[]),'11','09','01','bdag'];
   else if(family==='nt')ids=['01','bdag','13','14','15','11'];
   else ids=family==='sp'?['source']:['02','24','25','source'];
   const names={bdb:'BDB',halot:'HALOT',bdag:'BDAG',mur:'Muraoka',leh:'LEH',source:family==='sp'?'CACCHT 語彙':'資料の語釈'};
+  if(halotSession?.books)for(const [id,book] of halotSession.books){
+    if(book.kind===tab){ids.push(id);names[id]=book.title+' · 個人'}
+  }
   const choices=asChoices(ids,id=>names[id]||referenceCatalog[id].name);
   let choice=shelf.choices[key];
   if(!ids.includes(choice)){
@@ -2800,20 +3476,33 @@ function paintDict(t=token(s.word),force=false){
   if(!hasHR&&shelf.tab==='examples')shelf.tab='dict';
   const header=$('#dictHead'),box=$('#definition'),tab=shelf.tab;
   const {choice,choices,ids}=t?volumeMenu(t):{choice:'',choices:{},ids:[]};
-  const stamp=[tab,choice,...ids,s.pin,hasHR].join('-');
+  const manage=tab==='dict'&&t?.v==='h'&&halotSession?.converter;
+  const canAdd=hostedDTWorks()&&tab!=='examples';
+  const privateChoice=halotSession?.books?.get(choice);
+  const personalChoice=halotSession?.owner&&halotSession.lxx&&['mur','leh'].includes(choice);
+  const stamp=[tab,choice,...ids,s.pin,hasHR,!!manage,!!personalChoice,canAdd].join('-');
   if(stamp!==header.dataset.stamp){
     header.dataset.stamp=stamp;
     const tabs=Object.entries(shelfTabs).filter(([id])=>id!=='examples'||hasHR).map(([id,label])=>btn('shelf:'+id,label,tab===id?'on':'','','aria-pressed="'+(tab===id)+'"')).join('');
     const select=choice&&tab!=='examples'?pick('dict',shelfTabs[tab]+'を選択',choices,choice,'outline'):'';
     header.innerHTML='<div class="segment" role="group" aria-label="参照資料">'+tabs+'</div>'+
-      '<h2 id="dictTitle"><span class="reference-label">'+shelfTabs[tab]+'</span><bdi id="dictForm"></bdi></h2>'+
-      '<div class="controls">'+select+iconBtn('pin',s.pin?'PinOff':'Pin',s.pin?'固定を解除':'辞書を固定',s.pin?'pressed':'',17,'aria-pressed="'+!!s.pin+'"')+'</div>';
+      '<h2 id="dictTitle"><span class="reference-label">'+shelfTabs[tab]+'</span><bdi id="dictForm"></bdi><span id="dictQuick"></span></h2>'+
+      '<div class="controls">'+select+
+      ((privateChoice||personalChoice||manage&&choice==='halot')?btn(privateChoice?'removeBook:'+choice:personalChoice?'removePersonal':'removeHALOT','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>','icon remove-book',(privateChoice?.title||(personalChoice?'MuraokaとLEH':'HALOT'))+'をこのブラウザから外す'):'')+
+      (canAdd?btn('importBook','＋ 追加','outline add-book','辞書・文法書のPDFやJSONを追加'):'')+
+      (manage&&(!halotSession.entries||choice==='halot')?btn('importHALOT',halotSession.entries?'入替':'HALOT','outline add-book',halotSession.entries?'HALOTを入れ替える':'HALOTを追加する'):'')+iconBtn('pin',s.pin?'PinOff':'Pin',s.pin?'固定を解除':'辞書を固定',s.pin?'pressed':'',17,'aria-pressed="'+!!s.pin+'"')+'</div>';
     const node=header.querySelector('select');
     if(node)for(const id of ids)node.append(node.querySelector('option[value="'+id+'"]'));
     if(node)node.value=choice;
   }
   const form=$('#dictForm');
   form.textContent=t?.form||'';form.lang=t?.lang||'';form.dir=t&&greek(t.v)?'ltr':'rtl';
+  const quick=$('#dictQuick');
+  if(t){
+    const {english,japanese}=wordGloss(t);
+    const gloss=[japanese&&`<bdi lang="ja">${esc(japanese)}</bdi>`,english&&`<bdi lang="en">${esc(english)}</bdi>`].filter(Boolean).join(' / ');
+    quick.innerHTML=`<span class="dict-quick-gloss" aria-label="DT簡易辞書">${gloss||'語義未収録'}</span><span class="dict-quick-grammar">${wordGrammar(t,true)}</span>`;
+  }else quick.replaceChildren();
   const key=t?.key||'',signature=[tab,choice,key].join('/');
   if(!force&&box.dataset.content===signature)return;
   box.dataset.content=signature;
@@ -2824,6 +3513,12 @@ function paintDict(t=token(s.word),force=false){
     box.innerHTML='<div class="dictionary-content">'+html+'</div>';box.scrollTop=0;
   }
   if(!t)return put('<div class="empty">聖書本文の原語を選んでください。</div>');
+  if(privateChoice){
+    const cache=halotSession.lastBook;
+    if(cache?.id===choice)return showPrivateVolume(t,choice,cache.book);
+    put('個人資料を開いています…');
+    return openPrivateVolume(t,choice,request);
+  }
   if(choice==='halot')return put(halotDefinition(t));
   if(choice==='bdb')return put(bdbDefinition(t));
   if(choice==='bdag')return put(bdagDefinition(t));
@@ -2979,6 +3674,7 @@ function searchVolume(raw){
   const r=shelf.reader;
   if(!r)return;
   const q=raw.trim();
+  if(r.private)return searchPrivateVolume(r,q);
   if(!q)return openVolume(r.t,r.id,r.rows);
   let hits=[];
   if(r.entry)hits=headwordMatches(r.rows,[q]);
@@ -3006,6 +3702,7 @@ function volumeSource(id,row){
 function drawVolume(){
   const r=shelf.reader;
   if(!r)return;
+  if(r.private)return drawPrivateVolume(r);
   const {rows,at,id,matches,entry,note,query}=r,row=rows[at],gkc=id==='03',j=matches.indexOf(at);
   const label=entry?'見出し語':gkc?'節番号・本文':'語句・頁・画像番号（n26）';
   const step=(d,c)=>btn('bookPage:'+(at+d),c,'outline',d<0?'前へ':'次へ',!rows[at+d]?'disabled':'');
@@ -3464,6 +4161,39 @@ function classicDirectory(control){
   };
 }
 
+function spokenWords(sound,box){
+  let ref='',marks=[],active=[],frame=0;
+  function draw(){
+    const time=sound.currentTime*1000;
+    const mark=sound.readyState&&!sound.ended?marks.findLast(entry=>entry[0]<=time):null;
+    const next=mark?.slice(1).map(i=>box.querySelector('[data-word="'+wordKey('h',ref,i)+'"]')).filter(Boolean)||[];
+    for(const word of active)if(!next.includes(word))word.classList.remove('spoken-word');
+    for(const word of next)if(!active.includes(word))word.classList.add('spoken-word');
+    active=next;
+  }
+  function tick(){
+    frame=0;
+    draw();
+    if(marks.length&&!sound.paused&&!sound.ended)frame=requestAnimationFrame(tick);
+  }
+  function refresh(){
+    cancelAnimationFrame(frame);
+    tick();
+  }
+  for(const event of ['play','pause','seeking','seeked','loadedmetadata','emptied','ended'])
+    sound.addEventListener(event,refresh);
+  return {
+    refresh,
+    track(nextRef,nextMarks){
+      for(const word of active)word.classList.remove('spoken-word');
+      active=[];
+      ref=nextRef;
+      marks=nextMarks||[];
+      refresh();
+    }
+  };
+}
+
 function renderArchive(episode,ref,control){
   const renderBlocks=blocks=>blocks.map(({kind,spans,children})=>{
     const content=spans.map(([txt,url])=>/^https?:\/\//i.test(url)?href(url,txt):esc(txt)).join('');
@@ -3542,14 +4272,17 @@ function startStudy(){
     }catch{indexFailed=true}
     last='';paint();
   }
-  async function loadEpisode(seq){
-    const state={status:0,controller:new AbortController()};
-    cache.set(seq,state);
+  async function fetchEpisode(seq,state){
     try{
       const res=await fetch('/api/dtworks/study?sequence='+seq,{cache:'no-store',signal:state.controller.signal});
       if(res.ok)state.episode=await res.json();
       state.status=res.status;
     }catch{state.status=503}
+  }
+  async function loadEpisode(seq){
+    const state={status:0,controller:new AbortController()};
+    cache.set(seq,state);
+    await fetchEpisode(seq,state);
     if(cache.get(seq)!==state)return;
     if(sequenceOf(current)===seq&&!classics)last='';
     paint();
@@ -3662,13 +4395,13 @@ function startStudy(){
   // One player is shared by the single and parallel readers. Rebuilding a row
   // never creates a second track or loses the current position.
   const sound=new Audio(),player=document.createElement('div');
-  let track='',continuous=false,advancing=false;
+  let track='',continuous=false,advancing=false,nextLoad=null;
   sound.preload='none';
   player.id='sound66';
   player.innerHTML=control('play','▶','play66')+`<span class="time66"></span>
     <input type="range" aria-label="朗読位置" min="0" max="1" step="0.05" value="0">
     <select aria-label="再生速度">${[.65,.8,1,1.2,1.5].map(x=>'<option value="'+x+'" '+(x===1?'selected':'')+'>'+x+'×</option>').join('')}</select>
-    `+control('continuous','連続','continuous66','aria-pressed="false" title="この位置からアリヤーの最後まで連続再生"');
+    `+control('continuous','連続','continuous66','aria-pressed="false" title="次の節へ進みながら連続再生"');
   const sequence=player.querySelector('.continuous66');
   const rate=player.querySelector('select'),slider=player.querySelector('input');
   const play=player.querySelector('button');
@@ -3683,9 +4416,13 @@ function startStudy(){
     play.innerHTML=(sound.paused?'▶':'Ⅱ')+' <span>朗読</span>';
   }
   function setContinuous(on){
+    if(!on&&nextLoad){
+      nextLoad.controller.abort();
+      nextLoad=null;
+    }
     continuous=on;
     sequence.setAttribute('aria-pressed',String(on));
-    sequence.title=on?'この節の終わりで停止':'この位置からアリヤーの最後まで連続再生';
+    sequence.title=on?'この節の終わりで停止':'次の節へ進みながら連続再生';
   }
   function start(){
     sound.play().catch(err=>{
@@ -3721,18 +4458,25 @@ function startStudy(){
   for(const name of ['loadedmetadata','timeupdate','play','pause','ended'])sound.addEventListener(name,progress);
   slider.oninput=()=>{sound.currentTime=Number(slider.value)};
   rate.onchange=()=>{sound.playbackRate=Number(rate.value)};
-  sound.onended=()=>{
+  sound.onended=async()=>{
     if(!continuous||!player.isConnected||!sound.ended)return;
-    const sequence=entryFor(track)?.refs||[];
-    const next=sequence[sequence.indexOf(track)+1];
-    if(!next||!audioAt(next)){setContinuous(false);return}
-    const patch=readingPatch(next,'h');
-    if(s.pin){patch.word=s.word;patch.pin=1}
-    if(narrow())patch.pane=s.pane;
+    const next=adjacentRef(track,1);
+    if(!next||!sequenceOf(next)){setContinuous(false);return}
+    const nextSequence=sequenceOf(next);
+    if(!cache.has(nextSequence)){
+      const from=track;
+      const state={status:0,controller:new AbortController()};
+      nextLoad=state;
+      await fetchEpisode(nextSequence,state);
+      if(nextLoad!==state)return;
+      nextLoad=null;
+      if(track!==from||!sound.ended||!continuous)return;
+      cache.set(nextSequence,state);
+    }
+    if(!audioAt(next)){setContinuous(false);return}
     advancing=true;
-    try{showReading(patch)}finally{advancing=false}
+    try{showSpokenVerse(next,player)}finally{advancing=false}
     if(track!==next||!player.isConnected){setContinuous(false);return}
-    if(s.mode==='parallel')bringIntoView(player,box);
     start();
   };
   document.addEventListener('click',e=>{
@@ -3954,7 +4698,7 @@ function wordMenu(node,x,y,context=false){
   const note=contextNote(t);
   const extra=context?`<hr>${btn('copyWord',ic('Copy',16)+'語形をコピー','menu-line')}${btn('wordLink',ic('Link2',16)+'この語のリンクをコピー','menu-line')}`:'';
   const name=dictionaryName(t);
-  const dictionary=name&&narrow()?btn('pane:dict',ic('BookA',16)+name+'を開く','menu-line'):'';
+  const dictionary=name&&narrow()?btn('pane:dict',ic('BookA',16)+esc(name)+'を開く','menu-line'):'';
   pop(wordSummary(t)+(note?`<details class="word-menu-detail"><summary>解析の詳細</summary>${note}</details>`:'')+
     '<hr>'+dictionary+(lemmaAvailable(t)?row('lemma',speculative(t.source)?'レーマ検索（候補）':'レーマ検索',t.head):'')+
     row('form','フォーム検索',t.form)+extra,$('#reading .chosen')||node,'context word-popup',x,y);
@@ -3993,18 +4737,25 @@ function readingPatch(ref,forced='',index=0){
   const word=firstWord(v,ref,index);
   return {ref,list,wlcList,single,word:s.pin&&!forced?s.word:word,pin:forced?0:s.pin,pane:'reader'};
 }
-function showReading(patch,jumpToEdition=false){
+function showReading(patch,jumpToEdition=false,followWord=true){
   update({...patch,readAt:''});
   const box=$('#reading'),target=box.querySelector('.chosen');
   if(s.mode==='single'){
     const offset=box.querySelector('.sticky')?.offsetHeight||0;
     bringIntoView(box.querySelector('.line.active'),box,offset,true);
-    if(target)bringIntoView(target,box,offset);
+    if(target&&followWord)bringIntoView(target,box,offset);
   }else if(jumpToEdition){
     bringIntoView(target||box.querySelector('[data-edition="'+s.src+'"]'),box);
   }else box.scrollTop=0;
   pendingScroll.add(box);
   commitScroll();
+}
+function showSpokenVerse(ref,player){
+  const patch=readingPatch(ref,'h');
+  if(s.pin){patch.word=s.word;patch.pin=1}
+  patch.pane=s.pane;
+  showReading(patch,false,false);
+  if(s.mode==='parallel')bringIntoView(player,$('#reading'));
 }
 function go(ref){
   if(!refOrder.has(ref))return;
@@ -4142,7 +4893,7 @@ document.addEventListener('click',e=>{
     case 'hrWord':followHR(a);break;
     case 'readCitation':visitCitation(a);break;
     case 'returnReading':returnFromCitation();break;
-    case 'importPersonal':if(halotSession)$('#personalLexicons').click();break;
+    case 'importPersonal':if(halotSession?.owner)$('#personalLexicons').click();break;
     case 'prev':case 'next':go(adjacentRef(s.ref,action==='next'?1:-1));break;
     case 'goto':go(a);break;
     case 'joinedLemma':{
@@ -4202,7 +4953,11 @@ document.addEventListener('click',e=>{
     case 'help':help();break;
     case 'sources':modal('収録範囲と出典',creditsHTML(),'sources-modal');break;
     case 'importBDAG':$('#bdagFile').click();break;
-    case 'importHALOT':if(halotSession)$('#halotFile').click();break;
+    case 'importHALOT':openPrivateDialog();break;
+    case 'importBook':openBookImport();break;
+    case 'removeBook':openPrivateDialog(true,true,a);break;
+    case 'removePersonal':openPrivateDialog(true,false,'personal-lxx');break;
+    case 'removeHALOT':openPrivateDialog(true);break;
     case 'close':dismiss();break;
     case 'copyWord':dismiss();copy(token(s.word).form,'語形');break;
     case 'wordLink':dismiss();copy(location.href,'この語のURL');break;
@@ -4233,7 +4988,6 @@ document.addEventListener('submit',e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='bdagFile'){importBDAG(el);return}
-  if(el.id==='halotFile'){importHALOT(el);return}
   if(el.id==='personalLexicons'){importPersonalLexicons(el);return}
   const val=el.value;
   const current=$('#query input')?.value||'';
