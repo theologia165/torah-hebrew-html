@@ -1761,10 +1761,10 @@ function dictionaryName(t){
   return t&&greek(t.v)?'BDAG':'';
 }
 const bdbScan='https://archive.org/details/bdbbrowndriverbriggshebrewandenglishlexiconoldtestament';
-function bdbDefinition(t){
+function bdbDefinition(t,missing='BDBに対応する項目が見つかりません。'){
   const data=window.DT_BDB;
   const item=data&&Object.hasOwn(data.lookup,t.id)?data.entries[data.lookup[t.id]]:null;
-  if(!item)return 'BDBに対応する項目が見つかりません。';
+  if(!item)return missing;
   const [head,page,body,coverage]=item;
   const source=page?href(`${bdbScan}/page/${page}/mode/2up`,`BDB, p. ${page}`):href(bdbScan,'BDB 原本');
   const note=coverage===0?'OSHB 抄録':coverage===2?'電子版の本文は一部欠落':'';
@@ -2129,18 +2129,27 @@ function parseHALOT(source){
 }
 
 function halotDefinition(t){
-  const change=btn('importHALOT',halotSession.entries?'HALOT辞書データを入れ替える':'HALOT辞書データを読み込む','outline');
-  if(!halotSession.entries)return change+'<p class="dictionary-note">DTWorks-HALOT.jsonを選ぶと、このブラウザーに暗号化して保存します。</p>';
+  if(!halotSession.entries)return btn('importHALOT','HALOT辞書データを読み込む','outline')+
+    '<p class="dictionary-note">DTWorks-HALOT.jsonを選ぶと、このブラウザーに暗号化して保存します。</p>';
   const matches=t.id?halotSession.entries.get(halotLookupKey(t.lang,t.head)):null;
-  const entries=matches?.map(({head,reference,text})=>
+  if(!matches?.length){
+    const fallback=bdbDefinition(t,'');
+    return `<p class="dictionary-note">HALOTに対応する項目が見つかりません。${fallback?'BDBの項目を表示しています。':''}</p>${fallback}`;
+  }
+  return `<div class="bdag-entries">${matches.map(({head,reference,text})=>
     `<section class="bdag-entry"><header><bdi lang="${t.lang}" dir="rtl">${esc(head)}</bdi><small lang="en">HALOT${reference?', '+esc(reference):''}</small></header><div lang="en" class="bdag-text">${esc(text)}</div></section>`
-  ).join('')||'<p>HALOTに対応する項目が見つかりません。</p>';
-  return `<div class="bdag-entries">${entries}<div>${change}</div></div>`;
+  ).join('')}</div>`;
+}
+
+function paintHALOTSettings(){
+  const settings=$('#halotSettings');
+  if(settings)settings.innerHTML=halotSession?.entries?btn('importHALOT','HALOT辞書データを入れ替える','outline'):'';
 }
 
 function refreshHALOTDictionary(){
   const t=token($('#definition').dataset.key);
   if(t?.v==='h')paintDict(t);
+  paintHALOTSettings();
 }
 
 function lockHALOT(){
@@ -2669,6 +2678,7 @@ function help(){
     <h3>新約の本文と写本</h3><p>「新約・写本」で版や写本を選びます。P52 のような番号で検索でき、「開く」で収録箇所へ移ります。記録のない節と、翻刻に節の欠如が明記された箇所は区別して表示します。写本の［ ］は補い、点線は損傷、上線は略記です。別版から照合した解析は推定としています。補いも検索対象です。</p>
     <h3>原語を調べる</h3><p>原語にマウスを重ねるかタップすると、ポップアップに分解とDT簡易辞書の英語・日本語の語義が表示されます。右クリックか長押しで検索とコピーのメニューが開きます。</p>
     <p>「辞書」ではヘブライ語聖書の語にBDB、ギリシャ語の語にBDAGを表示します。ピンで辞書の単語を固定できます。スマートフォンでは単語のポップアップから辞書に移れます。</p>
+    <div id="halotSettings"></div>
     <h3>タルグムとサマリヤ五書</h3>
     <p>創世記では「聖書選択」で ONQ・PsJ・Neo・SP、預言書では TgJ を選べます。単語のポップアップで語義と解析を確認できます。</p>
     <p>右クリックのレーマ検索はその版の中心語を探します。機械解析・推定の候補も含みます。解析保留の語や略記はフォーム検索が利用できます。</p>
@@ -2677,6 +2687,7 @@ function help(){
     <p><a href="${concordance}" target="_blank" rel="noopener">七十人訳の全巻対照を開く</a></p>
     <h3>表示を再現する</h3><p>クリック、検索、表示切替、スクロール位置はURLに記録されます。ブラウザーの戻る・進むが使えます。一時的なホバー、履歴、しおりは共有されません。境界線はドラッグで調整、ダブルクリックで元に戻せます。</p>
     <h3>キーボード</h3><p>← → で前後の節、/ で検索欄、単語の上で Shift + F10 で検索メニュー、Esc で閉じます。</p>${btn('sources',ic('Info',16)+'収録範囲と出典','outline')}`);
+  paintHALOTSettings();
 }
 function editionMenu(node){
   const order=filterEditions(currentOrder(),[...ids(editions(s.ref)),...ids(s.list)]);
