@@ -940,7 +940,7 @@ async function startDTWorks(){
     const content=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     Object.assign(window,await new Response(content).json());
   }
-const referenceCatalog={"10":{"name":"Hatch & Redpath","author":"E. Hatch, H. A. Redpath","title":"A Concordance to the Septuagint and the Other Greek Versions of the Old Testament","edition":"1897、補遺 1906","vols":["HatchRedpath1","HatchRedpath2","HatchRedpath3"],"count":1862,"file":"10-ddf6263e29dfcc37874baa9385249b7f6fdc1cbc88795986629f9873f9a3ab73.bin"},"11":{"name":"Liddell & Scott","author":"H. G. Liddell, R. Scott","title":"An Intermediate Greek-English Lexicon","edition":"1889刊本","vols":["intermediategree00lidd"],"count":922,"file":"11-fb280e976d847d6a94324934b521304afae1e9fa12706146b09567a424f08521.bin"},"12":{"name":"Helbing","author":"R. Helbing","title":"Grammatik der Septuaginta. Laut- und Wortlehre","edition":"1907","vols":["grammatikdersept00helbuoft"],"count":188,"file":"12-429d4ddc39313244949a4cee48f6c12aa8b3c784959573804b08d7920d83c72a.bin"},"13":{"name":"Souter","author":"A. Souter","title":"A Pocket Lexicon to the Greek New Testament","edition":"1917刊本","vols":["pocketlexicontog00soutuoft"],"count":314,"file":"13-637df4c8408a3ec2c730110667bd6caa85c37ee52f3be34d543e1f7cb4dc17d8.bin"},"14":{"name":"Thayer","author":"J. H. Thayer 訳・増補","title":"A Greek-English Lexicon of the New Testament","edition":"訂正版、IA書誌 1889","vols":["greekenglishlexi00grimuoft"],"count":766,"file":"14-1c6397a21b29edc80bebb3bee2194dc28e7caf4372e3e8de2942505c207fcae0.bin"},"15":{"name":"Moulton & Milligan","author":"J. H. Moulton, G. Milligan","title":"The Vocabulary of the Greek Testament","edition":"1914–1929","vols":["moulton-milligan-the-vocabulary-of-the-greek-testament-hodder-stoughton-1914-1929-735pp-new-lz"],"count":735,"file":"15-65f626ffc0a1b77301c9883e707008dd4da21e81d6be3e87f05121e253c478c1.bin"},"16":{"name":"Blass","author":"F. Blass, H. St. J. Thackeray 訳","title":"Grammar of New Testament Greek","edition":"英語第2版 1905、1911刷","vols":["grammarofnewtest1911blas"],"count":408,"file":"16-4e2486c29d929813afd0f5fc37c946e69fccd523db840b8abf22b7d3a16fa33d.bin"},"17":{"name":"Robertson","author":"A. T. Robertson","title":"A Grammar of the Greek New Testament in the Light of Historical Research","edition":"第4版 1923","vols":["grammarofgreekne00robe_3"],"count":1556,"file":"17-0755e55f6ce8738f4635d34d528bf5de1d57830c2935c92202942f9a9c9b805f.bin"},"18":{"name":"Gesenius–Tregelles","author":"W. Gesenius, S. P. Tregelles 訳","title":"Hebrew and Chaldee Lexicon to the Old Testament Scriptures","edition":"IA書誌 [1857]","vols":["hebrewchaldeelex00geseuoft"],"count":950,"file":"18-db529c69d7ec0d541c371e21c6b8c613c8762c72e7894743786aa708ee13bb69.bin"},"19":{"name":"B. Davidson","author":"B. Davidson","title":"The Analytical Hebrew and Chaldee Lexicon","edition":"IA書誌 [1848?]","vols":["analyticalhebrew00daviuoft"],"count":892,"file":"19-4941ddc1b35c35da9f7398a943320bb80c697596032adb589beb0b02a48dd1e3.bin"},"20":{"name":"Driver","author":"S. R. Driver","title":"A Treatise on the Use of the Tenses in Hebrew","edition":"第3版 1892","vols":["treatiseonuseof00driv"],"count":342,"file":"20-db683e1430d0a1b9e8c89e9455ed424e75bf3bc2a1e36dd0ffb6685de2c7e14a.bin"},"21":{"name":"A. B. Davidson","author":"A. B. Davidson","title":"Hebrew Syntax","edition":"第2版 1896","vols":["introductoryhebr00daviuoft"],"count":270,"file":"21-6baeabd652dd8be0f01c6101243fa667323376888182b9629ee45d7ed6c5af30.bin"},"22":{"name":"Kautzsch","author":"E. Kautzsch","title":"Grammatik des Biblisch-Aramäischen","edition":"1884","vols":["grammatikdesbibl00kaut"],"count":212,"file":"22-3a449e86e8ac9da5f6b198f547d01b21cce8576de4b0c9b27eb11b75d880fabd.bin"},"23":{"name":"C. R. Brown","author":"C. R. Brown","title":"An Aramaic Method, Part II. Elements of Grammar","edition":"第2部の扉 1886","vols":["aramaicmethodcla02browuoft"],"count":114,"file":"23-7040269a1690d693405685404d18c99c5409e7c1c86315f11db41ed6961bef0b.bin"},"24":{"name":"Levy","author":"J. Levy","title":"Chaldäisches Wörterbuch über die Targumim und einen grossen Theil des rabbinischen Schriftthums","edition":"第3版、2巻合冊、刊年未確定","vols":["chaldischesw00levyuoft"],"count":1056,"file":"24-349eb15af082cec5e3c4cd510f6b132923f2e3fa9ab66c8c6980375a768bec04.bin"},"25":{"name":"Dalman 辞典","author":"G. H. Dalman","title":"Aramäisch-neuhebräisches Handwörterbuch zu Targum, Talmud und Midrasch","edition":"第2版 1922","vols":["aramischneuheb1922dalmuoft"],"count":606,"file":"25-3066dccfee5d753fcead004e80fbecb346cde3a8d1ffb61feee745e13e6fb59e.bin"},"01":{"name":"Abbott-Smith","author":"G. Abbott-Smith","title":"A Manual Greek Lexicon of the New Testament","edition":"1922","vols":["manualgreeklexic00abborich"],"count":6153,"file":"01-5a606f3807a152436d8b86be79732e37cc5d4ee38d8ae9b4ce9dccd1341c46e6.bin"},"02":{"name":"Jastrow","author":"M. Jastrow","title":"A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature","edition":"1903","vols":["dictionaryoftarg01jastuoft","dictionaryoftarg02jastuoft"],"count":32506,"file":"02-399d0a99e0476dff06c8dd91fd8f640bb16213a793b7e7be14daac0abc9fd678.bin"},"03":{"name":"GKC","author":"W. Gesenius, E. Kautzsch, A. E. Cowley","title":"Gesenius’ Hebrew Grammar","edition":"英語第2版 1910、訂正刷","vols":["geseniushebrewgr00geseuoft"],"count":168,"file":"03-3d7d534813f18309b52cb0ab71b7ddf02c671a648a3efb9226ca05a14b752754.bin"},"04":{"name":"Strack","author":"H. L. Strack","title":"Grammatik des Biblisch-Aramäischen","edition":"第6版 1921","vols":["grammatikdesbibl00stra_2"],"count":114,"file":"04-6a79ef5689b6ef152e093464b34153f7271499217a82d5dccd2d38b65c29003b.bin"},"05":{"name":"Conybeare & Stock","author":"F. C. Conybeare, St. George Stock","title":"Selections from the Septuagint 中の Grammar of Septuagint Greek","edition":"1905","vols":["selectionsfromse00swetrich"],"count":332,"file":"05-137bf0e3a89c7799873f5835ec3cf3437520cdc810a73bcfeb751f3b6ecde545.bin"},"06":{"name":"Thackeray","author":"H. St. J. Thackeray","title":"A Grammar of the Old Testament in Greek According to the Septuagint, Vol. I","edition":"1909","vols":["grammarofoldtest01thacuoft"],"count":362,"file":"06-6285ab97c6564d9211234a8acd30fe98a764200eb7582631af3c2e36882c7472.bin"},"07":{"name":"Dalman 文法","author":"G. Dalman","title":"Grammatik des jüdisch-palästinischen Aramäisch","edition":"第2版 1905","vols":["grammatikdesj00dalmuoft"],"count":454,"file":"07-5bd26ca7604a738bd4b4d211618bfed94e89bb981dd0aa0d996f0d6d40fa472d.bin"},"08":{"name":"Burton","author":"E. D. Burton","title":"Syntax of the Moods and Tenses in New Testament Greek","edition":"1906刊本","vols":["syntaxofmoodsten00burt"],"count":254,"file":"08-d238a4536a05d8a919da7b606315020c68e2ea514420a27dcb273b04940fca3e.bin"},"09":{"name":"Schleusner","author":"J. F. Schleusner","title":"Novus thesaurus philologico-criticus, sive Lexicon in LXX et reliquos interpretes Graecos","edition":"第2版 1822","vols":["novusthesaurusp03mutzgoog","novusthesaurusp01mutzgoog","novusthesaurusp02mutzgoog"],"count":2760,"file":"09-2c58e2981b22085c71fb631e7b3a5fa40f3ff133096c8690b888be11d3a95f9e.bin"}};
+const referenceCatalog={"10":{"name":"Hatch & Redpath","author":"E. Hatch, H. A. Redpath","title":"A Concordance to the Septuagint and the Other Greek Versions of the Old Testament","edition":"1897、補遺 1906","vols":["HatchRedpath1","HatchRedpath2","HatchRedpath3"],"count":1862,"file":"10-ddf6263e29dfcc37874baa9385249b7f6fdc1cbc88795986629f9873f9a3ab73.bin"},"11":{"name":"Liddell & Scott","author":"H. G. Liddell, R. Scott","title":"An Intermediate Greek-English Lexicon","edition":"1889刊本","vols":["intermediategree00lidd"],"count":922,"file":"11-fb280e976d847d6a94324934b521304afae1e9fa12706146b09567a424f08521.bin"},"12":{"name":"Helbing","author":"R. Helbing","title":"Grammatik der Septuaginta. Laut- und Wortlehre","edition":"1907","vols":["grammatikdersept00helbuoft"],"count":188,"file":"12-429d4ddc39313244949a4cee48f6c12aa8b3c784959573804b08d7920d83c72a.bin"},"13":{"name":"Souter","author":"A. Souter","title":"A Pocket Lexicon to the Greek New Testament","edition":"1917刊本","vols":["pocketlexicontog00soutuoft"],"count":314,"file":"13-637df4c8408a3ec2c730110667bd6caa85c37ee52f3be34d543e1f7cb4dc17d8.bin"},"14":{"name":"Thayer","author":"J. H. Thayer 訳・増補","title":"A Greek-English Lexicon of the New Testament","edition":"訂正版、IA書誌 1889","vols":["greekenglishlexi00grimuoft"],"count":766,"file":"14-e029f00a9e3eb37952d72ab2e8fc5bb6cfc8964c861275657e057caf99fa2725.bin","entryCount":5521},"15":{"name":"Moulton & Milligan","author":"J. H. Moulton, G. Milligan","title":"The Vocabulary of the Greek Testament","edition":"1914–1929","vols":["moulton-milligan-the-vocabulary-of-the-greek-testament-hodder-stoughton-1914-1929-735pp-new-lz"],"count":735,"file":"15-8cb24cae0d2223a15e87237cf0dd4ca360a6832998b12708ff8821c19cfb3785.bin","indexedPages":728},"16":{"name":"Blass","author":"F. Blass, H. St. J. Thackeray 訳","title":"Grammar of New Testament Greek","edition":"英語第2版 1905、1911刷","vols":["grammarofnewtest1911blas"],"count":408,"file":"16-4e2486c29d929813afd0f5fc37c946e69fccd523db840b8abf22b7d3a16fa33d.bin"},"17":{"name":"Robertson","author":"A. T. Robertson","title":"A Grammar of the Greek New Testament in the Light of Historical Research","edition":"第4版 1923","vols":["grammarofgreekne00robe_3"],"count":1556,"file":"17-0755e55f6ce8738f4635d34d528bf5de1d57830c2935c92202942f9a9c9b805f.bin"},"18":{"name":"Gesenius–Tregelles","author":"W. Gesenius, S. P. Tregelles 訳","title":"Hebrew and Chaldee Lexicon to the Old Testament Scriptures","edition":"IA書誌 [1857]","vols":["hebrewchaldeelex00geseuoft"],"count":950,"file":"18-f80b7ee0b4f74c09d0fe4f5a877f54c90ef3c0919a85afe46a40023eb9bc093a.bin","indexedPages":921},"19":{"name":"B. Davidson","author":"B. Davidson","title":"The Analytical Hebrew and Chaldee Lexicon","edition":"IA書誌 [1848?]","vols":["analyticalhebrew00daviuoft"],"count":892,"file":"19-91aab370dd101ec714b96b397d9f6b72c52fb9af9b701c6065bb935a7c69e104.bin","indexedPages":286},"20":{"name":"Driver","author":"S. R. Driver","title":"A Treatise on the Use of the Tenses in Hebrew","edition":"第3版 1892","vols":["treatiseonuseof00driv"],"count":342,"file":"20-db683e1430d0a1b9e8c89e9455ed424e75bf3bc2a1e36dd0ffb6685de2c7e14a.bin"},"21":{"name":"A. B. Davidson","author":"A. B. Davidson","title":"Hebrew Syntax","edition":"第2版 1896","vols":["introductoryhebr00daviuoft"],"count":270,"file":"21-6baeabd652dd8be0f01c6101243fa667323376888182b9629ee45d7ed6c5af30.bin"},"22":{"name":"Kautzsch","author":"E. Kautzsch","title":"Grammatik des Biblisch-Aramäischen","edition":"1884","vols":["grammatikdesbibl00kaut"],"count":212,"file":"22-3a449e86e8ac9da5f6b198f547d01b21cce8576de4b0c9b27eb11b75d880fabd.bin"},"23":{"name":"C. R. Brown","author":"C. R. Brown","title":"An Aramaic Method, Part II. Elements of Grammar","edition":"第2部の扉 1886","vols":["aramaicmethodcla02browuoft"],"count":114,"file":"23-7040269a1690d693405685404d18c99c5409e7c1c86315f11db41ed6961bef0b.bin"},"24":{"name":"Levy","author":"J. Levy","title":"Chaldäisches Wörterbuch über die Targumim und einen grossen Theil des rabbinischen Schriftthums","edition":"第3版、2巻合冊、刊年未確定","vols":["chaldischesw00levyuoft"],"count":1056,"file":"24-03cc151a17690ab665e75321f8711563c65c8466ccf7183cfc0079fb7603d86d.bin","indexedPages":343},"25":{"name":"Dalman 辞典","author":"G. H. Dalman","title":"Aramäisch-neuhebräisches Handwörterbuch zu Targum, Talmud und Midrasch","edition":"第2版 1922","vols":["aramischneuheb1922dalmuoft"],"count":606,"file":"25-1362c54d965887e047c7526298f8be23e4c8a99cc8cf7862cea414afb5777a68.bin","indexedPages":189},"01":{"name":"Abbott-Smith","author":"G. Abbott-Smith","title":"A Manual Greek Lexicon of the New Testament","edition":"1922","vols":["manualgreeklexic00abborich"],"count":6153,"file":"01-5a606f3807a152436d8b86be79732e37cc5d4ee38d8ae9b4ce9dccd1341c46e6.bin"},"02":{"name":"Jastrow","author":"M. Jastrow","title":"A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature","edition":"1903","vols":["dictionaryoftarg01jastuoft","dictionaryoftarg02jastuoft"],"count":32506,"file":"02-399d0a99e0476dff06c8dd91fd8f640bb16213a793b7e7be14daac0abc9fd678.bin"},"03":{"name":"GKC","author":"W. Gesenius, E. Kautzsch, A. E. Cowley","title":"Gesenius’ Hebrew Grammar","edition":"英語第2版 1910、訂正刷","vols":["geseniushebrewgr00geseuoft"],"count":168,"file":"03-3d7d534813f18309b52cb0ab71b7ddf02c671a648a3efb9226ca05a14b752754.bin"},"04":{"name":"Strack","author":"H. L. Strack","title":"Grammatik des Biblisch-Aramäischen","edition":"第6版 1921","vols":["grammatikdesbibl00stra_2"],"count":114,"file":"04-eb540340cf56b5829bcbfbff6f03f954728b3e4c3434de65a95777dd001faa03.bin","indexedPages":22},"05":{"name":"Conybeare & Stock","author":"F. C. Conybeare, St. George Stock","title":"Selections from the Septuagint 中の Grammar of Septuagint Greek","edition":"1905","vols":["selectionsfromse00swetrich"],"count":332,"file":"05-137bf0e3a89c7799873f5835ec3cf3437520cdc810a73bcfeb751f3b6ecde545.bin"},"06":{"name":"Thackeray","author":"H. St. J. Thackeray","title":"A Grammar of the Old Testament in Greek According to the Septuagint, Vol. I","edition":"1909","vols":["grammarofoldtest01thacuoft"],"count":362,"file":"06-6285ab97c6564d9211234a8acd30fe98a764200eb7582631af3c2e36882c7472.bin"},"07":{"name":"Dalman 文法","author":"G. Dalman","title":"Grammatik des jüdisch-palästinischen Aramäisch","edition":"第2版 1905","vols":["grammatikdesj00dalmuoft"],"count":454,"file":"07-5bd26ca7604a738bd4b4d211618bfed94e89bb981dd0aa0d996f0d6d40fa472d.bin"},"08":{"name":"Burton","author":"E. D. Burton","title":"Syntax of the Moods and Tenses in New Testament Greek","edition":"1906刊本","vols":["syntaxofmoodsten00burt"],"count":254,"file":"08-d238a4536a05d8a919da7b606315020c68e2ea514420a27dcb273b04940fca3e.bin"},"09":{"name":"Schleusner","author":"J. F. Schleusner","title":"Novus thesaurus philologico-criticus, sive Lexicon in LXX et reliquos interpretes Graecos","edition":"第2版 1822","vols":["novusthesaurusp03mutzgoog","novusthesaurusp01mutzgoog","novusthesaurusp02mutzgoog"],"count":2760,"file":"09-55c162682af27d9bf74a4cf8043108651cc64da7a321bdd11289666bca8893d0.bin","indexedPages":577}};
 const localBooks=/*public-books*/{};
 const icons = {
   "BookOpen": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>",
@@ -3631,25 +3631,76 @@ function headwordMatches(rows,heads){
   }
   return scores.sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0]);
 }
-function pagesContaining(reader,term,automatic=false){
+const runningHeads=new WeakMap();
+const rangeKey=word=>lexemeKey(word).replace(/[ךםןףץ]/g,c=>'כמנפצ'['ךםןףץ'.indexOf(c)]);
+function scanHeadwordRange(rows,key){
+  if(!runningHeads.has(rows)){
+    const all=[],ends=[];
+    for(const [at,[,body,,,,headings]] of rows.entries()){
+      const fromText=body.split('\n',3).flatMap(line=>{
+        const words=line.match(/\p{Letter}[\p{Letter}\p{Mark}]*/gu)||[];
+        return words.length<=3&&words.every(w=>/^\p{Script=Greek}/u.test(w))?words:[];
+      });
+      for(const value of [...new Set((headings?.length?headings:fromText).map(rangeKey))].filter(w=>w.length>1).sort()){
+        // Retain the longest alphabetical run so a stray OCR word cannot
+        // send the reader to a random part of a volume.
+        let lo=0,hi=ends.length;
+        while(lo<hi){
+          const mid=(lo+hi)>>1;
+          if(all[ends[mid]].value<value)lo=mid+1;else hi=mid;
+        }
+        all.push({value,at,previous:ends[lo-1]});
+        ends[lo]=all.length-1;
+      }
+    }
+    const run=[];
+    for(let i=ends.at(-1);i!=null;i=all[i].previous)run.push(all[i]);
+    runningHeads.set(rows,run.reverse());
+  }
+  const guide=runningHeads.get(rows),word=rangeKey(key);
+  const next=guide.findIndex(item=>item.value>word);
+  const before=guide[next-1],after=guide[next];
+  if(!before||!after||after.at-before.at>8||
+     (before.value[0]!==word[0]&&after.value[0]!==word[0]))return [];
+  return Array.from({length:after.at-before.at+1},(_,i)=>before.at+i).filter(i=>rows[i][1]);
+}
+function scanWordPages(reader,term){
+  const {rows,id}=reader,key=lexemeKey(term);
+  if(!key)return {pages:[],byRange:false};
+  const script=/^\p{Script=Hebrew}/u.test(key)?/\p{Script=Hebrew}/u:/\p{Script=Greek}/u;
+  const headings=[],recognized=[];
+  for(let i=0;i<rows.length;i++){
+    const [,body,,,,heads,words]=rows[i];
+    if(heads?.some(head=>lexemeKey(head)===key)){
+      headings.push(i);
+    }else if(words?.includes(key)||script.test(body)&&normalize(body).split(/[^\p{Letter}]+/u).includes(key)){
+      recognized.push(i);
+    }
+  }
+  const range=id==='04'||headings.length?[]:scanHeadwordRange(rows,key);
+  const first=range.filter(i=>recognized.includes(i));
+  const pages=[...new Set([...headings,...first,...range,...recognized])];
+  // In Strack prefer the glossary to incidental matches in the reading examples.
+  if(id==='04')pages.sort((a,b)=>Number(rows[b][3]>=88)-Number(rows[a][3]>=88));
+  return {pages,byRange:!!range.length&&!first.length};
+}
+function pagesContaining(reader,term){
   const {id,rows}=reader,q=normalize(term);
   if(!q)return [];
   const results=[];
   for(let i=0;i<rows.length;i++){
     const row=rows[i],body=row[1];
     if(!body)continue;
-    if(automatic&&!reader.grammar){
-      if(!body.match(/[\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]/))continue;
-      const words=normalize(body).split(/[^\p{Letter}]+/u);
-      if(!words.includes(q))continue;
-    }else if(!normalize(body).includes(q)&&!(id==='03'&&normalize(row[0]).includes(q)))continue;
+    if(!normalize(body).includes(q)&&!(id==='03'&&normalize(row[0]).includes(q)))continue;
     results.push(i);
   }
   return results;
 }
-function openVolume(t,id,rows){
-  const entry=['01','02','mur','leh'].includes(id),grammar=shelf.tab==='grammar';
-  const reader={t,id,rows,entry,grammar,at:0,query:'',matches:[],note:''};
+function openVolume(t,id,book){
+  const entries=Array.isArray(book.entries)?book.entries:null;
+  const entry=!!entries||['01','02','mur','leh'].includes(id),grammar=shelf.tab==='grammar';
+  const rows=Array.isArray(book)?book:entries||book.pages;
+  const reader={t,id,book,rows,entry,grammar,at:0,query:'',matches:[],note:''};
   shelf.reader=reader;
   if(entry){
     const candidates=id==='02'?jastrowCandidates(t).entries.map(x=>x[0]):[];
@@ -3662,21 +3713,39 @@ function openVolume(t,id,rows){
     reader.at=rows.findIndex(r=>r[4]===String(gkcSection(t)));
     reader.note=t.v==='m'?'聖書ヘブライ語の参考文法です。':'語形からの候補　'+morphology(t).join('・');
   }else{
-    const term=grammar?grammarHint(t,id):lexemeKey(id==='19'?t.form:t.head);
+    let term=grammar?grammarHint(t,id):id==='19'?t.form:t.head||t.form;
     const start=id==='04'&&!grammar?94:startingLeaves[id];
-    let hits=term&&term.length>1?pagesContaining(reader,term,true):[];
     if(grammar){
+      const hits=term?pagesContaining(reader,term):[];
       const first=hits.find(n=>n>=start);
       reader.at=first??start;
       reader.note=first!=null?'文法用語「'+term+'」を含むページの候補':'参考ページから閲覧できます。';
+      reader.matches=hits;
     }else{
-      reader.at=hits[0]??start;
-      reader.note=hits.length?'「'+term+'」を含むページです。見出しとの一致は未確認です。':'語形の一致なし。本文の語句やページ番号で検索できます。';
+      let match=scanWordPages(reader,term);
+      const alternative=term===t.form?t.head:t.form;
+      if(!match.pages.length&&alternative&&alternative!==term){
+        const other=scanWordPages(reader,alternative);
+        if(other.pages.length){match=other;term=alternative}
+      }
+      const {pages:hits,byRange}=match;
+      reader.matches=hits;
+      reader.at=hits[0]??-1;
+      reader.note=hits.length?'「'+term+'」'+(byRange?'の見出しの並びから推定したページです。':'の掲載ページ候補です。')+
+        '原本で見出しをご確認ください。':'「'+term+'」の掲載箇所を特定できませんでした。原本の閲覧や、語句・頁番号での検索ができます。';
     }
-    reader.matches=hits;
-    if(hits.includes(reader.at))reader.query=term;
-    if(!rows[reader.at]?.[1])reader.at=rows.findIndex((r,i)=>i>=start&&r[1]);
+    if(reader.matches.includes(reader.at))reader.query=term;
+    if(grammar&&!rows[reader.at]?.[1])reader.at=rows.findIndex((r,i)=>i>=start&&r[1]);
   }
+  drawVolume();
+}
+function openOriginalVolume(){
+  const r=shelf.reader;
+  if(!r||r.private||r.grammar||r.entry&&!r.book?.pages)return;
+  r.rows=r.book?.pages||r.rows;
+  r.entry=false;
+  r.at=r.rows.findIndex((row,i)=>i>=(startingLeaves[r.id]||0)&&row[1]);
+  r.query='';r.matches=[];r.note='';r.scan=location.protocol==='https:';
   drawVolume();
 }
 function searchVolume(raw){
@@ -3684,27 +3753,39 @@ function searchVolume(raw){
   if(!r)return;
   const q=raw.trim();
   if(r.private)return searchPrivateVolume(r,q);
-  if(!q)return openVolume(r.t,r.id,r.rows);
+  if(!q)return openVolume(r.t,r.id,r.book||r.rows);
   let hits=[];
-  if(r.entry)hits=headwordMatches(r.rows,[q]);
+  const page=q.match(/^(?:(\d+)\/)?(?:(n|p\.?)\s*)?(\d+)$/i)||
+    q.match(/^(?:(\d+)\/)?(p\.?)\s*([ivxlcdm]+)$/i);
+  if(r.entry&&r.book?.pages&&page){
+    r.rows=r.book.pages;
+    r.entry=false;
+  }
+  if(r.entry){
+    hits=headwordMatches(r.rows,[q]);
+    if(r.id==='14'&&/^G\d+$/i.test(q))hits=r.rows.flatMap((row,i)=>row[3]===q.toUpperCase()?[i]:[]);
+  }
   else if(r.id==='03'&&/^§?\s*\d+[ab]?$/i.test(q))hits=r.rows.flatMap((v,i)=>v[4]===q.replace(/[§\s]/g,'')?[i]:[]);
-  else if(r.id!=='03'&&/^(?:\d+\/)?(?:n|p\.?\s*)?\d+$/i.test(q)){
-    const [,v,kind,num]=q.match(/^(?:(\d+)\/)?(n|p\.?\s*)?(\d+)$/i);
-    hits=r.rows.flatMap((row,i)=>(!v||Number(v)===row[2]+1)&&(kind?.toLowerCase()==='n'?row[3]===Number(num):row[4]===num)?[i]:[]);
-  }else hits=pagesContaining(r,q);
+  else if(r.id!=='03'&&page){
+    const [,v,kind,num]=page;
+    hits=r.rows.flatMap((row,i)=>(!v||Number(v)===row[2]+1)&&
+      (kind?.toLowerCase()==='n'?row[3]===Number(num):row[4].toLowerCase()===num.toLowerCase())?[i]:[]);
+  }else if(!r.grammar&&/^[\p{Script=Greek}\p{Script=Hebrew}\p{Mark}]+$/u.test(q))hits=scanWordPages(r,q).pages;
+  else hits=pagesContaining(r,q);
   r.query=q;r.matches=hits;r.at=hits[0]??-1;r.note=hits.length?'':'一致する項目がありません。検索欄を空にして検索すると元に戻ります。';
   drawVolume();
 }
-function volumeSource(id,row){
+function volumeSource(id,row,reader){
   const meta=referenceCatalog[id];
   if(!meta)return '<small>個人用 · '+(id==='mur'?'Muraoka 2009 · OCR':'LEH 2003')+(row?' · PDF '+esc(row[4])+'頁':'')+'</small>';
-  const src='https://archive.org/details/'+meta.vols[id==='01'||id==='02'||!row?0:row[2]];
+  const src='https://archive.org/details/'+meta.vols[reader.entry||!row?0:row[2]];
   let credit='';
   if(id==='01')credit=href('https://github.com/translatable-exegetical-tools/Abbott-Smith/tree/8c00cb244761aa23659421a8cbbbf7a3b27b7d59','Abbott-Smith 電子版');
   if(id==='02')credit=href('https://www.sefaria.org/Jastrow','Sefaria · Jastrow')+' / '+href('https://jastrow.us/','Jastrow.us');
+  if(reader.book?.edition)credit=href(reader.book.edition,meta.name+' 電子版（CC0）');
   if(id==='03')credit=href(row?'https://en.wikisource.org/w/index.php?oldid='+row[3]:'https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar','Wikisource contributors')+
     ' · '+href('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'（書式変更・章リンク追加）';
-  const scan=row&&Number(id)>3?src+'/page/n'+row[3]+'/mode/1up':src;
+  const scan=row&&!reader.entry&&Number(id)>3?src+'/page/n'+row[3]+'/mode/1up':src;
   return '<div class="ref-source">'+href(scan,'原本')+' '+credit+
     '<details><summary>'+esc(meta.author)+' · '+esc(meta.edition)+'</summary>'+esc(meta.title)+'</details></div>';
 }
@@ -3713,7 +3794,7 @@ function drawVolume(){
   if(!r)return;
   if(r.private)return drawPrivateVolume(r);
   const {rows,at,id,matches,entry,note,query}=r,row=rows[at],gkc=id==='03',j=matches.indexOf(at);
-  const label=entry?'見出し語':gkc?'節番号・本文':'語句・頁・画像番号（n26）';
+  const label=entry&&r.book?.pages?'見出し語・Strong番号・頁':entry?'見出し語':gkc?'節番号・本文':'語句・頁・画像番号（n26）';
   const step=(d,c)=>btn('bookPage:'+(at+d),c,'outline',d<0?'前へ':'次へ',!rows[at+d]?'disabled':'');
   let html=(id==='10'?btn('bookReset','↩ 翻訳対応に戻る','link'):'')+'<div class="ref-tools">';
   if(row){
@@ -3728,6 +3809,7 @@ function drawVolume(){
   }
   html+=(id==='10'?'':btn('bookReset','選択語へ','link'))+'</div>';
   if(note)html+='<div class="ref-note">'+esc(note)+'</div>';
+  if(!r.grammar&&(r.book?.pages&&entry||!entry&&!row))html+=btn('bookOriginal','原本ページを開く','link');
   if(row){
     if(gkc){
       html+='<h3>'+esc(row[0])+'</h3>';
@@ -3750,7 +3832,7 @@ function drawVolume(){
     if(id==='01'&&row[3].length)html+='<div class="ref-links">'+referenceLinks(row[3])+'</div>';
   }
   const box=$('#definition');
-  box.innerHTML='<div class="dictionary-content reference-volume">'+html+volumeSource(id,row)+'</div>';
+  box.innerHTML='<div class="dictionary-content reference-volume">'+html+volumeSource(id,row,r)+'</div>';
   const scan=box.querySelector('.scan-page img');
   if(scan){
     scan.addEventListener('error',()=>{if(scan.isConnected){r.scan=false;drawVolume();message('画像を取得できませんでした。原本リンクからも確認できます。')}});
@@ -3843,7 +3925,6 @@ function followHR(key){
   const patch=together?{}:readingPatch(t.ref,t.v,t.i);
   update({...patch,word:t.key,pin:0,pane:'dict'});
 }
-
 
 // Move the whole edition, even when one edition has several aligned verses.
 function reorderEdition(handle,target,keyboard=false){
@@ -5091,6 +5172,7 @@ document.addEventListener('click',e=>{
     case 'shelf':if(Object.hasOwn(shelfTabs,a)){shelf.tab=a;paintDict()}break;
     case 'shelfRetry':case 'bookReset':paintDict(token(s.word),true);break;
     case 'bookPage':goBookPage(Number(a));break;
+    case 'bookOriginal':openOriginalVolume();break;
     case 'bookScan':if(shelf.reader){shelf.reader.scan=!shelf.reader.scan;drawVolume()}break;
     case 'hrBook':openHRBook();break;
     case 'hrWord':followHR(a);break;
