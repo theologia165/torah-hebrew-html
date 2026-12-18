@@ -1793,12 +1793,12 @@ function readingDefinition(t,d){
   const gloss=t.lex[1],hasGloss=!!gloss;
   let text=d==='dt'?hint(t):gloss||'語釈未収録';
   if(d==='source'&&t.detail&&t.source!=='name')text=t.detail;
-  let out=hasGloss?esc(text):'<span class="notice">'+(t.source==='pending'?'レーマ・語釈は未確定です。':'語釈は未収録です。')+'</span>';
+  let out=hasGloss?linkedScripture(text):'<span class="notice">'+(t.source==='pending'?'レーマ・語釈は未確定です。':'語釈は未収録です。')+'</span>';
   if(d==='uses')return concordanceHTML(t);
   if(d==='source'&&reviewed(t.source)){
     if(t.id.startsWith('W:')){
       const entry=window.DT_HEB_LEX[t.id.slice(2)];
-      return esc(entry[1])+' '+href(lexBase+'LexicalIndex.xml#L'+entry[3],'OSHB '+t.id.slice(2));
+      return linkedScripture(entry[1])+' '+href(lexBase+'LexicalIndex.xml#L'+entry[3],'OSHB '+t.id.slice(2));
     }
     return '<span class="notice">DTWorks の推定語釈</span>　'+out;
   }
@@ -1809,7 +1809,7 @@ function readingDefinition(t,d){
       const note=local?'この箇所の辞書候補から語釈に共通する英単語を含むものを表示します。':
         '他の用例で見出しの子音・品詞と語釈の一部が一致する候補です。';
       return '<span class="notice">'+note+' '+href(local&&font?font+'#credit':'https://fontes.page/about/','Fontes')+'</span>'+
-        entries.map(([head,senses,page,url])=>'<div><bdi lang="arc">'+esc(head)+'</bdi>　'+esc(senses)+' '+href(url,page)+'</div>').join('');
+        entries.map(([head,senses,page,url])=>'<div><bdi lang="arc">'+esc(head)+'</bdi>　'+linkedScripture(senses)+' '+href(url,page)+'</div>').join('');
     }
     if(hasGloss)return '<span class="notice">語釈に対応する辞書候補が見つかりません。</span><br>収録語釈　'+out;
   }
@@ -1969,7 +1969,7 @@ function bdbDefinition(t,missing='BDBに対応する項目が見つかりませ�
   const [head,page,body,coverage]=item;
   const source=page?href(`${bdbScan}/page/${page}/mode/2up`,`BDB, p. ${page}`):href(bdbScan,'BDB 原本');
   const note=coverage===0?'OSHB 抄録':coverage===2?'電子版の本文は一部欠落':'';
-  return `<section class="bdb-entry"><header><bdi lang="${t.lang}" dir="rtl">${esc(head)}</bdi>${source}${note?`<small>${note}</small>`:''}</header><div lang="en" class="bdb-text">${body}</div></section>`;
+  return `<section class="bdb-entry"><header><bdi lang="${t.lang}" dir="rtl">${esc(head)}</bdi>${source}${note?`<small>${note}</small>`:''}</header><div lang="en" class="bdb-text">${linkedBDB(body)}</div></section>`;
 }
 function bdagDefinition(t){
   if(!bdagEntries)return btn('importBDAG','BDAG辞書データを読み込む','outline')+
@@ -1980,7 +1980,7 @@ function bdagDefinition(t){
   if(!matches.length)return 'BDAGに対応する見出し語が見つかりません。';
   return `<div class="bdag-entries">${matches.map(([head,start,end,body])=>{
     const pages=start===end?start:`${start}–${end}`;
-    return `<section class="bdag-entry"><header><bdi lang="grc">${esc(head)}</bdi><small lang="en">BDAG, 2021, p${start===end?'.':'p.'} ${pages}</small></header><div lang="en" class="bdag-text">${esc(body)}</div></section>`;
+    return `<section class="bdag-entry"><header><bdi lang="grc">${esc(head)}</bdi><small lang="en">BDAG, 2021, p${start===end?'.':'p.'} ${pages}</small></header><div lang="en" class="bdag-text">${linkedScripture(body,'',false,false,'bdag')}</div></section>`;
   }).join('')}</div>`;
 }
 function scopeChoices(){
@@ -2546,6 +2546,168 @@ function startHALOT(){
 }
 
 // Public volumes are fetched independently. Personal dictionaries only exist in the verified session.
+// Keep the printed notation. Resolve only explicit book/chapter/verse references
+// present in the reader. A range opens at the first verse.
+const citationNames=new Map();
+for(const [id,label] of Object.entries(books)){
+  if(id.startsWith('lxx-'))continue;
+  citationNames.set(id,id);
+  citationNames.set(label,id);
+}
+for(const [id,aliases] of Object.entries({
+  Gen:'Gn Ge Genesis 創',Exod:'Ex Exo Exodus 出',Lev:'Lv Le Leviticus レビ',Num:'Nu Nm Numbers 民',Deut:'Dt De Deuteronomy 申',
+  Josh:'Jos Joshua',Judg:'Ju Jdg Judges',Ruth:'Ru','1Sam':'1S 1Sa 1Samuel','2Sam':'2S 2Sa 2Samuel',
+  '1Kgs':'1K 1Ki 1Kings','2Kgs':'2K 2Ki 2Kings','1Chr':'1C 1Ch 1Chron','2Chr':'2C 2Ch 2Chron',
+  Ezra:'Ezr Esr',Esth:'Est Esther',Job:'Jb Hi',Ps:'Psa Pss Psalm Psalms 詩篇 詩',Prov:'Pr Prv Proverbs',Eccl:'Qoh Eccles',
+  Song:'Cant',Isa:'Is Jes Isaiah イザ',Jer:'Jr Jeremiah',Lam:'La',Ezek:'Ezk Eze Ezekiel',Dan:'Da Daniel ダニ',
+  Joel:'Jl',Amos:'Am',Obad:'Ob',Jonah:'Jon',Mic:'Mi',Zeph:'Zp',Hag:'Hg',Zech:'Zc',
+  Matt:'Mt Mat Matthew マタ',Mark:'Mk Mc',Luke:'Lk Lc',John:'Jn Joh J ヨハ',Acts:'Ac 使徒',Rom:'Ro Romans ロマ',
+  '1Cor':'1Co','2Cor':'2Co',Gal:'Ga',Eph:'Ep',Phil:'Php','1Thess':'1Th','2Thess':'2Th',
+  '1Tim':'1Ti','2Tim':'2Ti',Titus:'Tit',Phlm:'Phm',Heb:'He Hb',Jas:'James Js','1Pet':'1Pe 1Pt','2Pet':'2Pe 2Pt',
+  '1John':'1Jn 1J','2John':'2Jn 2J','3John':'3Jn 3J',Rev:'Re Rv Revelation 黙',
+  'lxx-sirach':'Sir Sirach','lxx-wisdom':'Wis Wsd','lxx-judith':'Jdt Jdth','lxx-tobit':'Tob',
+  'lxx-1-maccabees':'1Macc 1Mac','lxx-2-maccabees':'2Macc 2Mac',
+  'lxx-3-maccabees':'3Macc 3Mac','lxx-4-maccabees':'4Macc 4Mac',
+  'lxx-1-esdras':'1Esdr','lxx-2-esdras':'2Esdr','lxx-baruch':'Bar',
+  'lxx-1-samuel':'1Km','lxx-2-samuel':'2Km','lxx-1-kings':'3Km','lxx-2-kings':'4Km'
+})){
+  for(const alias of aliases.split(' '))citationNames.set(alias,id);
+}
+// Preserve the edition for references in LXX resources; leave ambiguous recensions alone.
+const greekCitations={
+  Gen:'genesis',Exod:'exodus',Lev:'leviticus',Num:'numbers',Deut:'deuteronomy',Ruth:'ruth',
+  '1Sam':'1-samuel','2Sam':'2-samuel','1Kgs':'1-kings','2Kgs':'2-kings','1Chr':'1-chronicles','2Chr':'2-chronicles',
+  Esth:'esther-greek',Job:'job-lxx',Ps:'psalms-lxx',Prov:'proverbs',Eccl:'ecclesiastes',Song:'song-of-solomon',
+  Isa:'isaiah',Jer:'jeremiah-lxx',Lam:'lamentations',Ezek:'ezekiel',Hos:'hosea',Joel:'joel',Amos:'amos',
+  Obad:'obadiah',Jonah:'jonah',Mic:'micah',Nah:'nahum',Hab:'habakkuk',Zeph:'zephaniah',Hag:'haggai',Zech:'zechariah',Mal:'malachi'
+};
+// The same abbreviation can stand for different books in different editions.
+const extraCitations={
+  Exod:'Exd',Num:'Nb',Deut:'Deu',Judg:'Jud Jdgs Ri',Ruth:'Rth',
+  '1Sam':'1Sm','2Sam':'2Sm','1Kgs':'1Kg 1Kn','2Kgs':'2Kg 2Kn',
+  '1Chr':'1Chronicles','2Chr':'2Chronicles',Neh:'Ne Nehemiah',
+  Job:'Hiob',Ps:'ψ Ψ',Prov:'Pro Spr',Eccl:'Ec Ecc Koh Ecclesiastes',Song:'Ct Hl Ca',
+  Jer:'Je',Ezek:'Ez Ezech',Dan:'Dn',Hos:'Ho Hosea',Joel:'Joe',Obad:'Obadiah',Jonah:'Jnh',Mic:'Micah',
+  Nah:'Na Nahum',Hab:'Habakkuk',Zeph:'Zep Zephaniah',Hag:'Haggai',Zech:'Zechariah',Mal:'Malachi',
+  Matt:'Matth',Mark:'Mar Mr Marc',Luke:'Lu Luk',John:'Jno',Acts:'Act',Rom:'Rm',Gal:'Galatians',
+  Eph:'Ephes',Phil:'Phl Ph',Col:'Colossians','1Thess':'1Thes','2Thess':'2Thes',
+  Titus:'Tt',Phlm:'Philem Philemon Phm',Heb:'Hebrews',Jas:'Ja',Rev:'Ap Apoc',
+  'lxx-wisdom':'Wisdom','lxx-sirach':'Ecclus','lxx-judith':'Judith','lxx-tobit':'Tobit',
+  'lxx-1-maccabees':'1Ma','lxx-2-maccabees':'2Ma','lxx-3-maccabees':'3Ma','lxx-4-maccabees':'4Ma'
+};
+for(const [id,aliases] of Object.entries(extraCitations)){
+  for(const alias of aliases.split(' '))citationNames.set(alias,id);
+}
+const hrBooks={
+  Jo:'Josh',Jd:'Judg',Ju:'lxx-judith',Si:'lxx-sirach',Wi:'lxx-wisdom',To:'lxx-tobit',
+  '1Ki':'1Sam','2Ki':'2Sam','3Ki':'1Kgs','4Ki':'2Kgs','1Es':'lxx-1-esdras','2Es':'lxx-2-esdras',
+  Es:'Esth',Ba:'lxx-baruch',Hb:'Hab',Jh:'Jonah',Jn:'Jonah',Ml:'Mal'
+};
+const romanBook=['','I','II','III','IV'];
+const chapterRoman=new Map();
+for(let n=1;n<=151;n++){
+  const tens=['','x','xx','xxx','xl','l','lx','lxx','lxxx','xc'];
+  const ones=['','i','ii','iii','iv','v','vi','vii','viii','ix'];
+  chapterRoman.set((n>=100?'c':'')+tens[Math.floor(n/10)%10]+ones[n%10],n);
+}
+const citationRegexes=new Map();
+function citationFormat(source){
+  if(citationRegexes.has(source))return citationRegexes.get(source);
+  const names=new Map(citationNames);
+  const extend=entries=>Object.entries(entries).forEach(([key,id])=>names.set(key,id));
+  if(source==='10')extend(hrBooks);
+  else if(['01','08','13','14','15','16','17','bdag'].includes(source)){
+    extend({Jo:'John','1Jo':'1John','2Jo':'2John','3Jo':'3John',Ju:'Jude'});
+    if(source==='16')extend({Me:'Mark',L:'Luke',A:'Acts',R:'Rom',H:'Heb','1P':'1Pet','2P':'2Pet','1C':'1Cor','2C':'2Cor'});
+  }else if(['bdb','18','19','20','21','05','06','12'].includes(source))extend({Jo:'Josh',Js:'Josh'});
+  if(source==='07')extend({G:'Gen',E:'Exod',L:'Lev',N:'Num',D:'Deut',Js:'Josh'});
+  if(source==='22'||source==='23')extend({Ez:'Ezra'});
+  if(source==='11')for(const k of ['Ac','J','Is','He','Am','Ep','Re','Ph','ψ','Ψ'])names.delete(k);
+  const titles=[...names.keys()].sort((a,b)=>b.length-a.length)
+    .map(k=>k.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&').replace(/^([1-4])/,n=>'(?:(?:'+n+'|'+romanBook[n]+')\\.?\\s*)')).join('|');
+  const chapter='(\\d{1,3}|[iIvVxXlLcC]{1,9})';
+  const numbers='(?:\\s*(?:\\(\\d{1,3}\\)\\s*)?[:：.,章]\\s*(\\d{1,3})節?|\\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}))';
+  const compact=['05','13','14'].includes(source)?'|([ivxlcIVXLC]{1,9})[ \\t]*(\\d{1,3})':'';
+  const regex=new RegExp('(?<![A-Za-z0-9])('+titles+')(?=[.\\s\\d])\\.?\\s*(?:'+chapter+numbers+compact+')(?![\\d⁰¹²³⁴⁵⁶⁷⁸⁹])','gu');
+  const format={names,regex};
+  citationRegexes.set(source,format);
+  return format;
+}
+function citationBook(id,greekSource,context){
+  if(!id||!greekSource||isLxx(id)||ntBooks.has(id))return id;
+  if(greekCitations[id])return 'lxx-'+greekCitations[id];
+  const variants={Josh:['joshua-vaticanus-b','joshua'],Judg:['judges','judges-vaticanus-b'],Dan:['daniel','daniel-theodotion']};
+  if(!Object.hasOwn(variants,id))return null;
+  const keys=variants[id].map(k=>'lxx-'+k);
+  return keys.includes(context)?context:keys[0];
+}
+function linkedScripture(text,query='',trusted=false,greekSource=false,source='',context='',pageRefs=null){
+  const plain=s=>trusted?s:query?markText(s,query):esc(s);
+  const {names,regex}=citationFormat(source);
+  let out='',at=0;
+  function add(start,end,id,c,v){
+    const ref=[id,c,Number(v)].join('.');
+    if(start<at||!refOrder.has(ref))return false;
+    out+=plain(text.slice(at,start))+btn('readCitation:'+ref,plain(text.slice(start,end)),
+      'chapter-link verse-link',refTitle(ref)+'を開く');
+    at=end;
+    return true;
+  }
+  for(const m of text.matchAll(regex)){
+    if(m.index<at)continue;
+    const key=m[1].replace(/\s/g,'').replace(/^(IV|III|II|I)\.?(?=[A-Z])/,(_,n)=>romanBook.indexOf(n)).replace(/^(\d)\./,'$1');
+    const prefix=text.slice(Math.max(0,m.index-12),m.index);
+    if(source==='15'&&/\bP(?:ap)?\.?\s*$/i.test(prefix))continue;
+    const lxx=/\bLXX\s*$/i.test(prefix)||greekSource&&!/\b(?:MT|WLC)\s*$/i.test(prefix);
+    const id=citationBook(names.get(key),lxx,context);
+    if(!id)continue;
+    let ch=Number(m[2])||chapterRoman.get((m[2]??m[5]).toLowerCase());
+    const v=m[3]||m[6]||m[4].replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c));
+    if(!ch||!add(m.index,m.index+m[0].length,id,ch,v))continue;
+    // H&R uses an em dash for repeated chapters. Only expand bare numbers
+    // corroborated by a concordance record on this exact scanned leaf.
+    if(source==='10'&&pageRefs?.size){
+      const rest=text.slice(at).split(/\b(?:[IV1-4]+\s*)?[A-Z][a-z]{1,4}\.?\s*\d+[.,]/,1)[0];
+      const start=at;
+      for(const item of rest.matchAll(/(?:^|\n|\)\s+|[—–]\s*)(?:(\d{1,3})\.\s*)?(\d{1,3})[.,](?=\s)/g)){
+        if(item[1])ch=Number(item[1]);
+        else if(!/[—–]/.test(item[0]))continue;
+        if(!pageRefs.has(id+'.'+ch+'.'+Number(item[2])))continue;
+        const pos=start+item.index+item[0].search(/\d/);
+        add(pos,start+item.index+item[0].length-1,id,ch,item[2]);
+      }
+      continue;
+    }
+    // Only inherit a book across adjacent numbers, never across intervening prose.
+    const next=/(\s*[,;]\s*|\s+)(?:(\d{1,3}|[ivxlcIVXLC]{1,9})\s*([:.])\s*)?(\d{1,3})(?![\d:])/uy;
+    while(at<text.length){
+      next.lastIndex=at;
+      const part=next.exec(text);
+      if(!part||(!part[2]&&!part[1].includes(',')))break;
+      if(part[2]){
+        if(part[3]==='.'&&!part[1].includes(';'))break;
+        ch=Number(part[2])||chapterRoman.get(part[2].toLowerCase());
+      }
+      if(!ch||!add(at+part[1].length,next.lastIndex,id,ch,part[4]))break;
+    }
+  }
+  return out+plain(text.slice(at));
+}
+// BDB is sanitized by build_bdb.py. Only turn text nodes into links.
+function linkedBDB(body){
+  return body.split(/(<[^>]*>)/g).map((s,i)=>i%2?s:linkedScripture(s,'',true,false,'bdb')).join('');
+}
+function publicScripture(id,t,text,query='',row=null){
+  let refsOnPage;
+  if(id==='10'&&row){
+    refsOnPage=new Set();
+    for(const [,,evidence] of window.DT_HR){
+      for(const [ref,vol,leaf] of evidence)if(vol===row[2]+1&&leaf===row[3])refsOnPage.add(ref);
+    }
+  }
+  return linkedScripture(text,query,false,['05','06','09','10','12'].includes(id),id,book(t.ref),refsOnPage);
+}
+
 const shelf={tab:'dict',choices:{},request:0,reader:null,back:null,jumping:false};
 const shelfTabs={dict:'辞書',grammar:'文法',examples:'用例'};
 const loadedVolumes=new Map();
@@ -2697,7 +2859,7 @@ async function openHRBook(){
 }
 function chapterCitations(text,query){
   return text.split(/(\[\[[1-3]?[A-Za-z]+\.\d+\]\])/).map(part=>{
-    if(!part.startsWith('[['))return query?markText(part,query):esc(part);
+    if(!part.startsWith('[['))return linkedScripture(part,query);
     const ch=part.slice(2,-2),ref=byChapter.get(ch)?.[0],n=ch.split('.')[1];
     return ref?btn('readCitation:'+ref,esc(n),'chapter-link',books[book(ref)]+n+'章の先頭へ'):esc(n);
   }).join('');
@@ -2874,7 +3036,7 @@ function drawVolume(){
         href('https://archive.org/details/'+referenceCatalog[id].vols[row[2]]+'/page/n'+row[3]+'/mode/1up','原本と照合'))+'</div>';
     }
     const body=gkc?chapterCitations(row[1].replace(/^§[^\n]*\n/,''),query):
-      !entry&&query?markText(row[1],query):esc(row[1]);
+      ['mur','leh'].includes(id)?linkedScripture(row[1],'',false,true):publicScripture(id,r.t,row[1],entry?'':query,row);
     if(r.scan&&!entry&&!gkc){
       const link='https://archive.org/download/'+referenceCatalog[id].vols[row[2]]+'/page/n'+row[3]+'_w1200.jpg';
       html+='<div class="scan-page"><img alt="原本 '+esc(row[0])+'" referrerpolicy="no-referrer" src="'+esc(link)+'"></div>';
@@ -3935,7 +4097,7 @@ function help(){
     <h3>新約の本文と写本</h3><p>「新約・写本」で版や写本を選びます。P52 のような番号で検索でき、「開く」で収録箇所へ移ります。記録のない節と、翻刻に節の欠如が明記された箇所は区別して表示します。写本の［ ］は補い、点線は損傷、上線は略記です。別版から照合した解析は推定としています。補いも検索対象です。</p>
     <h3>原語を調べる</h3><p>原語にマウスを重ねるかタップすると、ポップアップに分解とDT簡易辞書の英語・日本語の語義が表示されます。右クリックか長押しで検索とコピーのメニューが開きます。</p>
     <p>「辞書」で聖書の言語に合わせて辞典を選べます。BDAGは手元のデータを読み込んで使えます。ピンで単語を固定できます。スマートフォンでは単語のポップアップから辞書に移れます。</p>
-    <p>「文法」で文法書の本文を開けます。章節を押すと聖書本文が移動します。「戻る」で元の位置に戻ります。</p>
+    <p>辞書・文法書の本文中で下線付きの聖書箇所を押すと、その資料を開いたまま聖書本文が移動します。「戻る」で元の位置に戻ります。</p>
     <p>七十人訳とヘブライ語聖書の「用例」では Hatch &amp; Redpath の翻訳対応を表示します。相手の語を押すと逆引きできます。「原本照合済」は掲載箇所と番号を原本で確認した例です。機械抽出と別の節からの推定は原本・本文をご確認ください。</p>
     <p>GKCは節番号と本文から検索できます。スキャン版は語句、頁番号、画像番号（n26）、複数巻は冊の順番を付けた番号（2/n26）で検索できます。原語の認識が不完全な場合は、英語やドイツ語の語句でも検索してください。</p>
     <div id="halotSettings"></div>
