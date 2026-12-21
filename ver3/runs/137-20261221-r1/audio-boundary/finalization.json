@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "137-20261221-r1",
+  "input_sha256": "cf040c62b8fe64d0fa4780933ccc81e2484895f9467933f8983d4ae55b8a768b",
+  "manifest_sha256": "bffa58bac67ae976591f9059284c6900843dbaddc48fdbd1bd15d45db7d7586f",
+  "audio_sha256": {
+    "29:1": "e9b0750860a6145e3221ada6557d08b100384fc243a44104b57cd608c8a82249",
+    "29:2": "e3a156193cdf330b896dd64d4f1192c29136ee8eace47da7f6d90ee3ed8f6aff",
+    "29:3": "51d8a568543a22aaa4041c247090d45d5657b96fc0c09ff25c18bc56146a7cb4",
+    "29:4": "12433a24b1707de0f7418caf18b8bf0391510ca2f47cff426e4e1c204c100a29",
+    "29:5": "44cf460413f2655d84954a377745a4c2e2e1ccf8ee73f9d1f1df016dde78bca9",
+    "29:6": "18e0e4ed4a100f9be073c3723156ac2d06275fe79f68dfbafe8553a18c50fd61",
+    "29:7": "9b4ffa84dbb118e79181f684e4350f355ad08671fb1911141181127441b063ed",
+    "29:8": "418b951d21439a8121699f6f4b102916fc4595d6d8e9e9fbdef0380a6f0c4fc8",
+    "29:9": "4a28b02c4abf728974633f268988840e6e02475547987791e5ef3c435ed8d4b2",
+    "29:10": "a410e59d590590b4543970b2c930ad8e9023af6d9abae8a98a920e353f5b435c",
+    "29:11": "ae71f9edddfc2284444b990dfee5d0a25e91fd953a4b8d281a7b66443399443f",
+    "29:12": "fc113e1c4b5dd86e24ce46313b70d3c2280b7393b43d5d377050d27e269df648",
+    "29:13": "3282bf69628cf6b4df61e388d0e2b8da939cbfc13f96f9e70773a0ef286ee780",
+    "29:14": "d4badd51c10ce4fee84d4402f75aa72e9110228a15004dbc4aa03e4d49608e7a",
+    "29:15": "e90f64b9b9a9a1997c559005bc5ceb630657997f788dabf58d53f7003e15f50d",
+    "29:16": "9f1c9547b0221d20fb34a1ca5e2b52c553830dadc687d15c77fc45c80c40fee3",
+    "29:17": "cb86780a70aa265d3cfe3ed5c6dd548e33ba4d23b58f6c190182f7baed0a5285",
+    "29:18": "65bd5c0c4c8df818a024f64da702d43d192efb72f78f5c68273056933d07dfd8"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "29:6/head",
+      "status": "FAIL",
+      "reason": "The expected ending is 'עַל' but the clip continues with 'רֹאשׁוֹ', indicating extra words beyond the expected edge."
+    },
+    {
+      "edge": "29:15/head",
+      "status": "FAIL",
+      "reason": "Extra word 'תִּקָּח' not part of expected head phrase"
+    },
+    {
+      "edge": "29:17/tail",
+      "status": "FAIL",
+      "reason": "Pronunciation deviates from expected נְתָחָיו וְעַל רֹאשׁוֹ, missing plural ending and correct possessive form."
+    },
+    {
+      "edge": "29:18/head",
+      "status": "FAIL",
+      "reason": "Extra word הָאַיִל is included, not matching the expected beginning."
+    },
+    {
+      "edge": "29:18/tail",
+      "status": "FAIL",
+      "reason": "The ending does not match the expected אִשֶּׁה לַיהוָה הֽוּא."
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "ChatGPT Work",
+  "reviewed_at": "2026-12-21T16:03:58.967Z",
+  "evidence": "全18節の冒頭・末尾35観察と原音詳査2件を照合。6、15、18節の冒頭は各節の第4語（それぞれ ראשו、תקח、האיל）を余分と検出したもので、先頭の欠落や前節の混入を示さない。17節末と18節末は初回に語尾・神名付近で不一致が出たが原音の文脈詳査では双方とも期待句と一致。切断位置を動かす根拠がないため変更せず現行音声を配信する。機械判定の5件は上書きせず経緯をメールに記載する。節中の全語は未検証。",
+  "decision_sha256": "8c3f4127ba867d9cffef1d4b9d4c0295097bb171fc12e6e559bce837d40244d6",
+  "usage_sha256": "6799a8d7a2932b5c5c2f06946bb915cbf2b86baa4586d52902b5da5de36ca27e",
+  "report_sha256": "0060dcbf151c20f15f025a99b5c83c28959a3097e7b2dcfca25588b43b1f1634",
+  "email_disclosure_required": true
+}
