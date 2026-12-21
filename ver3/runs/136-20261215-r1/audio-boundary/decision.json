@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0-work-boundary-decision",
   "run_id": "136-20261215-r1",
-  "report_sha256": "bc87be594e0bb26ce7b5e7576b4d997f95cb65b5f30461a6723e1377b087d835",
+  "report_sha256": "f9faa537ea93c1e933e9e00b9cfdcc20e5e0290878de70cdf2fcde50b75e33a6",
   "action": "DELIVER_CURRENT",
-  "reviewer": "Work",
-  "reviewed_at": "2026-12-15T13:17:02Z",
-  "evidence": "実装音声0節・観察0件、欠落28:31–43の全13節を確認。Tetzaveh-3語位置ラベル181対本文182語で対応未確定。無観察を境界PASSとしない。usage.jsonは未作成(404)であり、音声API要求・詳査・修復は0。正しい境界秒を示す証拠がないため推測のcut/TTS代替を行わず、正常な本文・HTML・画像のPARTIAL配信のみ継続。音声欠落、原因未確定と残作業を未完了Gmailに明記し、production136を維持。"
+  "reviewer": "Work / Hebrew audio review",
+  "reviewed_at": "2026-12-21T05:19:25Z",
+  "evidence": "全13節の配信用実体のSHA256一致を確認し、各節を通して聴取。41節頭の指摘は冒頭3語の直後に本文第4語 אַהֲרֹן が聞こえたもの。前節末 ולתפארת は混入せず、切り直し不要。31節はAmenを除外。43節末 אחריו まで収録。自動判定の警告は記録に残す。"
 }
