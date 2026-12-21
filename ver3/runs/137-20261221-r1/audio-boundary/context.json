@@ -1,0 +1,70 @@
+{
+  "run_id": "137-20261221-r1",
+  "input_sha256": "cf040c62b8fe64d0fa4780933ccc81e2484895f9467933f8983d4ae55b8a768b",
+  "manifest_sha256": "bffa58bac67ae976591f9059284c6900843dbaddc48fdbd1bd15d45db7d7586f",
+  "audio_sha256": {
+    "29:1": "e9b0750860a6145e3221ada6557d08b100384fc243a44104b57cd608c8a82249",
+    "29:2": "e3a156193cdf330b896dd64d4f1192c29136ee8eace47da7f6d90ee3ed8f6aff",
+    "29:3": "51d8a568543a22aaa4041c247090d45d5657b96fc0c09ff25c18bc56146a7cb4",
+    "29:4": "12433a24b1707de0f7418caf18b8bf0391510ca2f47cff426e4e1c204c100a29",
+    "29:5": "44cf460413f2655d84954a377745a4c2e2e1ccf8ee73f9d1f1df016dde78bca9",
+    "29:6": "18e0e4ed4a100f9be073c3723156ac2d06275fe79f68dfbafe8553a18c50fd61",
+    "29:7": "9b4ffa84dbb118e79181f684e4350f355ad08671fb1911141181127441b063ed",
+    "29:8": "418b951d21439a8121699f6f4b102916fc4595d6d8e9e9fbdef0380a6f0c4fc8",
+    "29:9": "4a28b02c4abf728974633f268988840e6e02475547987791e5ef3c435ed8d4b2",
+    "29:10": "a410e59d590590b4543970b2c930ad8e9023af6d9abae8a98a920e353f5b435c",
+    "29:11": "ae71f9edddfc2284444b990dfee5d0a25e91fd953a4b8d281a7b66443399443f",
+    "29:12": "fc113e1c4b5dd86e24ce46313b70d3c2280b7393b43d5d377050d27e269df648",
+    "29:13": "3282bf69628cf6b4df61e388d0e2b8da939cbfc13f96f9e70773a0ef286ee780",
+    "29:14": "d4badd51c10ce4fee84d4402f75aa72e9110228a15004dbc4aa03e4d49608e7a",
+    "29:15": "e90f64b9b9a9a1997c559005bc5ceb630657997f788dabf58d53f7003e15f50d",
+    "29:16": "9f1c9547b0221d20fb34a1ca5e2b52c553830dadc687d15c77fc45c80c40fee3",
+    "29:17": "cb86780a70aa265d3cfe3ed5c6dd548e33ba4d23b58f6c190182f7baed0a5285",
+    "29:18": "65bd5c0c4c8df818a024f64da702d43d192efb72f78f5c68273056933d07dfd8"
+  },
+  "observations": [
+    {
+      "id": "29:17/tail/context",
+      "ref": "29:17",
+      "side": "context",
+      "audio_sha256": "aff1843331c97bf414bf719d5cb68b793e01f3555da9236664e348dda28fc4e7",
+      "start": 246.159194,
+      "end": 258.159194,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 252.159194,
+      "expected": "נְתָחָיו וְעַל רֹאשֽׁוֹ",
+      "other_edge": "וְהִקְטַרְתָּ אֶת כָּל",
+      "expected_order": "expected then other_edge",
+      "cache_key": "fae2c6d8c1c41f92e820eb727acb25c1343a7d65f104654347584948f2180add",
+      "observation": {
+        "status": "PASS",
+        "heard": "נתחיו ועל ראשו",
+        "evidence": "clearly audible words at the start match expected edge",
+        "request_id": 7,
+        "suggested_cut_seconds": null
+      }
+    },
+    {
+      "id": "29:18/tail/context",
+      "ref": "29:18",
+      "side": "context",
+      "audio_sha256": "aff1843331c97bf414bf719d5cb68b793e01f3555da9236664e348dda28fc4e7",
+      "start": 260.449,
+      "end": 266.449,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 266.449,
+      "expected": "אִשֶּׁה לַיהוָה הֽוּא",
+      "other_edge": "",
+      "expected_order": "expected then other_edge",
+      "cache_key": "f913b43f7f64e913a347294404fcbe6e446397056f26c20a1f96483457e695d6",
+      "observation": {
+        "status": "PASS",
+        "heard": "אשה ליהוה הוא",
+        "evidence": "the ending words are clearly pronounced as expected",
+        "request_id": 7,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}

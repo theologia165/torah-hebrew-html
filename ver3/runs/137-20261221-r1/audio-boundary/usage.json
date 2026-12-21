@@ -218,14 +218,35 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 18.0,
       "reserved_usd": 0.042015,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "fae2c6d8c1c41f92e820eb727acb25c1343a7d65f104654347584948f2180add",
         "f913b43f7f64e913a347294404fcbe6e446397056f26c20a1f96483457e695d6"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_f3ed43701ac24327be84b338c6879b2f",
+      "usage": {
+        "prompt_tokens": 571,
+        "completion_tokens": 88,
+        "total_tokens": 659,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 180,
+          "text_tokens": 391,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 88
+        }
+      },
+      "actual_usd": 0.0076175
     }
   ],
   "cache": {
@@ -475,14 +496,18 @@
       "suggested_cut_seconds": null
     },
     "fae2c6d8c1c41f92e820eb727acb25c1343a7d65f104654347584948f2180add": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "נתחיו ועל ראשו",
+      "evidence": "clearly audible words at the start match expected edge",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "f913b43f7f64e913a347294404fcbe6e446397056f26c20a1f96483457e695d6": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אשה ליהוה הוא",
+      "evidence": "the ending words are clearly pronounced as expected",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }
