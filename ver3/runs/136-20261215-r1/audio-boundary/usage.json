@@ -111,7 +111,7 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05366,
       "model": "gpt-audio-1.5",
@@ -122,6 +122,37 @@
         "4ecc6f6ed5e0dc6b78a41317563903c27bfaffb194ee0651e297339630de19be",
         "9d270772115fb9b10f5f43f8d4bf133472ecf3092bff23536bd0d5f053f03849",
         "b41516a1b67812e30d27b498f96ac9b372af08fdf47f95fbd817c2f8e6beb625"
+      ],
+      "http_status": 200,
+      "api_request_id": "req_4641966229174aec846dc13ea3e529b3",
+      "usage": {
+        "prompt_tokens": 1005,
+        "completion_tokens": 347,
+        "total_tokens": 1352,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 768,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 347
+        }
+      },
+      "actual_usd": 0.012974
+    },
+    {
+      "id": 5,
+      "status": "RESERVED",
+      "audio_seconds": 4.0,
+      "reserved_usd": 0.0189675,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "6c9c2c5abe42132f8a170c65b3e78d9010d15545024e9483b490f2a7628725b9"
       ]
     }
   ],
@@ -253,31 +284,48 @@
       "suggested_cut_seconds": null
     },
     "52b561587c6790246e3f861da8cf8791a0634ea1310f6bc5d24af1b2deafd200": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לָהֶם לְכָבוֹד וּלְתִפְאָרֶת",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "0ade1c02243dda151313fc00b183791111e1e7a03d1023fac8b3f660faba9951": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "וְהִלְבַּשְׁתָּ אֹתָם אֶת אַהֲרֹן",
+      "evidence": "Extra word אַהֲרֹן is included at the start, not matching the expected edge.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "159a7f58d914f2518a013f08cd64e38cb7c623ee321ea3f8a7394fad29d92108": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אֹתָם וְכִהֲנוּ לִי",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "4ecc6f6ed5e0dc6b78a41317563903c27bfaffb194ee0651e297339630de19be": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וַעֲשֵׂה לָהֶם מִכְנְסֵי",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "9d270772115fb9b10f5f43f8d4bf133472ecf3092bff23536bd0d5f053f03849": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְעַד יְרֵכַיִם יִהְיוּ",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "b41516a1b67812e30d27b498f96ac9b372af08fdf47f95fbd817c2f8e6beb625": {
+      "status": "PASS",
+      "heard": "וְהָיוּ עַל אַהֲרֹן",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "6c9c2c5abe42132f8a170c65b3e78d9010d15545024e9483b490f2a7628725b9": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
