@@ -183,7 +183,7 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 20.0,
       "reserved_usd": 0.0466075,
       "model": "gpt-audio-1.5",
@@ -193,7 +193,28 @@
         "62ea8f9e84b5757539a5802d363de1c47a08edb567b9383342bb29b45fcd69d7",
         "d218520ca34c07230bcc3de99ac4352bb42a656e4866a9cdfe17c0a5ae675b51",
         "3b0b8b64c5bace2335b4ae7fd53f27833e7509833ee285990fa5fab70f75d702"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_c6aa8680bfa14a2ea5019403d9748264",
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 317,
+        "total_tokens": 1153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 197,
+          "text_tokens": 639,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 317
+        }
+      },
+      "actual_usd": 0.0110715
     }
   ],
   "cache": {
@@ -408,29 +429,39 @@
       "suggested_cut_seconds": null
     },
     "b8e286affc0619347a32922d818668154eb016be805e3a90e96e0eb39aa5ac43": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "עַל הַמִּזְבֵּחַ סָבִיב",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "036e0cfe2b8cd13053a6b31ca9d733954a95f5d7150b3ca91ffa37be5d8b8755": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְאֶת הָאַיִל תְּנַתֵּחַ",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "62ea8f9e84b5757539a5802d363de1c47a08edb567b9383342bb29b45fcd69d7": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "נְתָחָה וְעַל רֹאשָׁה",
+      "evidence": "Pronunciation deviates from expected נְתָחָיו וְעַל רֹאשׁוֹ, missing plural ending and correct possessive form.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "d218520ca34c07230bcc3de99ac4352bb42a656e4866a9cdfe17c0a5ae675b51": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "וְהִקְטַרְתָּ אֶת כָּל הָאַיִל",
+      "evidence": "Extra word הָאַיִל is included, not matching the expected beginning.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "3b0b8b64c5bace2335b4ae7fd53f27833e7509833ee285990fa5fab70f75d702": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "FAIL",
+      "heard": "אֲדֹנָי הוּא",
+      "evidence": "The ending does not match the expected אִשֶּׁה לַיהוָה הֽוּא.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }
