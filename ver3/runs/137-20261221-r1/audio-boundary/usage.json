@@ -215,6 +215,17 @@
         }
       },
       "actual_usd": 0.0110715
+    },
+    {
+      "id": 7,
+      "status": "RESERVED",
+      "audio_seconds": 18.0,
+      "reserved_usd": 0.042015,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "fae2c6d8c1c41f92e820eb727acb25c1343a7d65f104654347584948f2180add",
+        "f913b43f7f64e913a347294404fcbe6e446397056f26c20a1f96483457e695d6"
+      ]
     }
   ],
   "cache": {
@@ -462,6 +473,16 @@
       "evidence": "The ending does not match the expected אִשֶּׁה לַיהוָה הֽוּא.",
       "request_id": 6,
       "suggested_cut_seconds": null
+    },
+    "fae2c6d8c1c41f92e820eb727acb25c1343a7d65f104654347584948f2180add": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "f913b43f7f64e913a347294404fcbe6e446397056f26c20a1f96483457e695d6": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
