@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0-work-completion",
+  "sequence": "137",
+  "run_id": "137-20261221-r1",
+  "page_id": "43d8aa46-08ae-811e-85b4-f130d5d32764",
+  "page_url": "https://app.notion.com/p/137-29-1-18-43d8aa4608ae811e85b4f130d5d32764",
+  "completed_at": "2026-12-21T16:14:32Z",
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "29:6/head",
+        "status": "FAIL",
+        "reason": "The expected ending is 'עַל' but the clip continues with 'רֹאשׁוֹ', indicating extra words beyond the expected edge."
+      },
+      {
+        "edge": "29:15/head",
+        "status": "FAIL",
+        "reason": "Extra word 'תִּקָּח' not part of expected head phrase"
+      },
+      {
+        "edge": "29:17/tail",
+        "status": "FAIL",
+        "reason": "Pronunciation deviates from expected נְתָחָיו וְעַל רֹאשׁוֹ, missing plural ending and correct possessive form."
+      },
+      {
+        "edge": "29:18/head",
+        "status": "FAIL",
+        "reason": "Extra word הָאַיִל is included, not matching the expected beginning."
+      },
+      {
+        "edge": "29:18/tail",
+        "status": "FAIL",
+        "reason": "The ending does not match the expected אִשֶּׁה לַיהוָה הֽוּא."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "161801e54a3d8e0ef61810db3ecbee7a12c762edecc680e3bb5b65a26a937c01",
+    "disclosed_in_email": true
+  },
+  "audio_quality_status": "CONTENT_REVIEW_PENDING",
+  "audio_content_verified": false,
+  "delivery_status": "PASS",
+  "gmail": {
+    "message_id": "1a29961a71d724aa",
+    "subject": "137｜出エジプト記29:1–18",
+    "sent_verified": true,
+    "attachment_filename": "asaichi-torah-137.jpg"
+  }
+}
