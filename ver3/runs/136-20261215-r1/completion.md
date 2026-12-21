@@ -48,3 +48,10 @@ JSON1.1正規化SHA256: 30e39c486bb8b4f5a0201c3154bbf8e6dfd7c5f1f9182b97f15442eb
 本記録コミット後に指定Ver.3 Actionsを同じRUNで再実行し、同一page_idのPARTIALとstate不進行を確認する。
 
 最終確認結果：Actions 49550621823 / attempt 3 completed・success。handoff=SEND_PARTIAL_EMAIL_KEEP_STATE、delivery=PARTIAL、同一page_id=4378aa46-08ae-8128-8478-db3d32236cb9、HTML13、audio0、cover PASS。production next136 / last135。Gmail Sent証明は上記の本日実送信済み記録により充足し、同件名の追加送信なし。
+
+## 2026-12-21｜第136回の音声復旧と既存ページ検証
+
+- Tetzaveh-3 原音230.66125秒を全節照合。冒頭のAmenを除き、28:43の או בגשתם は連続発声。語間の独立した切り位置は設定せず、この原音・ラベル・本文語数・節配列だけに適用する TETZAVEH_3_136_20261221 の節境界で分割。TTS代替なし。
+- Actions 50733753475 で13節生成。配信用r2の全13件をSHA256照合し全編聴取。audio-content-review.json を記録。境界検査28:41/headの警告は3語に続く本文の第4語 אַהֲרֹן を余分としたもの。前節の混入なし。自動警告は原記録のまま保存。
+- Actions 50734339071 成功。audio-quality.json は機械・内容ともPASS。既存Notionページに節別音声13件を追加し、本文・HTML13件・音声13件・表紙を確認。delivery.json=PASS。Notion側を独立に読み戻し、音声13件を確認。未完成時の記録は履歴として保持。
+- この時点で完了メールは未送信。最終化状態は completion.json、production.json および handoff.json を参照。次の標準範囲はテツァヴェ第4（出29:1–18）。
