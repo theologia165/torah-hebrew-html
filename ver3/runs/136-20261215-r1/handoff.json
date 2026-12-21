@@ -2,28 +2,43 @@
   "schema_version": "1.0-work-handoff",
   "run_id": "136-20261215-r1",
   "sequence": "136",
-  "phase": "AUDIO_BOUNDARY",
+  "phase": "EMAIL_AND_STATE",
   "status": "WAITING_FOR_WORK",
-  "next_action": "REVIEW_AUDIO_BOUNDARIES",
+  "next_action": "SEND_SUCCESS_EMAIL_AND_ADVANCE_STATE",
   "stage_spec": {
-    "path": "ver3/spec/audio-boundary.md",
-    "sha256": "f6c62e8846ea96daeab0a90d73b9bb63c3379aae81c3f02ac6a7c00b32fda902"
+    "path": "ver3/spec/email-delivery.md",
+    "sha256": "1028683e4c18db6da8cb52f70f7aa3b3c482b167ca33dc41019a73a6c1967907"
   },
   "required_inputs": [
-    "ver3/runs/136-20261215-r1/audio-boundary/report.json",
-    "ver3/runs/136-20261215-r1/audio-boundary/usage.json",
-    "ver3/runs/136-20261215-r1/audio-boundary/state.json",
-    "ver3/runs/136-20261215-r1/audio-boundary/decision-template.json"
+    "ver3/runs/136-20261215-r1/delivery.json",
+    "ver3/runs/136-20261215-r1/json2.json",
+    "ver3/runs/136-20261215-r1/cover-ready.json",
+    "ver3/runs/136-20261215-r1/audio-quality.json",
+    "ver3/runs/136-20261215-r1/audio-boundary/finalization.json",
+    "ver3/runs/136-20261215-r1/audio-boundary/usage.json"
   ],
   "expected_outputs": [
-    "ver3/runs/136-20261215-r1/audio-boundary/decision.json"
+    "ver3/runs/136-20261215-r1/completion.json",
+    "ver3/state/production.json"
   ],
   "research_input_policy": "Use only this RUN json1.1 for research; never read an older RUN json2/json3, Notion page, image, or email as research input.",
   "details": {
-    "phase": "REVIEW",
-    "problem_edges": [
-      "28:41/head"
+    "delivery_status": "PASS",
+    "page_url": "https://app.notion.com/p/136-28-31-43-4378aa4608ae81288478db3d32236cb9",
+    "missing_audio_refs": [],
+    "missing_html_refs": [],
+    "cover_status": "PASS",
+    "audio_quality_status": "PASS",
+    "audio_content_verified": true,
+    "audio_boundary_status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "audio_boundary_unresolved": [
+      {
+        "edge": "28:41/head",
+        "status": "FAIL",
+        "reason": "Extra word אַהֲרֹן is included at the start, not matching the expected edge."
+      }
     ],
-    "delivery_policy": "Unresolved audio is delivered with email disclosure; no PASS fabrication."
+    "audio_boundary_email_disclosure_required": true,
+    "completion_gate_reasons": []
   }
 }
