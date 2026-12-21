@@ -12,23 +12,11 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "135",
-    "run_id": "135-20261214-r1",
-    "page_id": "4368aa46-08ae-81cd-9bbe-ec84a25d5705",
-    "page_url": "https://app.notion.com/p/135-28-13-30-4368aa4608ae81cd9bbeec84a25d5705",
-    "status": "PASS",
-    "verse_count": 18,
-    "token_count": 240,
-    "reading_token_count": 239,
-    "WORK_JSON2_QUALITY": "PASS",
-    "image_status": "PASS",
-    "cover_status": "PASS",
-    "gmail_message_id": "1a274b9cd8e996c0",
-    "gmail_subject": "135｜出エジプト記28:13–30",
-    "gmail_sent_verified": true,
-    "completed_at": "2026-12-14T13:24:43.138Z",
-    "audio_quality_status": "CONTENT_REVIEW_PENDING",
-    "audio_content_verified": false,
+    "sequence": "136",
+    "run_id": "136-20261215-r1",
+    "page_id": "4378aa46-08ae-8128-8478-db3d32236cb9",
+    "page_url": "https://app.notion.com/p/136-28-31-43-4378aa4608ae81288478db3d32236cb9",
+    "completed_at": "2026-12-21T05:25:56Z",
     "audio_boundary": {
       "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
@@ -37,41 +25,45 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "28:13/whole",
+          "edge": "28:41/head",
           "status": "FAIL",
-          "reason": "beginning word missing initial sound"
-        },
-        {
-          "edge": "28:15/tail",
-          "status": "FAIL",
-          "reason": "ending word mispronounced as אֹתָם instead of אֹתוֹ"
-        },
-        {
-          "edge": "28:21/head",
-          "status": "UNCERTAIN",
-          "reason": "Only the first word is clearly heard; the rest of the expected phrase is not audible."
+          "reason": "Extra word אַהֲרֹן is included at the start, not matching the expected edge."
         }
       ],
-      "workflow_notes": [],
+      "workflow_notes": [
+        "STALE_OR_INCOMPLETE_WORK_DECISION: review the current template"
+      ],
       "email_disclosure_required": true,
-      "finalization_sha256": "3d7bdcad15fb0abb2bc116a2c54654b68464c01ef2c0dc366e758ce7c5e049ff",
+      "finalization_sha256": "c1a626103a67cd9552fc61454621eb7c8a0f7c4d1c004e663f235e82184545de",
       "disclosed_in_email": true
-    }
+    },
+    "audio_quality_status": "PASS",
+    "audio_content_verified": true,
+    "status": "PASS",
+    "verse_count": 13,
+    "token_count": 182,
+    "reading_token_count": 182,
+    "WORK_JSON2_QUALITY": "PASS",
+    "image_status": "PASS",
+    "cover_status": "PASS",
+    "gmail_message_id": "1a2970ff1b08244f",
+    "gmail_subject": "136｜出エジプト記28:31–43",
+    "gmail_sent_verified": true
   },
   "mode": "ver3-production",
   "model_audio_default": false,
   "next_passage": {
     "parasha": "Tetzaveh",
     "parasha_jp": "テツァヴェ",
-    "aliyah": 3,
+    "aliyah": 4,
     "book": "Exodus",
-    "chapter": 28,
-    "end_chapter": 28,
-    "start_verse": 31,
-    "end_verse": 43,
-    "display": "テツァヴェ｜第3アリヤー｜出エジプト記28:31–43"
+    "chapter": 29,
+    "end_chapter": 29,
+    "start_verse": 1,
+    "end_verse": 18,
+    "display": "テツァヴェ｜第4アリヤー｜出エジプト記29:1–18"
   },
-  "next_sequence": "136",
+  "next_sequence": "137",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,

@@ -230,13 +230,14 @@
       "evidence": [
         "Actions 49547503788 / job 152552564050: FAIL: MAPPING: label count 181 incompatible with word count 182",
         "136-20261215-r1/json1.1.json: Exod.28.31–43, 13 verses, 182 read-aloud tokens",
-        "2026-12-21 original 230.66125s and 13 study-speed head/tail checks. See TETZAVEH_3_136_20261221."
+        "2026-12-21 original 230.66125s and 13 study-speed head/tail checks. See TETZAVEH_3_136_20261221.",
+        "Actions 50734339071: all 13 recordings delivered to the existing page. 28:41/head flag reviewed against word 4, documented in completion email."
       ],
       "failure_code": "POCKETTORAH_LABEL_COUNT_MISMATCH",
       "implementation_status": "SOURCE_PINNED_VERSE_CUTS",
-      "verification_status": "LOCAL_13_VERSES_PENDING_DELIVERY",
+      "verification_status": "PASS_13_VERSES_AND_NOTION_READBACK",
       "regression": "test_audio_primary_module.py: deficient/excess label counts account for all 13 verses without splitting, normalization or replacement; verify_audio accepts honest PARTIAL; policy blocks TTS for mapping failure.",
-      "remaining": "同一ページへの挿入・読戻し",
+      "remaining": "なし（自動境界判定の原記録は保存）",
       "source_match": {
         "audio_base": "Tetzaveh-3"
       },
