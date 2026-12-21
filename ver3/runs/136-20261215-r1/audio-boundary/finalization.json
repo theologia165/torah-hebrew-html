@@ -2,36 +2,44 @@
   "schema_version": "1.0-boundary-finalization",
   "run_id": "136-20261215-r1",
   "input_sha256": "74f15eeae090f7d60d14cdad8c5d1a6a608676b635628b4c0c8571876c67babf",
-  "manifest_sha256": "c627e6cb4b5fedeada6705bf0310761b414bac2ba22495b7b2436ea6c1f49364",
-  "audio_sha256": {},
+  "manifest_sha256": "90eb0f6ab4f93d57b7ee488dcc1f72af0e3e9b6cf9f85643dc8e7ab7f0651d5a",
+  "audio_sha256": {
+    "28:31": "b61ad3824fa7bf077c092dac4bf23f06d51b0c18ca4cbc0f7adb1cfa7b6c87e7",
+    "28:32": "5b6f0dd7f0713a607e3c9fe600ac0e9d8212fdf50cd02e82c924bdf746385402",
+    "28:33": "72c6afa588fbad0bcf91c8bd989ebb8ac4ea3815e7d886c72bc1eb3b1db07180",
+    "28:34": "71d30c5ca915493a956f1bbf88fabd9051a5a7f51de44278d4259bc7f0fd4b2d",
+    "28:35": "22d163783552d4e250ff3529c06717cb65a74ad52087f3d523dcea915e7222df",
+    "28:36": "a2347ba1098d68761031a93d3d18c3a02703d32679aa5b9775729e9f261851b3",
+    "28:37": "f42d2e9492f09505ec5974f1e333b8ec2340e5599f5b62d0214ef7207b24db07",
+    "28:38": "177439da3a639a4149cf631a210c8c63866b4f132297f4da98785e5d90ff5614",
+    "28:39": "35aeb8d511f92e6f26872796f33af005301e94f7981d1a29f01e35a40e0452b2",
+    "28:40": "e0f1ddb0f7484d1a2cbde7d2a65ed47fd33fd4f5fc757e68087d6314bef84c30",
+    "28:41": "e3ff45cfd05281ed12642d5bc8c87f4c307f36440bbe690cfffe6ea7983a5516",
+    "28:42": "cbb72c9060d3eec435c10edefeaf96e06cd73a075f02c00c5e0202e501fa7dba",
+    "28:43": "454c91b5864584f580e4a60ec8c63b8f9a05361477f23b57750255943c5decaa"
+  },
   "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
   "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
   "full_content_verified": false,
   "delivery_allowed": true,
   "candidate_adopted": false,
   "repair_attempted": false,
-  "unresolved": [],
-  "missing_audio_refs": [
-    "28:31",
-    "28:32",
-    "28:33",
-    "28:34",
-    "28:35",
-    "28:36",
-    "28:37",
-    "28:38",
-    "28:39",
-    "28:40",
-    "28:41",
-    "28:42",
-    "28:43"
+  "unresolved": [
+    {
+      "edge": "28:41/head",
+      "status": "FAIL",
+      "reason": "Extra word אַהֲרֹן is included at the start, not matching the expected edge."
+    }
   ],
-  "workflow_notes": [],
-  "reviewer": "Work",
-  "reviewed_at": "2026-12-15T13:17:02Z",
-  "evidence": "実装音声0節・観察0件、欠落28:31–43の全13節を確認。Tetzaveh-3語位置ラベル181対本文182語で対応未確定。無観察を境界PASSとしない。usage.jsonは未作成(404)であり、音声API要求・詳査・修復は0。正しい境界秒を示す証拠がないため推測のcut/TTS代替を行わず、正常な本文・HTML・画像のPARTIAL配信のみ継続。音声欠落、原因未確定と残作業を未完了Gmailに明記し、production136を維持。",
-  "decision_sha256": "b490d042936044d096046b082d548f4cd860f5138d1ea4666da3c96bab39e91b",
-  "usage_sha256": "79a3b3688e52caea7b35dd26007d0dc08d856e96fed81dab2769c9c3078b0d60",
-  "report_sha256": "bc87be594e0bb26ce7b5e7576b4d997f95cb65b5f30461a6723e1377b087d835",
+  "missing_audio_refs": [],
+  "workflow_notes": [
+    "STALE_OR_INCOMPLETE_WORK_DECISION: review the current template"
+  ],
+  "reviewer": "Work / Hebrew audio review",
+  "reviewed_at": "2026-12-21T05:19:25Z",
+  "evidence": "全13節の配信用実体のSHA256一致を確認し、各節を通して聴取。41節頭の指摘は冒頭3語の直後に本文第4語 אַהֲרֹן が聞こえたもの。前節末 ולתפארת は混入せず、切り直し不要。31節はAmenを除外。43節末 אחריו まで収録。自動判定の警告は記録に残す。",
+  "decision_sha256": "aaf4b70126a095608ab01dec0e475df6dae527f829d706dd6816a194e9bb64ae",
+  "usage_sha256": "c7ce9c0db982d36a7f02609cd68b3b545e0bac668e920644ecff753acf619e43",
+  "report_sha256": "f9faa537ea93c1e933e9e00b9cfdcc20e5e0290878de70cdf2fcde50b75e33a6",
   "email_disclosure_required": true
 }

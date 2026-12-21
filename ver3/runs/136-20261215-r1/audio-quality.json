@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0-audio-quality",
   "run_id": "136-20261215-r1",
-  "status": "CONTENT_REVIEW_PENDING",
+  "status": "PASS",
   "machine_status": "PASS",
-  "content_status": "PENDING_OR_FAILED",
-  "AUDIO_VERIFICATION_COMPLETE": false,
+  "content_status": "PASS",
+  "AUDIO_VERIFICATION_COMPLETE": true,
   "input_sha256": "74f15eeae090f7d60d14cdad8c5d1a6a608676b635628b4c0c8571876c67babf",
   "manifest_sha256": "90eb0f6ab4f93d57b7ee488dcc1f72af0e3e9b6cf9f85643dc8e7ab7f0651d5a",
   "manifest_path": "ver3/runs/136-20261215-r1/audio/audio_manifest.json",
@@ -30,27 +30,13 @@
   "current_input_covered": true,
   "register_sha256": "93b72b112357a7cf99f4b289163769eb12e37869bc757e4ef6d054a1e0f22ab1",
   "review_path": "ver3/runs/136-20261215-r1/audio-content-review.json",
-  "review_sha256": null,
+  "review_sha256": "724fe1d39df0e8ecba24b21520ef9717da0f2029e6c0d6053ed19651477722bc",
   "matched_incidents": [
     "AUDIO-136-LABEL-COUNT"
   ],
   "regression_tests": "python ver3/scripts/test_audio_quality.py && python ver3/scripts/test_audio_primary_module.py && python ver3/scripts/test_audio_fallback_policy.py",
   "blocking_refs": [],
-  "pending_refs": [
-    "28:31",
-    "28:32",
-    "28:33",
-    "28:34",
-    "28:35",
-    "28:36",
-    "28:37",
-    "28:38",
-    "28:39",
-    "28:40",
-    "28:41",
-    "28:42",
-    "28:43"
-  ],
+  "pending_refs": [],
   "failed_refs": [],
   "verses": [
     {
@@ -79,7 +65,7 @@
         },
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -113,7 +99,7 @@
         },
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -147,7 +133,7 @@
         },
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -181,7 +167,7 @@
         },
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -210,7 +196,7 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -239,7 +225,7 @@
         },
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -273,7 +259,7 @@
         },
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -302,7 +288,7 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -326,7 +312,7 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -350,7 +336,7 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -374,7 +360,7 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -398,7 +384,7 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     },
     {
@@ -422,10 +408,10 @@
         "method": "verified_source_specific_verse_boundary",
         "profile_id": "TETZAVEH_3_136_20261221"
       },
-      "content_status": "PENDING",
+      "content_status": "PASS",
       "findings": []
     }
   ],
   "machine_output": "PASS: AUDIO acceptance implemented=13 failed=0 pockettorah=13 open_bible=0 ai=0 MAPPING=PASS SIGNAL=PASS SPEED=PASS_FOR_IMPLEMENTED MODEL_AUDIO=PENDING\n",
-  "next_action": "REVIEW_AUDIO_CONTENT"
+  "next_action": "READY_FOR_DELIVERY"
 }
