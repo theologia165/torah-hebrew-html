@@ -315,35 +315,35 @@ def main():
         if state.get('page_id') and json.loads((run/'json3.json').read_text())['children']!=payload['children']:
             prior=json.loads((run/'json3.json').read_text())
             got=children(state['page_id'],token)
-            old=prior['children']; new=payload['children']; left=0
-            while left<len(old) and left<len(new) and old[left]==new[left]: left+=1
-            right=0
-            while right<len(old)-left and right<len(new)-left and old[-1-right]==new[-1-right]: right+=1
-            old_middle=old[left:len(old)-right if right else len(old)]
-            new_middle=new[left:len(new)-right if right else len(new)]
-            assert not old_middle and new_middle and all(b['type']=='audio' for b in new_middle), 'PARTIAL repair may only insert missing audio blocks'
-            assert left>0, 'Cannot insert repaired media before first page block'
-            if len(got)==len(new):
-                # The prior attempt may have reached Notion and failed only
-                # while checkpointing JSON3. Accept that state after a full
-                # comparison instead of inserting the audio a second time.
-                verify(new,got,token)
-                print('RESUME_AUDIO_ALREADY_INSERTED: Notion matches repaired JSON3')
-            else:
-                verify(old,got,token)
-                # Notion API 2026-03-11 rejects the legacy top-level `after`
-                # field.  This narrow media-repair operation uses the stable
-                # 2022-06-28 append-children contract, which supports positional
-                # insertion without rebuilding or deleting any existing block.
-                insert_url=f'https://api.notion.com/v1/blocks/{state["page_id"]}/children'
-                insert_headers={'Authorization':f'Bearer {token}','Notion-Version':'2022-06-28','Content-Type':'application/json'}
-                insert_body={'after':got[left-1]['id'],'children':new_middle}
+            old, new = prior['children'], payload['children']
+            # A partial page may lack audio at several distinct headings.
+            # Validate the complete preimage (including any earlier insertions)
+            # before the first write. Never replace an existing block.
+            assert [x for x in old if x['type']!='audio'] == [x for x in new if x['type']!='audio'], 'Non-audio change'
+            expected, inserts = [], []
+            previous = 0
+            for block_item in new:
+                if previous < len(old) and old[previous] == block_item:
+                    previous += 1
+                else:
+                    assert block_item['type']=='audio' and expected and expected[-1]['type']=='heading_2', 'Unexpected partial edit'
+                    if len(expected) >= len(got) or got[len(expected)]['type'] != 'audio':
+                        inserts.append((len(expected)-1, block_item))
+                        continue
+                expected.append(block_item)
+            assert previous == len(old), 'Existing audio changed'
+            verify(expected,got,token)
+            insert_url=f'https://api.notion.com/v1/blocks/{state["page_id"]}/children'
+            insert_headers={'Authorization':f'Bearer {token}','Notion-Version':'2022-06-28','Content-Type':'application/json'}
+            for anchor, item in reversed(inserts):
+                insert_body={'after':got[anchor]['id'],'children':[item]}
                 inserted=requests.patch(insert_url,headers=insert_headers,json=insert_body,timeout=45)
                 if inserted.status_code==429:
                     time.sleep(min(float(inserted.headers.get('Retry-After','2')),4.0))
                     inserted=requests.patch(insert_url,headers=insert_headers,json=insert_body,timeout=45)
                 if inserted.status_code>=300:
-                    raise RuntimeError(f'Notion positional audio repair: {inserted.status_code} {inserted.text[:600]}')
+                    raise RuntimeError(f'Notion positional audio repair: {inserted.status_code}')
+                time.sleep(0.4)
             verify(new,children(state['page_id'],token),token)
             assert_audio_audit(payload,len(audio_by_ref))
             # JSON3 is a delivery artifact and legitimately changes when a

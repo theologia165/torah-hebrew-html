@@ -246,6 +246,10 @@ def main():
                     {'eligible_pockettorah_failure_codes': ['POCKETTORAH_SOURCE_TRUNCATED']})
                 assert choice['status'] == 'BLOCKED' and choice['selected_source'] is None
 
+    pinned = json.loads((Path(__file__).resolve().parents[1] / 'quality/audio/verse-boundaries.json').read_text())
+    tetz = next(p for p in pinned['profiles'] if p['audio_base']=='Tetzaveh-3')
+    cuts = pockettorah.verified_verse_boundaries(unmapped, dict(tetz), 230.66125, [{} for _ in range(14)])
+    assert len(cuts)==14 and cuts[0]['refined']==3.04 and cuts[-2]['refined']==202.51
     print('PASS: separated PocketTorah adapter and shared processing')
 
 

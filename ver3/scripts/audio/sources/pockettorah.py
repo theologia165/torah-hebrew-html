@@ -289,6 +289,17 @@ def build(data, output):
     ]
     word_counts = [len(verse['words']) for verse in data['verses']]
     total_words = sum(word_counts)
+    original_label_count = len(labels)
+    # This one recording sings two words under a single marker. Do not
+    # interpolate or expose an invented onset. Only verse cuts are used.
+    shared = (source_meta['audio_base'] == 'Tetzaveh-3'
+              and POCKETTORAH_SHA == '8a23287221dd535966ee9914de9a03e71769a469'
+              and source_meta['audio_sha256'] == 'e1fb3e4c3326bafb0d0d99b8e7294d6d85cbd1869f2a58ef03db59970354157d'
+              and source_meta['labels_sha256'] == 'f45411ede6f20b555222e951677723d5d0ff29bbfc145b24175bbec5f1f6edf8'
+              and total_words == 182 and len(labels) == 181)
+    if shared:
+        source_meta['label_alignment'] = 'SHARED_ANCHOR_28_43_O_VEGISHTAM'
+        labels = labels[:168] + [labels[167]] + labels[168:]
     if len(labels) not in (total_words, total_words + 1):
         # An unresolved label mapping is not a physical-source defect. Do
         # not guess an offset or trigger replacement speech. Account for
@@ -309,7 +320,7 @@ def build(data, output):
             'source': {
                 **source_meta, 'pockettorah_commit': POCKETTORAH_SHA,
                 'source_file': source.name, 'source_duration': duration(source),
-                'label_count': len(labels), 'word_count': total_words,
+                'label_count': original_label_count, 'word_count': total_words,
                 'out_of_audio_label_count': None,
                 'mapping_error': reason,
             },
@@ -364,6 +375,8 @@ def build(data, output):
             boundaries.append(boundary_meta(
                 word_onsets[cumulative[index]], silences))
     boundaries = verified_verse_boundaries(data, source_meta, source_duration, boundaries)
+    if shared and source_meta.get('verse_boundary_profile') != 'TETZAVEH_3_136_20261221':
+        fail('MAPPING: required reviewed Tetzaveh verse cuts unavailable')
     for index in range(1, len(boundaries)):
         if boundaries[index]['refined'] <= boundaries[index - 1]['refined']:
             fail(f'SIGNAL: non-monotonic boundary {index}')
@@ -476,7 +489,7 @@ def build(data, output):
             'pockettorah_commit': POCKETTORAH_SHA,
             'source_file': source.name,
             'source_duration': source_duration,
-            'label_count': len(labels),
+            'label_count': original_label_count,
             'word_count': total_words,
             'out_of_audio_label_count': len(outside),
         },
