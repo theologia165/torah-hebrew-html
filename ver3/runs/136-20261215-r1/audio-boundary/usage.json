@@ -147,13 +147,34 @@
     },
     {
       "id": 5,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 4.0,
       "reserved_usd": 0.0189675,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "6c9c2c5abe42132f8a170c65b3e78d9010d15545024e9483b490f2a7628725b9"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_b2d866f7dee8432fa4964607b36343db",
+      "usage": {
+        "prompt_tokens": 323,
+        "completion_tokens": 62,
+        "total_tokens": 385,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 39,
+          "text_tokens": 284,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 62
+        }
+      },
+      "actual_usd": 0.002578
     }
   ],
   "cache": {
@@ -326,9 +347,11 @@
       "suggested_cut_seconds": null
     },
     "6c9c2c5abe42132f8a170c65b3e78d9010d15545024e9483b490f2a7628725b9": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לוֹ וּלְזַרְעוֹ אַחֲרָיו",
+      "evidence": "The ending words are clearly audible and match the expected tail phrase.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     }
   }
 }
