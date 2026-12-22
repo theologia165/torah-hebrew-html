@@ -248,6 +248,17 @@
         }
       },
       "actual_usd": 0.005308
+    },
+    {
+      "id": 8,
+      "status": "RESERVED",
+      "audio_seconds": 18.0,
+      "reserved_usd": 0.042005,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "8c9e1842e14980a9585b01597c233376658ac8d17316f63a62d6ea430e5d37f2",
+        "b2f24eb828cb39aa7a394ee2fad93e88876fa5f6d53045854a1e44b809200544"
+      ]
     }
   ],
   "cache": {
@@ -516,6 +527,16 @@
       "evidence": "The clip clearly ends with הַנֹּגֵעַ בַּמִּזְבֵּחַ יִקְדָּשׁ as expected.",
       "request_id": 7,
       "suggested_cut_seconds": null
+    },
+    "8c9e1842e14980a9585b01597c233376658ac8d17316f63a62d6ea430e5d37f2": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "b2f24eb828cb39aa7a394ee2fad93e88876fa5f6d53045854a1e44b809200544": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
