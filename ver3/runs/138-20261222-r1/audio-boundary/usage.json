@@ -251,14 +251,35 @@
     },
     {
       "id": 8,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 18.0,
       "reserved_usd": 0.042005,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "8c9e1842e14980a9585b01597c233376658ac8d17316f63a62d6ea430e5d37f2",
         "b2f24eb828cb39aa7a394ee2fad93e88876fa5f6d53045854a1e44b809200544"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_ba9ba948ee11428d8b126a22cc63a5f2",
+      "usage": {
+        "prompt_tokens": 568,
+        "completion_tokens": 117,
+        "total_tokens": 685,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 180,
+          "text_tokens": 388,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 117
+        }
+      },
+      "actual_usd": 0.0079
     }
   ],
   "cache": {
@@ -529,14 +550,18 @@
       "suggested_cut_seconds": null
     },
     "8c9e1842e14980a9585b01597c233376658ac8d17316f63a62d6ea430e5d37f2": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְלָקַחְתָּ אֵת הָאַיִל",
+      "evidence": "The clip begins clearly with ולקחת את האיל as expected.",
+      "request_id": 8,
+      "suggested_cut_seconds": null
     },
     "b2f24eb828cb39aa7a394ee2fad93e88876fa5f6d53045854a1e44b809200544": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "בָם אֶת יָדָֽם",
+      "evidence": "The clip ends with במ את ידם before continuing into the next verse.",
+      "request_id": 8,
+      "suggested_cut_seconds": null
     }
   }
 }

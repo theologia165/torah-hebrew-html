@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0-work-boundary-decision",
+  "run_id": "138-20261222-r1",
+  "report_sha256": "b71e6288edeb592b57c07765622216b69df81657826806a70846ed70c5919e18",
+  "action": "INSPECT_CONTEXT",
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-22T13:12:43Z",
+  "evidence": "全19節38冒頭/末尾観察を判断。36件PASS、2件FAILだが、29:19/headは4秒内に先頭語しか入らない可能性、29:29/tailは期待3語の先頭bamが抜粋内側で切れた可能性があり、外側境界の欠落とはまだ断定できない。詳査はこの1回だけ、問題2箇所に限定。原音上の周辺を確認し、確実な境界秒がなければ推測cutをせずDELIVER_CURRENTへ進む。予算は既存台帳を保持し上限を越えるAPI呼出しは行わない。",
+  "edges": [
+    "29:19/head",
+    "29:29/tail"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "138-20261222-r1",
+  "input_sha256": "5ff640c46188afb40428bff5d4e0ef815ea5220c579ed09b0e4d2ce3e4353051",
+  "manifest_sha256": "f594a1f146be3307a03fa5f0612636dfd7fb9a6501b32c200a9bd2081e772388",
+  "audio_sha256": {
+    "29:19": "17f9c6bdf40a0235ed29b4bb7a794b300bf88245c0808f95f7a64e36f5f38b11",
+    "29:20": "7c8656484969e754622ac1d3b631ca7c865394d9908d6e7eca319c89bb9e8386",
+    "29:21": "d292e96f429cf830197c6f3ebfa853151d1524a9162252ff710a4e6fd1109cbf",
+    "29:22": "c9aa07c6d871770651044cccde8894e0c22da9a192184f0ad8db2c9621cf4875",
+    "29:23": "457aeb940b154350ae5ca485eb519bdb8680f759685b38ca880710b7003198e5",
+    "29:24": "f3c23793f54997e83af8521ea3e8d4df28271b5bba0093825383ce4f945a5ea0",
+    "29:25": "b7b795e3a0fa6a827852067de094b4a0e0bcebe80a2024e83f8fb5e344b4e7f9",
+    "29:26": "97ab06eb9ed642839393564de0b54ca2afccfd2a61a238c3a469ebe69d1a5ea8",
+    "29:27": "2416dc713d7891f658463f5d94f022646db84c4cb14f79f691221feef518f365",
+    "29:28": "e063f1b42f7724e8624901718300dfdb904a3ba41c28288a877c759c9fc8fba2",
+    "29:29": "baba505117d9b377e52440942250d4de820041e8f09723328672dacc87039171",
+    "29:30": "09e33e77f97c27de3eb550649dddb9fb122f3a417fa4b0ee5b1d72bf45a94267",
+    "29:31": "9e2c44212a5c428e095b111ceae0d7fbe703d8106721a6e20d5862e0f100f2a7",
+    "29:32": "46ba758204af8209b26fa63ac75160bf905bb498271c568afb9cfefc24e722a2",
+    "29:33": "cd5812872ecebff0f2d1163eb644a2fb91c07f1a8b541413c7fc656f757be6cb",
+    "29:34": "419d025efa09a6a896bd35c5c27471d988cddc969db38edb317f7fcc944c7f05",
+    "29:35": "92031835a0efb9bed1b7bd3ebbae84b8b6857921708f453a649bc582d18278cb",
+    "29:36": "1a8e4cf72feb9559c308bdea1e92c35b704523e77d20ea0e1bca199eaba03f85",
+    "29:37": "d539a2a3be6141f3afce2f120d75900fe80da78ba4cc682753deb332d2fc5429"
+  },
+  "observations": [
+    {
+      "id": "29:19/head/context",
+      "ref": "29:19",
+      "side": "context",
+      "audio_sha256": "f3c4341a1d973c68e65afaf75a7438c6fcf7d7360314eeae9630004b2c9b3545",
+      "start": 0,
+      "end": 6.0,
+      "cut_seconds": 0.0,
+      "source_cut_seconds": 0.0,
+      "expected": "וְלָקַחְתָּ אֵת הָאַיִל",
+      "other_edge": "",
+      "expected_order": "other_edge then expected",
+      "cache_key": "8c9e1842e14980a9585b01597c233376658ac8d17316f63a62d6ea430e5d37f2",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְלָקַחְתָּ אֵת הָאַיִל",
+        "evidence": "The clip begins clearly with ולקחת את האיל as expected.",
+        "request_id": 8,
+        "suggested_cut_seconds": null
+      }
+    },
+    {
+      "id": "29:29/tail/context",
+      "ref": "29:29",
+      "side": "context",
+      "audio_sha256": "f3c4341a1d973c68e65afaf75a7438c6fcf7d7360314eeae9630004b2c9b3545",
+      "start": 227.934037,
+      "end": 239.934037,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 233.934037,
+      "expected": "בָם אֶת יָדָֽם",
+      "other_edge": "שִׁבְעַת יָמִים יִלְבָּשָׁם",
+      "expected_order": "expected then other_edge",
+      "cache_key": "b2f24eb828cb39aa7a394ee2fad93e88876fa5f6d53045854a1e44b809200544",
+      "observation": {
+        "status": "PASS",
+        "heard": "בָם אֶת יָדָֽם",
+        "evidence": "The clip ends with במ את ידם before continuing into the next verse.",
+        "request_id": 8,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}
