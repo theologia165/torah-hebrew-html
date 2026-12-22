@@ -46,9 +46,9 @@ header .ui-language{margin-left:auto}
 <span class="spacer"></span><span id="feedback" role="status"></span><button id="copy" data-ui-text="箇所コードをコピー">箇所コードをコピー</button>
 </nav>
 <div class="examples row"><b data-ui-text="対応例">対応例</b>
-<a href="#1/wlc/Gen/4:8">創世記 4:8</a><a href="#1/wlc/Ps/10:1">詩編の番号差</a>
-<a href="#1/lxx/exodus/38:15">出エジプト記の複数節</a><a href="#1/lxx/jeremiah-lxx/38:36">エレミヤ書の章移動</a><a href="#1/wlc/Dan/2:4">ダニエル書の異なる本文</a>
-<a href="#1/lxx/psalms-lxx/151:1">対応なし</a><a href="#1/lxx/2-esdras/17:68">接続未解決</a></div>
+<a href="#1/wlc/Gen/4:8" data-ui-text="創世記" data-ui-book="Gen" data-ui-suffix=" 4:8">創世記 4:8</a><a href="#1/wlc/Ps/10:1" data-ui-text="詩編の番号差">詩編の番号差</a>
+<a href="#1/lxx/exodus/38:15" data-ui-text="出エジプト記の複数節">出エジプト記の複数節</a><a href="#1/lxx/jeremiah-lxx/38:36" data-ui-text="エレミヤ書の章移動">エレミヤ書の章移動</a><a href="#1/wlc/Dan/2:4" data-ui-text="ダニエル書の異なる本文">ダニエル書の異なる本文</a>
+<a href="#1/lxx/psalms-lxx/151:1" data-ui-text="対応なし">対応なし</a><a href="#1/lxx/2-esdras/17:68" data-ui-text="接続未解決">接続未解決</a></div>
 <div class="grid" id="panels" aria-live="polite"><span data-ui-text="本文と節対応表を展開しています…">本文と節対応表を展開しています…</span></div>
 <aside id="proof"></aside>
 <details><summary data-ui-text="この画面について・出典と利用条件">この画面について・出典と利用条件</summary>
@@ -83,6 +83,11 @@ const dtUiMessages = {
   '原語の単語を選ぶと辞書を開けます。右クリックまたは長押しで用例を検索できます。':['Select a word in the original text to look it up. Right-click or press and hold to search its occurrences.','원문 단어를 선택하면 사전을 볼 수 있습니다. 우클릭하거나 길게 눌러 용례를 검색하세요.','选择原文词语可查词典。右键点击或长按可搜索用例。','選取原文詞語可查辭典。按右鍵或長按可搜尋用例。','Chọn một từ nguyên ngữ để tra từ điển. Nhấp chuột phải hoặc nhấn giữ để tìm lần xuất hiện.','Selecione uma palavra do original para consultar o dicionário. Clique com o botão direito ou mantenha pressionado para pesquisar ocorrências.'],
   '検索欄には語句や聖書箇所を入力できます。しおりや共有でこの箇所に戻れます。':['Enter a word or verse reference in the search box. Use bookmarks or Share to return to the passage later.','검색창에 단어나 성경 구절을 입력하세요. 책갈피 또는 공유로 나중에 이 구절을 다시 열 수 있습니다.','在搜索框中输入词语或经文出处。使用书签或分享可稍后返回此处。','在搜尋欄輸入詞語或經文出處。使用書籤或分享可於稍後返回此處。','Nhập từ hoặc địa chỉ Kinh Thánh vào ô tìm kiếm. Dùng dấu trang hoặc liên kết chia sẻ để quay lại đoạn này.','Digite uma palavra ou referência no campo de busca. Use marcadores ou o compartilhamento para voltar à passagem depois.'],
   '←／→ で節を移動し、/ で検索欄を開きます。':['Use ← and → to change verses, and / to focus search.','←/→ 키로 절을 이동하고 / 키로 검색창을 여세요.','用 ← 或 → 切换经节，用 / 聚焦搜索框。','用 ← 或 → 切換經節，用 / 聚焦搜尋欄。','Dùng ← hoặc → để đổi câu và / để mở tìm kiếm.','Use ← ou → para navegar entre versículos e / para ir à busca.'],
+  '聖書選択で版を追加し、行をドラッグして順序を変更できます。全巻対照は七十人訳とWLCの節番号を比較します。':['Use Choose editions to add editions and drag the rows to reorder them. The Full concordance compares verse numbers in the Septuagint and WLC.','성경 판본 선택으로 판본을 추가하고 행을 드래그해 순서를 바꿀 수 있습니다. 전권 대조는 칠십인역과 WLC의 절 번호를 비교합니다.','在版本选择中添加版本，并拖动各行调整顺序。全卷对照可比较七十士译本和 WLC 的节编号。','在版本選擇中新增版本，並拖曳各列調整順序。全卷對照可比較七十士譯本與 WLC 的節編號。','Chọn các bản Kinh Thánh để thêm và kéo các hàng để đổi thứ tự. Đối chiếu toàn bộ so sánh số câu của Bản Bảy Mươi và WLC.','Selecione edições e arraste as linhas para reordená-las. A concordância completa compara a numeração da Septuaginta e do WLC.'],
+  '辞書・文法のタブで資料を切り替えます。下線付きの聖句を選ぶと本文に移動します。':['Use the Dictionary and Grammar tabs to switch resources. Select an underlined verse reference to view the passage.','사전과 문법 탭에서 자료를 바꿀 수 있습니다. 밑줄이 있는 성구를 선택하면 해당 본문으로 이동합니다.','使用词典和语法选项卡切换资料。选择带下划线的经文出处可跳到该处。','使用辭典與文法分頁切換資料。選取帶底線的經文出處可前往該處。','Dùng các tab Từ điển và Ngữ pháp để đổi tài liệu. Chọn địa chỉ gạch chân để mở đoạn Kinh Thánh.','Use as abas Dicionário e Gramática para trocar de recurso. Selecione uma referência sublinhada para abrir a passagem.'],
+  '新約・写本では版や写本を検索できます。補いと推定は表示で区別します。':['Use NT manuscripts to find editions and witnesses. Supplied text and inferred readings are marked separately.','신약 사본 메뉴에서 판본과 사본을 찾을 수 있습니다. 보충 본문과 추정 독법에는 각각 표시가 붙습니다.','可在新约与抄本中搜索版本和抄本。补写文本和推测读法分别标记。','可在新約與抄本中搜尋版本和抄本。補寫文本與推測讀法分別標記。','Dùng Thủ bản Tân Ước để tìm ấn bản và thủ bản. Phần bổ sung và cách đọc suy đoán có ký hiệu riêng.','Use Manuscritos do NT para buscar edições e manuscritos. Texto suprido e leituras inferidas recebem marcações distintas.'],
+  '文字サイズや欄の幅を調整できます。共有では開いている箇所と検索条件を保存できます。':['Adjust text size or drag a divider to resize panels. Share preserves the open passage and search settings.','글자 크기를 바꾸거나 구분선을 드래그해 패널 크기를 조절하세요. 공유로 현재 구절과 검색 조건을 저장할 수 있습니다.','可调整字号或拖动分隔线调整面板大小。分享可保存当前经文和搜索条件。','可調整字級或拖曳分隔線調整面板大小。分享可儲存目前經文與搜尋條件。','Đổi cỡ chữ hoặc kéo vạch chia để đổi kích thước bảng. Chia sẻ lưu đoạn đang mở và điều kiện tìm kiếm.','Ajuste o tamanho do texto ou arraste uma divisória. Compartilhar preserva a passagem aberta e os filtros de busca.'],
+  '聖書注解は開いている節に連動します。音源がある節は朗読でき、人物アイコンからログインできます。':['Commentary follows the current verse. Play audio where available, and use the person icon to sign in.','성경 주석은 현재 절을 따라갑니다. 음원이 있으면 재생할 수 있으며 사람 아이콘에서 로그인합니다.','圣经注释随当前经节切换。有音频时可播放朗读，点击人物图标可登录。','聖經註釋隨目前經節切換。有音訊時可播放朗讀，按人物圖示可登入。','Chú giải đi theo câu hiện tại. Phát âm thanh khi có sẵn và dùng biểu tượng hình người để đăng nhập.','O comentário acompanha o versículo atual. Reproduza o áudio quando disponível e use o ícone de pessoa para entrar.'],
   'この状態を共有':['Share this view','이 화면 공유','分享当前视图','分享目前檢視','Chia sẻ chế độ xem này','Compartilhar esta visualização'],
   'ページをSNSで共有':['Share page on social media','페이지를 SNS로 공유','在社交媒体上分享页面','在社群媒體分享頁面','Chia sẻ trang lên mạng xã hội','Compartilhar página nas redes sociais'],
   '共有':['Share','공유','分享','分享','Chia sẻ','Compartilhar'],
@@ -124,6 +129,19 @@ const dtUiMessages = {
   '連続表示':['Continuous','연속 보기','连续阅读','連續閱讀','Đọc liên tục','Leitura contínua'],
   '並列表示':['Parallel','병렬 보기','并排对照','並排對照','Đọc đối chiếu','Leitura paralela'],
   '聖書選択':['Choose editions','성경 판본 선택','选择圣经版本','選擇聖經版本','Chọn bản Kinh Thánh','Selecionar edições'],
+  '口語訳聖書':['Japanese Colloquial Bible','일본어 구어역 성경','日语口语译本','日語口語譯本','Kinh Thánh tiếng Nhật (Kōgo)','Bíblia japonesa coloquial'],
+  'ネストレ 1904':['Nestle 1904','네슬레 1904','奈斯特莱 1904','奈斯特萊 1904','Nestle 1904','Nestle 1904'],
+  'タルグム・オンケロス':['Targum Onkelos','타르굼 온켈로스','昂克罗斯塔古姆','昂克羅斯塔古姆','Targum Onkelos','Targum Onkelos'],
+  'タルグム・ヨナタン（預言書）':['Targum Jonathan (Prophets)','타르굼 요나단 (예언서)','约拿单塔古姆（先知书）','約拿單塔古姆（先知書）','Targum Jonathan (Các Tiên Tri)','Targum Jônatas (Profetas)'],
+  'タルグム・偽ヨナタン':['Targum Pseudo-Jonathan','타르굼 위(僞)요나단','伪约拿单塔古姆','偽約拿單塔古姆','Targum Giả Jonathan','Targum Pseudo-Jônatas'],
+  'タルグム・ネオフィティ':['Targum Neofiti','타르굼 네오피티','尼奥菲蒂塔古姆','尼奧菲蒂塔古姆','Targum Neofiti','Targum Neofiti'],
+  'サマリヤ五書':['Samaritan Pentateuch','사마리아 오경','撒玛利亚五经','撒馬利亞五經','Ngũ Kinh Sa-ma-ri','Pentateuco Samaritano'],
+  '（先頭に固定）':['(pinned first)','(맨 앞에 고정)','（固定在首位）','（固定在首位）','(ghim ở đầu)','(fixado no início)'],
+  '表示する版':['Editions to display','표시할 판본','要显示的版本','要顯示的版本','Các bản để hiển thị','Edições para exibir'],
+  '表示順はドラッグ、または Alt＋↑↓ で変更できます。':['Drag to reorder, or use Alt+↑/↓.','드래그하거나 Alt+↑/↓로 순서를 바꾸세요.','拖动或按 Alt+↑/↓ 调整顺序。','拖曳或按 Alt+↑/↓ 調整順序。','Kéo để sắp xếp lại hoặc dùng Alt+↑/↓.','Arraste ou use Alt+↑/↓ para reordenar.'],
+  '標準':['Reset to default','기본값으로','恢复默认','恢復預設','Về mặc định','Voltar ao padrão'],
+  '小さく':['Smaller','작게','缩小','縮小','Nhỏ hơn','Diminuir'],
+  '大きく':['Larger','크게','放大','放大','Lớn hơn','Aumentar'],
   '連続表示の聖書':['Edition for continuous reading','연속 보기 판본','连续阅读版本','連續閱讀版本','Bản đọc liên tục','Edição para leitura contínua'],
   '本文の文字サイズ':['Text size','본문 글자 크기','经文字号','經文字級','Cỡ chữ văn bản','Tamanho do texto'],
   'この節をコピー':['Copy this verse','이 절 복사','复制此节','複製此節','Sao chép câu này','Copiar versículo'],
@@ -176,11 +194,146 @@ const dtUiMessages = {
   '再生速度':['Playback speed','재생 속도','播放速度','播放速度','Tốc độ phát','Velocidade de reprodução'],
   '連続':['Continuous','연속','连续','連續','Liên tục','Contínuo'],
   '次の節へ進みながら連続再生':['Continue playback across verses','다음 절로 이동하며 연속 재생','继续播放后续经节','繼續播放後續經節','Phát liên tục qua các câu','Continuar a reprodução entre versículos'],
+  '朝一トーラー':['Morning Torah','아침 토라','晨间托拉','晨間托拉','Torah buổi sáng','Torá da manhã'],
+  '朝一トーラーの索引':['Morning Torah index','아침 토라 색인','晨间托拉索引','晨間托拉索引','Mục lục Torah buổi sáng','Índice da Torá da manhã'],
+  '回を選ぶ':['Choose an episode','회차 선택','选择一期','選擇一期','Chọn một kỳ','Selecionar episódio'],
+  '索引を読み込めませんでした。':['Could not load the index.','색인을 불러올 수 없습니다.','无法加载索引。','無法載入索引。','Không tải được mục lục.','Não foi possível carregar o índice.'],
+  '解説を読み込めませんでした。':['Could not load the commentary.','해설을 불러올 수 없습니다.','无法加载解释。','無法載入解說。','Không tải được phần giải thích.','Não foi possível carregar o comentário.'],
+  '記事を開く':['Open article','글 열기','打开文章','開啟文章','Mở bài viết','Abrir artigo'],
+  '月額500円会員のご案内':['Membership · ¥500/month','월 500엔 회원 안내','每月500日元会员说明','每月500日圓會員說明','Thông tin thành viên 500 yên/tháng','Assinatura · ¥500/mês'],
+  'このアリヤーの詳しい解説は、Midrash Labの月額500円会員になると読めます。':['Full commentary for this aliyah is available with a ¥500/month Midrash Lab membership.','이 알리야의 자세한 해설은 월 500엔 Midrash Lab 회원이 읽을 수 있습니다.','Midrash Lab 每月500日元会员可阅读此段妥拉的详细解释。','Midrash Lab 每月500日圓會員可閱讀這段妥拉的詳細解說。','Thành viên Midrash Lab với phí 500 yên/tháng có thể đọc chú giải đầy đủ của phần aliyah này.','O comentário completo desta aliyah está disponível na assinatura Midrash Lab de ¥500/mês.'],
+  'この回の解説には会員アカウントが必要です。':['An account is required to read this commentary.','이 해설을 읽으려면 회원 계정이 필요합니다.','阅读此解释需要会员账户。','閱讀此解說需要會員帳號。','Cần có tài khoản để đọc phần giải thích này.','É necessária uma conta para ler este comentário.'],
+  '会員情報を確認':['Check membership','회원 정보 확인','查看会员信息','查看會員資訊','Kiểm tra tài khoản thành viên','Consultar assinatura'],
+  '出典':['Source','출처','来源','來源','Nguồn','Fonte'],
   'この節の終わりで停止':['Stop at the end of this verse','이 절의 끝에서 정지','在此节结束时停止','在此節結束時停止','Dừng khi hết câu này','Parar no fim deste versículo'],
   '新約・写本を選択':['Choose NT edition or manuscript','신약 판본 또는 사본 선택','选择新约版本或抄本','選擇新約版本或抄本','Chọn bản Tân Ước hoặc thủ bản','Selecionar edição ou manuscrito do NT'],
   '新約・写本':['NT manuscripts','신약 사본','新约与抄本','新約與抄本','Thủ bản Tân Ước','Manuscritos do NT'],
+  '新約本文・写本を選択':['Choose New Testament editions and manuscripts','신약 본문과 사본 선택','选择新约文本和抄本','選擇新約文本與抄本','Chọn bản văn và thủ bản Tân Ước','Selecionar textos e manuscritos do Novo Testamento'],
+  '写本の読み方':['Reading manuscripts','사본 읽는 법','抄本阅读说明','抄本閱讀說明','Cách đọc thủ bản','Como ler manuscritos'],
+  '並列表示に反映':['Apply to parallel view','병렬 보기에 적용','应用到并排对照','套用至並排對照','Áp dụng vào chế độ đối chiếu','Aplicar à leitura paralela'],
+  '写本':['Manuscripts','사본','抄本','抄本','Thủ bản','Manuscritos'],
+  '刊行本文':['Published editions','출판 본문','刊行文本','刊行文本','Ấn bản đã xuất bản','Edições publicadas'],
+  'すべて':['All','모두','全部','全部','Tất cả','Todos'],
+  '開く':['Open','열기','打开','開啟','Mở','Abrir'],
+  '完了':['Done','완료','完成','完成','Xong','Concluir'],
+  'テキストを選択してコピー':['Select and copy text','텍스트 선택 후 복사','选择并复制文本','選取並複製文字','Chọn và sao chép văn bản','Selecionar e copiar texto'],
+  '共有先を選択':['Choose where to share','공유 대상 선택','选择分享平台','選擇分享平台','Chọn nơi chia sẻ','Escolher onde compartilhar'],
+  'しおりを追加しました':['Bookmark added','책갈피를 추가했습니다','已添加书签','已新增書籤','Đã thêm dấu trang','Marcador adicionado'],
+  'しおりを外しました':['Bookmark removed','책갈피를 삭제했습니다','已移除书签','已移除書籤','Đã xóa dấu trang','Marcador removido'],
+  '版名・写本番号・書名を検索':['Search editions, manuscripts or books','판본·사본 번호·책 이름 검색','搜索版本、抄本编号或书卷','搜尋版本、抄本編號或書卷','Tìm ấn bản, thủ bản hoặc sách','Buscar edição, manuscrito ou livro'],
+  'P52、シナイ、ヨハネ など':['e.g. P52, Sinaiticus, John','예: P52, 시내 사본, 요한복음','如 P52、西奈抄本、约翰福音','如 P52、西奈抄本、約翰福音','Ví dụ: P52, Sinaiticus, Giăng','Ex.: P52, Sinaítico, João'],
+  '資料の種類':['Source type','자료 유형','资料类型','資料類型','Loại tài liệu','Tipo de fonte'],
+  'この節の資料':['Sources for this verse','이 절의 자료','此节的资料','此節的資料','Tài liệu cho câu này','Fontes deste versículo'],
+  '本文・対訳':['Editions and translations','본문·번역','版本与译文','版本與譯文','Ấn bản và bản dịch','Edições e traduções'],
+  'パピルス':['Papyri','파피루스','纸莎草抄本','紙莎草抄本','Thủ bản giấy cói','Papiros'],
+  '大文字写本':['Majuscule manuscripts','대문자 사본','大写字母抄本','大寫字母抄本','Thủ bản chữ hoa','Manuscritos maiúsculos'],
+  'その他の資料':['Other sources','기타 자료','其他资料','其他資料','Tài liệu khác','Outras fontes'],
+  'ギリシャ語新約本文':['Greek New Testament editions','그리스어 신약 본문','希腊文新约版本','希臘文新約版本','Các ấn bản Tân Ước tiếng Hy Lạp','Edições gregas do Novo Testamento'],
+  'オストラコン':['Ostraca','오스트라카','陶片文献','陶片文獻','Văn bản trên mảnh gốm','Óstracos'],
+  '引用・抜粋資料':['Quotations and excerpts','인용·발췌 자료','引文与摘录','引文與摘錄','Trích dẫn và trích đoạn','Citações e excertos'],
+  '著作中の引用':['Quotations in other works','저작물의 인용','其他著作中的引文','其他著作中的引文','Trích dẫn trong tác phẩm khác','Citações em outras obras'],
+  '新約27書':['27 New Testament books','신약 27권','新约27卷','新約27卷','27 sách Tân Ước','27 livros do Novo Testamento'],
+  'ヨハネ 1–3章（抜粋）':['John 1–3 (excerpt)','요한복음 1–3장 (발췌)','约翰福音1–3章（选段）','約翰福音1–3章（選段）','Giăng 1–3 (trích đoạn)','João 1–3 (trecho)'],
+  '本文あり':['Text available','본문 있음','有经文','有經文','Có văn bản','Texto disponível'],
+  '節なし':['Verse absent','해당 절 없음','无此节','無此節','Không có câu','Versículo ausente'],
+  '注記あり':['Note available','주석 있음','有注记','有註記','Có ghi chú','Nota disponível'],
+  '記録なし':['No record','기록 없음','无记录','無紀錄','Không có bản ghi','Sem registro'],
+  '該当する資料がありません。':['No matching sources.','해당 자료가 없습니다.','没有匹配的资料。','找不到相符的資料。','Không tìm thấy tài liệu phù hợp.','Nenhuma fonte corresponde.'],
+  '{number} 件':['{number} results','{number}건','{number} 项','{number} 筆','{number} kết quả','{number} resultados'],
+  '{number} 件を選択':['{number} selected','{number}개 선택','已选 {number} 项','已選 {number} 項','Đã chọn {number}','{number} selecionados'],
+  '前へ':['Previous','이전','上一项','上一項','Trước','Anterior'],
+  '次へ':['Next','다음','下一项','下一項','Tiếp','Próximo'],
+  '前の収録節':['Previous included verse','이전 수록 절','上一收录节','上一收錄節','Câu có sẵn trước','Versículo incluído anterior'],
+  '次の収録節':['Next included verse','다음 수록 절','下一收录节','下一收錄節','Câu có sẵn tiếp theo','Próximo versículo incluído'],
+  '補いを含む':['Includes supplied text','보충 본문 포함','含补写文本','含補寫文本','Có phần bổ sung','Inclui texto suprido'],
+  '推定含む':['Includes inferred readings','추정 독법 포함','含推测读法','含推測讀法','Có cách đọc suy đoán','Inclui leituras inferidas'],
+  '補助訳':['Supporting translation','보조 번역','辅助译文','輔助譯文','Bản dịch tham khảo','Tradução de apoio'],
+  'しおりを読み込めませんでした。':['Could not load bookmarks.','책갈피를 불러올 수 없습니다.','无法加载书签。','無法載入書籤。','Không tải được dấu trang.','Não foi possível carregar os marcadores.'],
+  'しおりを読み込んでいます…':['Loading bookmarks…','책갈피를 불러오는 중…','正在加载书签…','正在載入書籤…','Đang tải dấu trang…','Carregando marcadores…'],
+  'しおりはまだありません。':['No bookmarks yet.','아직 책갈피가 없습니다.','还没有书签。','還沒有書籤。','Chưa có dấu trang.','Ainda não há marcadores.'],
+  '履歴はまだありません。':['No reading history yet.','아직 열람 기록이 없습니다.','还没有阅读历史。','還沒有閱讀紀錄。','Chưa có lịch sử đọc.','Ainda não há histórico de leitura.'],
+  '再読み込み':['Reload','다시 불러오기','重新加载','重新載入','Tải lại','Recarregar'],
+  'このブラウザーのしおりを取り込む':['Import bookmarks from this browser','이 브라우저의 책갈피 가져오기','导入此浏览器的书签','匯入此瀏覽器的書籤','Nhập dấu trang từ trình duyệt này','Importar marcadores deste navegador'],
+  '目次':['Contents','목차','目录','目錄','Mục lục','Sumário'],
+  '注解の収録箇所':['Commentary coverage','주석 수록 범위','注释收录经文','註釋收錄經文','Các đoạn có chú giải','Passagens com comentários'],
+  '読み込み中…':['Loading…','불러오는 중…','正在加载…','正在載入…','Đang tải…','Carregando…'],
+  '固定':['Pin','고정','固定','固定','Ghim','Fixar'],
+  '固定中':['Pinned','고정됨','已固定','已固定','Đã ghim','Fixado'],
+  'この節の注解を固定':['Pin commentary for this verse','이 절의 주석 고정','固定此节注释','固定此節註釋','Ghim chú giải của câu này','Fixar comentário deste versículo'],
+  '固定を解除して本文に追従':['Unpin and follow the Bible text','고정을 풀고 성경 본문 따라가기','取消固定并跟随经文','取消固定並跟隨經文','Bỏ ghim và theo văn bản Kinh Thánh','Desafixar e acompanhar o texto bíblico'],
+  '詳しい解説':['Full commentary','자세한 해설','详细解释','詳細解說','Giải thích chi tiết','Comentário completo'],
+  '対応する注解が見つかりません。':['No commentary was found for this passage.','이 구절의 주석을 찾을 수 없습니다.','未找到此段经文的注释。','找不到此段經文的註釋。','Không tìm thấy chú giải cho đoạn này.','Nenhum comentário encontrado para esta passagem.'],
+  '古典注解':['Classical commentary','고전 주석','古典注释','古典註釋','Chú giải cổ điển','Comentário clássico'],
+  '教父の注解':['Patristic commentary','교부 주석','教父注释','教父註釋','Chú giải Giáo phụ','Comentário patrístico'],
+  '資料内を検索':['Search this resource','자료 안에서 검색','搜索此资料','搜尋此資料','Tìm trong tài liệu','Buscar neste recurso'],
+  '個人の辞書・文法書を追加':['Add a personal dictionary or grammar','개인 사전·문법서 추가','添加个人词典或语法书','新增個人辭典或文法書','Thêm từ điển hoặc ngữ pháp cá nhân','Adicionar dicionário ou gramática pessoal'],
+  '辞書・文法書の追加は月額500円会員向けです':['Importing dictionaries and grammars is included in the ¥500/month membership.','사전·문법서 추가는 월 500엔 회원 기능입니다.','每月500日元会员可导入词典和语法书。','每月500日圓會員可匯入辭典與文法書。','Thành viên 500 yên/tháng có thể nhập từ điển và sách ngữ pháp.','A importação de dicionários e gramáticas faz parte da assinatura de ¥500/mês.'],
+  '文法書の目次':['Grammar contents','문법서 목차','语法书目录','文法書目錄','Mục lục sách ngữ pháp','Sumário da gramática'],
+  '見出し語・Strong番号・頁':['Headword, Strong number or page','표제어·스트롱 번호·쪽','词条、Strong 编号或页码','詞條、Strong 編號或頁碼','Mục từ, số Strong hoặc trang','Verbete, número Strong ou página'],
+  '見出し語':['Headword','표제어','词条','詞條','Mục từ','Verbete'],
+  '節番号・本文':['Section number or text','절 번호 또는 본문','节号或文本','節號或文本','Số mục hoặc văn bản','Número da seção ou texto'],
+  '語句・頁・画像番号（n26）':['Term, page or image number (n26)','단어·쪽·이미지 번호 (n26)','词语、页码或图片编号（n26）','詞語、頁碼或圖片編號（n26）','Từ, trang hoặc số ảnh (n26)','Termo, página ou número da imagem (n26)'],
+  'CNTR の記録では、この節はありません。':['CNTR records this verse as absent.','CNTR 기록에 따르면 이 절은 없습니다.','CNTR 记录此节缺失。','CNTR 紀錄此節缺失。','CNTR ghi nhận câu này không có.','O CNTR registra este versículo como ausente.'],
+  'この節はなかったと推定されています（CNTR）。':['CNTR marks this verse as probably absent.','CNTR은 이 절이 없었던 것으로 추정합니다.','CNTR 推测此节缺失。','CNTR 推測此節缺失。','CNTR cho rằng câu này có lẽ không có.','O CNTR considera este versículo provavelmente ausente.'],
+  'この節の存在が記録されています。翻刻本文はありません。':['This verse is attested, but no transcription is available.','이 절의 존재는 기록되어 있으나 전사 본문은 없습니다.','有此节的记载，暂无转录。','有此節的記載，暫無轉錄。','Có ghi nhận câu này nhưng chưa có bản chép.','O versículo é atestado, mas a transcrição não está disponível.'],
+  'この節はあったと推定されています。翻刻本文はありません。':['This verse was probably present. No transcription is available.','이 절이 있었던 것으로 추정되지만 전사 본문은 없습니다.','推测此节曾存在，暂无转录。','推測此節曾存在，暫無轉錄。','Câu này có lẽ đã có, nhưng chưa có bản chép.','O versículo provavelmente existia. Não há transcrição disponível.'],
+  '訂正記録のみです。初手の訂正後には本文がありません。':['Only a correction is recorded. No text remains after the first hand’s correction.','교정 기록만 있으며 첫 필사자의 교정 뒤에는 본문이 없습니다.','仅记录更正。初手更正后未留文本。','僅記錄更正。初手更正後未留文本。','Chỉ có ghi nhận sửa chữa. Không còn văn bản sau lần sửa của người chép đầu tiên.','Só há registro de correção. Não resta texto após a correção da primeira mão.'],
+  '配布元のこの節は空欄です。':['This verse is blank in the source.','출처에서 이 절은 비어 있습니다.','来源中的此节为空。','來源中的此節為空。','Câu này để trống trong nguồn.','Este versículo está em branco na fonte.'],
+  'この節の翻刻記録はありません。':['No transcription is recorded for this verse.','이 절의 전사 기록이 없습니다.','此节没有转录记录。','此節沒有轉錄紀錄。','Không có bản chép được ghi cho câu này.','Não há registro de transcrição para este versículo.'],
+  'この版のこの節は未収録です。':['This verse is not included in this edition.','이 판본에 이 절은 수록되지 않았습니다.','此版本未收录此节。','此版本未收錄此節。','Câu này không có trong ấn bản này.','Este versículo não está incluído nesta edição.'],
+  '前の一致':['Previous match','이전 일치','上一个匹配项','上一個相符項目','Kết quả trước','Correspondência anterior'],
+  '次の一致':['Next match','다음 일치','下一个匹配项','下一個相符項目','Kết quả tiếp theo','Próxima correspondência'],
+  '選択語へ':['Go to selected word','선택한 단어로 이동','转到所选词语','前往所選詞語','Đến từ đã chọn','Ir à palavra selecionada'],
+  '原本ページを開く':['Open source page','원본 페이지 열기','打开原版页面','開啟原版頁面','Mở trang gốc','Abrir página original'],
+  '原本画像で読む':['View scanned page','원본 이미지로 읽기','查看扫描页','查看掃描頁','Xem trang quét','Ver página digitalizada'],
+  '文字に戻る':['Back to text','본문으로 돌아가기','返回文字','返回文字','Quay lại văn bản','Voltar ao texto'],
+  '原本':['Original scan','원본','原版','原版','Bản gốc','Original'],
+  '原本と出典':['Original and sources','원본과 출처','原版和来源','原版與來源','Bản gốc và nguồn','Original e fontes'],
+  '対訳':['Bible translations','성경 번역본','圣经译本','聖經譯本','Các bản dịch Kinh Thánh','Traduções da Bíblia'],
+  '原文と対訳を比較できます。訳ごとに章節番号が異なる場合があります。':['Compare original-language texts with translations. Chapter and verse numbers can differ by edition.','원문과 번역본을 비교할 수 있습니다. 판본에 따라 장절 번호가 다를 수 있습니다.','可对照原文和译本。不同版本的章、节编号可能不同。','可對照原文與譯本。不同版本的章、節編號可能不同。','So sánh nguyên văn với các bản dịch. Số chương và câu có thể khác giữa các ấn bản.','Compare os textos originais e as traduções. A numeração de capítulos e versículos pode variar por edição.'],
+  '配布元データ':['Source data','출처 데이터','原始数据','原始資料','Dữ liệu nguồn','Dados de origem'],
+  '各版の章節番号と節対応を表示します。対応候補は出典の対応表に基づきます。':['Verse numbering and correspondences follow the source alignment tables.','각 판본의 장절 번호와 대응은 출처의 정렬표에 따릅니다.','章、节编号和对应关系依据来源的对照表。','章、節編號與對應關係依據來源的對照表。','Số câu và quan hệ đối chiếu dựa trên bảng tương ứng của nguồn.','A numeração e as correspondências seguem as tabelas de alinhamento da fonte.'],
+  '本文と形態解析':['Texts and morphology','본문과 형태 분석','经文与形态分析','經文與形態分析','Văn bản và hình thái','Textos e morfologia'],
+  'ギリシャ語新約の諸版と写本翻刻':['Greek New Testament editions and transcriptions','그리스어 신약 판본과 사본 전사','希腊文新约版本和抄本转录','希臘文新約版本與抄本轉錄','Ấn bản và bản chép Tân Ước tiếng Hy Lạp','Edições e transcrições gregas do Novo Testamento'],
+  '各言語の対訳は66巻を収録しています。本文の抽出時に脚注と書式を除きました。':['Each translation includes 66 books. Verse text is extracted without footnotes or formatting.','각 번역본에 66권이 수록되어 있습니다. 절 본문을 추출하면서 각주와 서식을 제외했습니다.','每种译本收录66卷。提取经文时去除了脚注和格式。','每種譯本收錄66卷。擷取經文時去除了腳註和格式。','Mỗi bản dịch có 66 sách. Văn bản theo câu được trích xuất bỏ chú thích và định dạng.','Cada tradução inclui 66 livros. O texto dos versículos foi extraído sem notas de rodapé nem formatação.'],
+  'タルグム　アラム語本文':['Targums: Aramaic texts','타르굼: 아람어 본문','塔古姆：亚兰语文本','塔古姆：亞蘭語文本','Targum: Văn bản tiếng A-ram','Targuns: textos aramaicos'],
+  'レーマ候補':['Candidate lemma','표제어 후보','候选词元','候選詞元','Từ gốc dự đoán','Lema candidato'],
+  'DT簡易辞書':['DT concise dictionary','DT 간이 사전','DT 简明词典','DT 簡明辭典','Từ điển rút gọn DT','Dicionário conciso DT'],
+  '英語の語義は未収録':['No English gloss available','영어 뜻 미수록','未收录英语释义','未收錄英語釋義','Chưa có giải nghĩa tiếng Anh','Sem glosa em inglês'],
+  '日本語訳は未収録':['No Japanese gloss available','일본어 뜻 미수록','未收录日语释义','未收錄日語釋義','Chưa có giải nghĩa tiếng Nhật','Sem glosa em japonês'],
+  '全体':['Whole form','전체 형태','完整词形','完整詞形','Toàn bộ dạng từ','Forma completa'],
+  '接続詞':['Conjunction','접속사','连词','連詞','Liên từ','Conjunção'],
+  '前置詞':['Preposition','전치사','介词','介詞','Giới từ','Preposição'],
+  '動詞':['Verb','동사','动词','動詞','Động từ','Verbo'],
+  '名詞':['Noun','명사','名词','名詞','Danh từ','Substantivo'],
+  '形容詞':['Adjective','형용사','形容词','形容詞','Tính từ','Adjetivo'],
+  '代名詞':['Pronoun','대명사','代词','代詞','Đại từ','Pronome'],
+  '副詞':['Adverb','부사','副词','副詞','Trạng từ','Advérbio'],
+  '定冠詞':['Definite article','정관사','定冠词','定冠詞','Mạo từ xác định','Artigo definido'],
+  '接頭辞':['Prefix','접두사','前缀','前綴','Tiền tố','Prefixo'],
+  '接尾辞':['Suffix','접미사','后缀','後綴','Hậu tố','Sufixo'],
+  '単数':['Singular','단수','单数','單數','Số ít','Singular'],
+  '複数':['Plural','복수','复数','複數','Số nhiều','Plural'],
+  '男性':['Masculine','남성','阳性','陽性','Giống đực','Masculino'],
+  '女性':['Feminine','여성','阴性','陰性','Giống cái','Feminino'],
+  '本文と注解を開く':['Open text and commentary','본문과 주석 열기','打开经文与注释','開啟經文與註釋','Mở văn bản và chú giải','Abrir texto e comentário'],
+  '表示中の節へ':['Go to the current verse','현재 절로 이동','转到当前经节','前往目前經節','Đến câu hiện tại','Ir ao versículo atual'],
+  'アリヤー全体を読む':['Read the full aliyah','알리야 전체 읽기','阅读整段妥拉','閱讀整段妥拉','Đọc toàn bộ phần aliyah','Ler toda a aliyah'],
+  '小段落':['Section','소단락','小段落','小段落','Tiểu đoạn','Seção'],
+  'この章の収録節':['Included verses in this chapter','이 장의 수록 절','本章收录的经节','本章收錄的經節','Các câu có trong chương này','Versículos incluídos neste capítulo'],
+  '著者別の収録箇所を探す':['Find passages by author','저자별 구절 찾기','按作者查找经文','依作者查找經文','Tìm đoạn theo tác giả','Buscar passagens por autor'],
+  '注解の目次を開く':['Open commentary contents','주석 목차 열기','打开注释目录','開啟註釋目錄','Mở mục lục chú giải','Abrir sumário dos comentários'],
+  '教父で絞り込む':['Filter by Church Father','교부별로 필터링','按教父筛选','依教父篩選','Lọc theo Giáo phụ','Filtrar por Padre da Igreja'],
+  'すべての注解':['All commentaries','모든 주석','全部注释','全部註釋','Tất cả chú giải','Todos os comentários'],
+  '節番号を選ぶとその著者の注解を先頭に表示し、現在の固定を解除します。':['Choose a verse to show that author first and release the current pin.','절을 선택하면 해당 저자의 주석이 맨 위에 표시되고 현재 고정이 해제됩니다.','选择经节后，该作者的注释将置顶，并取消当前固定。','選取經節後，該作者的註釋會置頂，並解除目前固定。','Chọn một câu để hiển thị tác giả đó trước và bỏ ghim hiện tại.','Selecione um versículo para mostrar esse autor primeiro e liberar a fixação atual.'],
   'コピーしました':['Copied','복사했습니다','已复制','已複製','Đã sao chép','Copiado'],
   '対応例':['Examples of alignment','대응 예시','对应示例','對應範例','Ví dụ đối chiếu','Exemplos de correspondência'],
+  '詩編の番号差':['Different Psalm numbering','시편 번호 차이','诗篇编号差异','詩篇編號差異','Số Thánh Vịnh khác nhau','Numeração diferente nos Salmos'],
+  '出エジプト記の複数節':['Multiple verses in Exodus','출애굽기의 여러 절','出埃及记中的多个经节','出埃及記中的多個經節','Nhiều câu trong Xuất Ê-díp-tô Ký','Vários versículos em Êxodo'],
+  'エレミヤ書の章移動':['Chapter shift in Jeremiah','예레미야의 장 위치 차이','耶利米书的章位置变化','耶利米書的章位置變化','Thay đổi chương trong Giê-rê-mi','Mudança de capítulo em Jeremias'],
+  'ダニエル書の異なる本文':['Different texts of Daniel','다니엘서의 다른 본문','但以理书的不同文本','但以理書的不同文本','Các bản văn Đa-ni-ên khác nhau','Textos diferentes em Daniel'],
+  '対応なし':['No counterpart','대응 없음','无对应经文','無對應經文','Không có câu tương ứng','Sem correspondente'],
+  '接続未解決':['Unresolved mapping','대응 미해결','对应关系未确定','對應關係未確定','Chưa nối được số câu','Correspondência não resolvida'],
   '選択中':['Selected','선택됨','已选','已選','Đã chọn','Selecionado'],
   '対応候補　{count} 節':['{count} candidate verse(s)','대응 후보 {count}절','{count} 节候选经文','{count} 節候選經文','{count} câu có thể tương ứng','{count} versículo(s) candidato(s)'],
   '節番号の対応経路':['Verse alignment path','절 번호 대응 경로','节编号对应路径','節編號對應路徑','Đường đối chiếu số câu','Caminho de correspondência dos versículos'],
@@ -384,6 +537,20 @@ const dtUi = (() => {
 
   const label = (source, className = '') => `<span${className ? ` class="${escape(className)}"` : ''} data-ui-text="${escape(source)}">${escape(t(source))}</span>`;
   const verseCount = number => `<span data-ui-text="{number} 節" data-ui-number="${escape(number)}">${escape(t('{number} 節',{number}))}</span>`;
+
+  function named(source,{book,prefix='',suffix=''}={}) {
+    const value=book?bookName(book,source):t(source);
+    const metadata=`data-ui-text="${escape(source)}"` +
+      (book?` data-ui-book="${escape(book)}"`:'') +
+      (prefix?` data-ui-prefix="${escape(prefix)}"`:'') +
+      (suffix?` data-ui-suffix="${escape(suffix)}"`:'');
+    return { value:prefix+value+suffix, metadata };
+  }
+
+  function reference(code,name,address) {
+    const { value,metadata }=named(name,{book:code,suffix:' '+address});
+    return `<span ${metadata}>${escape(value)}</span>`;
+  }
   function attrs(source, ...names) {
     const translated = escape(t(source));
     const key = escape(source);
@@ -393,8 +560,9 @@ const dtUi = (() => {
   function updateLabels() {
     document.documentElement.lang = language;
     for (const node of document.querySelectorAll('[data-ui-text]')) {
-      node.textContent = node.hasAttribute('data-ui-book')
+      const value = node.hasAttribute('data-ui-book')
         ? bookName(node.dataset.uiBook, node.dataset.uiText) : t(node.dataset.uiText, {number:node.dataset.uiNumber});
+      node.textContent = (node.dataset.uiPrefix||'')+value+(node.dataset.uiSuffix||'');
     }
     for (const name of attributes) {
       for (const node of document.querySelectorAll(`[data-ui-${name}]`)) {
@@ -441,9 +609,11 @@ const dtUi = (() => {
     });
     window.addEventListener('languagechange', () => update(choice));
     window.addEventListener('pageshow', event => { if (event.persisted) update(stored()); });
+    // The hosted site injects its shared social destinations separately from the reader.
+    window.dtWorksUi = { text:t };
   }
 
-  return { t, label, attrs, bookName, verseCount, mount, subscribe: callback => listeners.add(callback) };
+  return { t, has:source=>Object.hasOwn(dtUiMessages,source), label, attrs, bookName, named, reference, verseCount, mount, subscribe: callback => listeners.add(callback) };
 })();
 
 const $=id=>document.getElementById(id);
