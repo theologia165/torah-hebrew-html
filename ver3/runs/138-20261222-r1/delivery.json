@@ -1,0 +1,28 @@
+{
+  "status": "CREATED",
+  "run_id": "138-20261222-r1",
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "29:19/head",
+        "status": "FAIL",
+        "reason": "The beginning 'וְלָקַחְתָּ אֵת הָאַיִל' is incomplete; only 'ולקח' is heard without 'את האיל'."
+      },
+      {
+        "edge": "29:29/tail",
+        "status": "FAIL",
+        "reason": "The expected 'בָם אֶת יָדָֽם' is missing the initial 'בָם'."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "62dbf15b113f3b9f4ef913409036070dcaf1ab7eeca156d9404ed297f878b179"
+  },
+  "page_id": "43e8aa46-08ae-815a-903f-f6bf07c9563c",
+  "page_url": "https://app.notion.com/p/138-29-19-37-43e8aa4608ae815a903ff6bf07c9563c"
+}
