@@ -12,11 +12,11 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "137",
-    "run_id": "137-20261221-r1",
-    "page_id": "43d8aa46-08ae-811e-85b4-f130d5d32764",
-    "page_url": "https://app.notion.com/p/137-29-1-18-43d8aa4608ae811e85b4f130d5d32764",
-    "completed_at": "2026-12-21T16:14:32Z",
+    "sequence": "138",
+    "run_id": "138-20261222-r1",
+    "page_id": "43e8aa46-08ae-815a-903f-f6bf07c9563c",
+    "page_url": "https://app.notion.com/p/138-29-19-37-43e8aa4608ae815a903ff6bf07c9563c",
+    "completed_at": "2026-12-22T13:27:02.231Z",
     "audio_boundary": {
       "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
@@ -25,47 +25,32 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "29:6/head",
+          "edge": "29:19/head",
           "status": "FAIL",
-          "reason": "The expected ending is 'עַל' but the clip continues with 'רֹאשׁוֹ', indicating extra words beyond the expected edge."
+          "reason": "The beginning 'וְלָקַחְתָּ אֵת הָאַיִל' is incomplete; only 'ולקח' is heard without 'את האיל'."
         },
         {
-          "edge": "29:15/head",
+          "edge": "29:29/tail",
           "status": "FAIL",
-          "reason": "Extra word 'תִּקָּח' not part of expected head phrase"
-        },
-        {
-          "edge": "29:17/tail",
-          "status": "FAIL",
-          "reason": "Pronunciation deviates from expected נְתָחָיו וְעַל רֹאשׁוֹ, missing plural ending and correct possessive form."
-        },
-        {
-          "edge": "29:18/head",
-          "status": "FAIL",
-          "reason": "Extra word הָאַיִל is included, not matching the expected beginning."
-        },
-        {
-          "edge": "29:18/tail",
-          "status": "FAIL",
-          "reason": "The ending does not match the expected אִשֶּׁה לַיהוָה הֽוּא."
+          "reason": "The expected 'בָם אֶת יָדָֽם' is missing the initial 'בָם'."
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "161801e54a3d8e0ef61810db3ecbee7a12c762edecc680e3bb5b65a26a937c01",
+      "finalization_sha256": "62dbf15b113f3b9f4ef913409036070dcaf1ab7eeca156d9404ed297f878b179",
       "disclosed_in_email": true
     },
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "status": "PASS",
-    "verse_count": 18,
-    "token_count": 234,
-    "reading_token_count": 234,
+    "verse_count": 19,
+    "token_count": 309,
+    "reading_token_count": 309,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a29961a71d724aa",
-    "gmail_subject": "137｜出エジプト記29:1–18",
+    "gmail_message_id": "1a29dee9b9c617bc",
+    "gmail_subject": "138｜出エジプト記29:19–37",
     "gmail_sent_verified": true
   },
   "mode": "ver3-production",
@@ -73,15 +58,15 @@
   "next_passage": {
     "parasha": "Tetzaveh",
     "parasha_jp": "テツァヴェ",
-    "aliyah": 5,
+    "aliyah": 6,
     "book": "Exodus",
     "chapter": 29,
     "end_chapter": 29,
-    "start_verse": 19,
-    "end_verse": 37,
-    "display": "テツァヴェ｜第5アリヤー｜出エジプト記29:19–37"
+    "start_verse": 38,
+    "end_verse": 46,
+    "display": "テツァヴェ｜第6アリヤー｜出エジプト記29:38–46"
   },
-  "next_sequence": "138",
+  "next_sequence": "139",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
