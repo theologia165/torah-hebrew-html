@@ -110,13 +110,34 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 6.0,
       "reserved_usd": 0.0222325,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "3d81cf294d6df4ec027a19701bb4104fb8a850e68cee67f6cf959dfaa4fbe672"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_16fffd2fa92f4fbcb07dba95f335a4dd",
+      "usage": {
+        "prompt_tokens": 355,
+        "completion_tokens": 86,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 60,
+          "text_tokens": 295,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 86
+        }
+      },
+      "actual_usd": 0.0035175
     }
   ],
   "cache": {
@@ -240,9 +261,11 @@
       "suggested_cut_seconds": null
     },
     "3d81cf294d6df4ec027a19701bb4104fb8a850e68cee67f6cf959dfaa4fbe672": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְזֶה אֲשֶׁר תַּעֲשֶׂה",
+      "evidence": "The clip clearly starts with וְזֶה אֲשֶׁר תַּעֲשֶׂה as expected.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     }
   }
 }

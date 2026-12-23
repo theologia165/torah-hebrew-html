@@ -1,0 +1,40 @@
+{
+  "run_id": "139-20261223-r1",
+  "input_sha256": "48b03053ac011399cc6a3a87437363b3abdafb47e364fd4fae34b24d347e8ee3",
+  "manifest_sha256": "9bbff39b25fb41867efc20c959f57192866398d3ee8491984f7b791cd9dbb9d5",
+  "audio_sha256": {
+    "29:38": "6a7639800224f9192469d24dbf6f2833cde6501abcee3634256f44e56ef41650",
+    "29:39": "c23afda1b0f8476f7f8745d1fbaf30b90d91302d518e9ef317e7abbdf2f9f183",
+    "29:40": "02be4a4217dc57812cf2a036788592e450eb64cb9a4c4c5b68c30a7a808fd61c",
+    "29:41": "7b5c2503261c794e0cb4a149184cc1fbafd58eefda8f64e9edc51d943bce1a36",
+    "29:42": "16e9811cda269a6b6d004f1f44eb6cd2680bc529838d50fcf5dd3a09b1248fb7",
+    "29:43": "1a3a2a2e95d0106d1325a3ee565953b902abe27c922c4d3167f108df045dd09a",
+    "29:44": "65dfd91eb6b3637e34f9f8ad3c524472a342934ea61c49a811c1bca1b11b5204",
+    "29:45": "e5e21afefadab729061221d370ccbbd56a200834ffa8bc3f5904d59487f60304",
+    "29:46": "12a428dff9bf2c008c096a9129c832fcde25a800cf1775ccd281fc023c074e44"
+  },
+  "observations": [
+    {
+      "id": "29:38/head/context",
+      "ref": "29:38",
+      "side": "context",
+      "audio_sha256": "383ed0938b5ea4b722b2cb0503b333ea881b75d19adbc770cc17c07a24c62328",
+      "start": 0,
+      "end": 6.0,
+      "cut_seconds": 0.0,
+      "source_cut_seconds": 0.0,
+      "expected": "וְזֶה אֲשֶׁר תַּעֲשֶׂה",
+      "other_edge": "",
+      "expected_order": "other_edge then expected",
+      "cache_key": "3d81cf294d6df4ec027a19701bb4104fb8a850e68cee67f6cf959dfaa4fbe672",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְזֶה אֲשֶׁר תַּעֲשֶׂה",
+        "evidence": "The clip clearly starts with וְזֶה אֲשֶׁר תַּעֲשֶׂה as expected.",
+        "request_id": 4,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}
