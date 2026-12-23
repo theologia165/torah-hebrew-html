@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "139-20261223-r1",
+  "input_sha256": "48b03053ac011399cc6a3a87437363b3abdafb47e364fd4fae34b24d347e8ee3",
+  "manifest_sha256": "9bbff39b25fb41867efc20c959f57192866398d3ee8491984f7b791cd9dbb9d5",
+  "audio_sha256": {
+    "29:38": "6a7639800224f9192469d24dbf6f2833cde6501abcee3634256f44e56ef41650",
+    "29:39": "c23afda1b0f8476f7f8745d1fbaf30b90d91302d518e9ef317e7abbdf2f9f183",
+    "29:40": "02be4a4217dc57812cf2a036788592e450eb64cb9a4c4c5b68c30a7a808fd61c",
+    "29:41": "7b5c2503261c794e0cb4a149184cc1fbafd58eefda8f64e9edc51d943bce1a36",
+    "29:42": "16e9811cda269a6b6d004f1f44eb6cd2680bc529838d50fcf5dd3a09b1248fb7",
+    "29:43": "1a3a2a2e95d0106d1325a3ee565953b902abe27c922c4d3167f108df045dd09a",
+    "29:44": "65dfd91eb6b3637e34f9f8ad3c524472a342934ea61c49a811c1bca1b11b5204",
+    "29:45": "e5e21afefadab729061221d370ccbbd56a200834ffa8bc3f5904d59487f60304",
+    "29:46": "12a428dff9bf2c008c096a9129c832fcde25a800cf1775ccd281fc023c074e44"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "29:38/head",
+      "status": "FAIL",
+      "reason": "Beginning word וְזֶה is heard but initial וְזֶה אֲשֶׁר תַּעֲשֶׂה is incomplete"
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2026-12-23T13:12:08.340Z",
+  "evidence": "全9節17観察を全件判断した。初回16PASS、29:38/headは4秒抜粋で最初のוזהのみ聞こえ、後続語不足としてFAIL。原音冒頭0–6秒の1回詳査ではוזה אשר תעשהを明確に観察PASS。短い抜粋内側端の影響が推定され、冒頭切断や具体的な移動秒数を支持する証拠なし。修復せず現行9節音声を採用。初回との判定差1箇所は書換えず未解決としてメールに開示する。4要求77.57551秒、予約額0.182203316USDで予算内。API障害・予算停止なし。全節内容検品の証明ではなくfull_content_verified=false。",
+  "decision_sha256": "edd9d225a0446d1367d458e172814278062a498bf09cee2b761c045b36dd4280",
+  "usage_sha256": "0bae0a9dbd1cb11850d7310c9c6c2c03a1cc06786bab1930172d73c5bfaf514a",
+  "report_sha256": "389780e24c41b1121e32efb96a396340bd2443ddf6b2a48c3bafca7a3fff3ed1",
+  "email_disclosure_required": true
+}
