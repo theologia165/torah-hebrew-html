@@ -12,11 +12,11 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "138",
-    "run_id": "138-20261222-r1",
-    "page_id": "43e8aa46-08ae-815a-903f-f6bf07c9563c",
-    "page_url": "https://app.notion.com/p/138-29-19-37-43e8aa4608ae815a903ff6bf07c9563c",
-    "completed_at": "2026-12-22T13:27:02.231Z",
+    "sequence": "139",
+    "run_id": "139-20261223-r1",
+    "page_id": "43f8aa46-08ae-81f3-ab65-d4ef811e48c4",
+    "page_url": "https://app.notion.com/p/139-29-38-46-43f8aa4608ae81f3ab65d4ef811e48c4",
+    "completed_at": "2026-12-23T13:22:20.788Z",
     "audio_boundary": {
       "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
@@ -25,32 +25,27 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "29:19/head",
+          "edge": "29:38/head",
           "status": "FAIL",
-          "reason": "The beginning 'וְלָקַחְתָּ אֵת הָאַיִל' is incomplete; only 'ולקח' is heard without 'את האיל'."
-        },
-        {
-          "edge": "29:29/tail",
-          "status": "FAIL",
-          "reason": "The expected 'בָם אֶת יָדָֽם' is missing the initial 'בָם'."
+          "reason": "Beginning word וְזֶה is heard but initial וְזֶה אֲשֶׁר תַּעֲשֶׂה is incomplete"
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "62dbf15b113f3b9f4ef913409036070dcaf1ab7eeca156d9404ed297f878b179",
+      "finalization_sha256": "67d4090c8fceaf785e08591324738c195f27f11cb5f54136dbfb5600bc9c2642",
       "disclosed_in_email": true
     },
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "status": "PASS",
-    "verse_count": 19,
-    "token_count": 309,
-    "reading_token_count": 309,
+    "verse_count": 9,
+    "token_count": 106,
+    "reading_token_count": 106,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a29dee9b9c617bc",
-    "gmail_subject": "138｜出エジプト記29:19–37",
+    "gmail_message_id": "1a2a310b193a9894",
+    "gmail_subject": "139｜出エジプト記29:38–46",
     "gmail_sent_verified": true
   },
   "mode": "ver3-production",
@@ -58,15 +53,15 @@
   "next_passage": {
     "parasha": "Tetzaveh",
     "parasha_jp": "テツァヴェ",
-    "aliyah": 6,
+    "aliyah": 7,
     "book": "Exodus",
-    "chapter": 29,
-    "end_chapter": 29,
-    "start_verse": 38,
-    "end_verse": 46,
-    "display": "テツァヴェ｜第6アリヤー｜出エジプト記29:38–46"
+    "chapter": 30,
+    "end_chapter": 30,
+    "start_verse": 1,
+    "end_verse": 10,
+    "display": "テツァヴェ｜第7アリヤー｜出エジプト記30:1–10"
   },
-  "next_sequence": "139",
+  "next_sequence": "140",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
