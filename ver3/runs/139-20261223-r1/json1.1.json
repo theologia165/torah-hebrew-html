@@ -1,0 +1,5208 @@
+{
+  "schema_version": "3.0-json1.1",
+  "run_id": "139-20261223-r1",
+  "request": {
+    "schema_version": "3.0-request",
+    "run_id": "139-20261223-r1",
+    "sequence": "139",
+    "mode": "publish",
+    "source": "morphhb-wlc",
+    "book": "Exod",
+    "book_jp": "出エジプト記",
+    "parasha": "Tetzaveh",
+    "parasha_jp": "テツァヴェ",
+    "aliyah": 6,
+    "passage": {
+      "book": "Exodus",
+      "chapter": 29,
+      "end_chapter": 29,
+      "start_verse": 38,
+      "end_verse": 46,
+      "display": "テツァヴェ｜第6アリヤー｜出エジプト記29:38–46"
+    },
+    "refs": [
+      "Exod.29.38",
+      "Exod.29.39",
+      "Exod.29.40",
+      "Exod.29.41",
+      "Exod.29.42",
+      "Exod.29.43",
+      "Exod.29.44",
+      "Exod.29.45",
+      "Exod.29.46"
+    ]
+  },
+  "json1_sha256": "25e95bb6b9ac492a7542377677e9c7ebb0b4db9108a94463bf9eec6c99705b38",
+  "source": {
+    "code": "morphhb-wlc",
+    "source_version": "3d15126fb1ef74867fc1434be1942e837932691f",
+    "license": "CC BY 4.0",
+    "morphhb_commit": "3d15126fb1ef74867fc1434be1942e837932691f"
+  },
+  "verses": [
+    {
+      "ref": "Exod.29.38",
+      "hebrew": "וְזֶ֕ה אֲשֶׁ֥ר תַּעֲשֶׂ֖ה עַל־הַמִּזְבֵּ֑חַ כְּבָשִׂ֧ים בְּנֵֽי־שָׁנָ֛ה שְׁנַ֥יִם לַיּ֖וֹם תָּמִֽיד׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.38",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29368,
+          "token_index": 1,
+          "surface": "וְזֶ֕ה",
+          "lemma_raw": "c/2088",
+          "morph_raw": "HC/Pdxms",
+          "lexeme": {
+            "id": 54,
+            "metadata": {},
+            "pos_code": "Pd",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "זֶה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "זה",
+            "language_code": "he",
+            "strong_number": 2088,
+            "source_entry_id": "dfy",
+            "transliteration": "zeh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "2088"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29368,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "P",
+              "token_id": 29368,
+              "morph_code": "Pdxms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "x",
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29369,
+          "token_index": 2,
+          "surface": "אֲשֶׁ֥ר",
+          "lemma_raw": "834 a",
+          "morph_raw": "HTr",
+          "lexeme": {
+            "id": 1602,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֲשֶׁר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אשר",
+            "language_code": "he",
+            "strong_number": 834,
+            "source_entry_id": "bgz",
+            "transliteration": "ʾăšer",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "834a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29369,
+              "morph_code": "HTr",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "r",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29370,
+          "token_index": 3,
+          "surface": "תַּעֲשֶׂ֖ה",
+          "lemma_raw": "6213 a",
+          "morph_raw": "HVqi2ms",
+          "lexeme": {
+            "id": 1481,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עָשָׂה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עשה",
+            "language_code": "he",
+            "strong_number": 6213,
+            "source_entry_id": "jxj",
+            "transliteration": "ʿāśâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6213a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29370,
+              "morph_code": "HVqi2ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "2",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29371,
+          "token_index": 4,
+          "surface": "עַל",
+          "lemma_raw": "5921 a",
+          "morph_raw": "HR",
+          "lexeme": {
+            "id": 812,
+            "metadata": {},
+            "pos_code": "R",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עַל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "על",
+            "language_code": "arc",
+            "strong_number": 5921,
+            "source_entry_id": "jkq",
+            "transliteration": "ʿal",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "5921a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29371,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29372,
+          "token_index": 5,
+          "surface": "הַמִּזְבֵּ֑חַ",
+          "lemma_raw": "d/4196",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 1514,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "מִזְבֵּחַ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "מזבח",
+            "language_code": "he",
+            "strong_number": 4196,
+            "source_entry_id": "gqv",
+            "transliteration": "mizbēaḥ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "4196"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29372,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29372,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29373,
+          "token_index": 6,
+          "surface": "כְּבָשִׂ֧ים",
+          "lemma_raw": "3532",
+          "morph_raw": "HNcmpa",
+          "lexeme": {
+            "id": 7325,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "כֶּ֫בֶשׂ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כבש",
+            "language_code": "he",
+            "strong_number": 3532,
+            "source_entry_id": "fou",
+            "transliteration": "kebeś",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3532"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29373,
+              "morph_code": "HNcmpa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29374,
+          "token_index": 7,
+          "surface": "בְּנֵֽי",
+          "lemma_raw": "1121 a",
+          "morph_raw": "HNcmpc",
+          "lexeme": {
+            "id": 605,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֵּן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בן",
+            "language_code": "he",
+            "strong_number": 1121,
+            "source_entry_id": "bss",
+            "transliteration": "bēn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1121a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29374,
+              "morph_code": "HNcmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29375,
+          "token_index": 8,
+          "surface": "שָׁנָ֛ה",
+          "lemma_raw": "8141",
+          "morph_raw": "HNcfsa",
+          "lexeme": {
+            "id": 126,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שָׁנָה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שנה",
+            "language_code": "he",
+            "strong_number": 8141,
+            "source_entry_id": "ncm",
+            "transliteration": "šānâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8141"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29375,
+              "morph_code": "HNcfsa",
+              "state_code": "a",
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29376,
+          "token_index": 9,
+          "surface": "שְׁנַ֥יִם",
+          "lemma_raw": "8147",
+          "morph_raw": "HAcmda",
+          "lexeme": {
+            "id": 442,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שְׁנַ֫יִם",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שנים",
+            "language_code": "he",
+            "strong_number": 8147,
+            "source_entry_id": "nct",
+            "transliteration": "šĕnayim",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8147"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "A",
+              "token_id": 29376,
+              "morph_code": "HAcmda",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "d",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29377,
+          "token_index": 10,
+          "surface": "לַיּ֖וֹם",
+          "lemma_raw": "l/3117",
+          "morph_raw": "HRd/Ncmsa",
+          "lexeme": {
+            "id": 1235,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יוֹם",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יום",
+            "language_code": "he",
+            "strong_number": 3117,
+            "source_entry_id": "exs",
+            "transliteration": "yôm",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3117"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29377,
+              "morph_code": "HRd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29377,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29378,
+          "token_index": 11,
+          "surface": "תָּמִֽיד",
+          "lemma_raw": "8548",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 12752,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:06:06.75716+00:00",
+            "lemma_text": "תָּמִיד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "תמיד",
+            "language_code": "he",
+            "strong_number": 8548,
+            "source_entry_id": "ntr",
+            "transliteration": "tāmîd",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8548"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29378,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.39",
+      "hebrew": "אֶת־הַכֶּ֥בֶשׂ הָאֶחָ֖ד תַּעֲשֶׂ֣ה בַבֹּ֑קֶר וְאֵת֙ הַכֶּ֣בֶשׂ הַשֵּׁנִ֔י תַּעֲשֶׂ֖ה בֵּ֥ין הָעַרְבָּֽיִם׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.39",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29379,
+          "token_index": 1,
+          "surface": "אֶת",
+          "lemma_raw": "853",
+          "morph_raw": "HTo",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29379,
+              "morph_code": "HTo",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29380,
+          "token_index": 2,
+          "surface": "הַכֶּ֥בֶשׂ",
+          "lemma_raw": "d/3532",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 7325,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "כֶּ֫בֶשׂ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כבש",
+            "language_code": "he",
+            "strong_number": 3532,
+            "source_entry_id": "fou",
+            "transliteration": "kebeś",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3532"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29380,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29380,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29381,
+          "token_index": 3,
+          "surface": "הָאֶחָ֖ד",
+          "lemma_raw": "d/259",
+          "morph_raw": "HTd/Acmsa",
+          "lexeme": {
+            "id": 429,
+            "metadata": {},
+            "pos_code": "A",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֶחָד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אחד",
+            "language_code": "he",
+            "strong_number": 259,
+            "source_entry_id": "aks",
+            "transliteration": "ʾeḥād",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "259"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29381,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "c",
+              "token_id": 29381,
+              "morph_code": "Acmsa",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "A",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29382,
+          "token_index": 4,
+          "surface": "תַּעֲשֶׂ֣ה",
+          "lemma_raw": "6213 a",
+          "morph_raw": "HVqi2ms",
+          "lexeme": {
+            "id": 1481,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עָשָׂה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עשה",
+            "language_code": "he",
+            "strong_number": 6213,
+            "source_entry_id": "jxj",
+            "transliteration": "ʿāśâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6213a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29382,
+              "morph_code": "HVqi2ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "2",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29383,
+          "token_index": 5,
+          "surface": "בַבֹּ֑קֶר",
+          "lemma_raw": "b/1242",
+          "morph_raw": "HRd/Ncmsa",
+          "lexeme": {
+            "id": 774,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֹּ֫קֶר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בקר",
+            "language_code": "he",
+            "strong_number": 1242,
+            "source_entry_id": "bxm",
+            "transliteration": "bōqer",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1242"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29383,
+              "morph_code": "HRd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29383,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29384,
+          "token_index": 6,
+          "surface": "וְאֵת֙",
+          "lemma_raw": "c/853",
+          "morph_raw": "HC/To",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29384,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29384,
+              "morph_code": "To",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29385,
+          "token_index": 7,
+          "surface": "הַכֶּ֣בֶשׂ",
+          "lemma_raw": "d/3532",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 7325,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "כֶּ֫בֶשׂ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כבש",
+            "language_code": "he",
+            "strong_number": 3532,
+            "source_entry_id": "fou",
+            "transliteration": "kebeś",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3532"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29385,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29385,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29386,
+          "token_index": 8,
+          "surface": "הַשֵּׁנִ֔י",
+          "lemma_raw": "d/8145",
+          "morph_raw": "HTd/Aomsa",
+          "lexeme": {
+            "id": 97,
+            "metadata": {},
+            "pos_code": "Ao",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שֵׁנִי",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שני",
+            "language_code": "he",
+            "strong_number": 8145,
+            "source_entry_id": "ncq",
+            "transliteration": "šēnî",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8145"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29386,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "o",
+              "token_id": 29386,
+              "morph_code": "Aomsa",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "A",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29387,
+          "token_index": 9,
+          "surface": "תַּעֲשֶׂ֖ה",
+          "lemma_raw": "6213 a",
+          "morph_raw": "HVqi2ms",
+          "lexeme": {
+            "id": 1481,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עָשָׂה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עשה",
+            "language_code": "he",
+            "strong_number": 6213,
+            "source_entry_id": "jxj",
+            "transliteration": "ʿāśâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6213a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29387,
+              "morph_code": "HVqi2ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "2",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29388,
+          "token_index": 10,
+          "surface": "בֵּ֥ין",
+          "lemma_raw": "996",
+          "morph_raw": "HR",
+          "lexeme": {
+            "id": 447,
+            "metadata": {},
+            "pos_code": "R",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֵּין",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בין",
+            "language_code": "he",
+            "strong_number": 996,
+            "source_entry_id": "bnz",
+            "transliteration": "bên",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "996"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29388,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29389,
+          "token_index": 11,
+          "surface": "הָעַרְבָּֽיִם",
+          "lemma_raw": "d/6153",
+          "morph_raw": "HTd/Ncmda",
+          "lexeme": {
+            "id": 720,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עֶ֫רֶב",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ערב",
+            "language_code": "he",
+            "strong_number": 6153,
+            "source_entry_id": "jum",
+            "transliteration": "ʿereb",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6153"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29389,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29389,
+              "morph_code": "Ncmda",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "d",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.40",
+      "hebrew": "וְעִשָּׂרֹ֨ן סֹ֜לֶת בָּל֨וּל בְּשֶׁ֤מֶן כָּתִית֙ רֶ֣בַע הַהִ֔ין וְנֵ֕סֶךְ רְבִעִ֥ית הַהִ֖ין יָ֑יִן לַכֶּ֖בֶשׂ הָאֶחָֽד׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.40",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29402,
+          "token_index": 1,
+          "surface": "וְעִשָּׂרֹ֨ן",
+          "lemma_raw": "c/6241",
+          "morph_raw": "HC/Ncmsa",
+          "lexeme": {
+            "id": 10259,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:58.436441+00:00",
+            "lemma_text": "עִשָּׂרוֹן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עשרון",
+            "language_code": "he",
+            "strong_number": 6241,
+            "source_entry_id": "jyn",
+            "transliteration": "ʿiśśārôn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6241"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29402,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29402,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29403,
+          "token_index": 2,
+          "surface": "סֹ֜לֶת",
+          "lemma_raw": "5560",
+          "morph_raw": "HNcfsa",
+          "lexeme": {
+            "id": 1081,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "סֹ֫לֶת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "סלת",
+            "language_code": "he",
+            "strong_number": 5560,
+            "source_entry_id": "ivh",
+            "transliteration": "sōlet",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "5560"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29403,
+              "morph_code": "HNcfsa",
+              "state_code": "a",
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29404,
+          "token_index": 3,
+          "surface": "בָּל֨וּל",
+          "lemma_raw": "1101 a",
+          "morph_raw": "HVqsmsa",
+          "lexeme": {
+            "id": 1343,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בָּלַל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בלל",
+            "language_code": "he",
+            "strong_number": 1101,
+            "source_entry_id": "brx",
+            "transliteration": "bālal",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1101a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29404,
+              "morph_code": "HVqsmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "s"
+            }
+          ]
+        },
+        {
+          "token_id": 29405,
+          "token_index": 4,
+          "surface": "בְּשֶׁ֤מֶן",
+          "lemma_raw": "b/8081",
+          "morph_raw": "HR/Ncmsa",
+          "lexeme": {
+            "id": 1561,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שֶׁ֫מֶן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שמן",
+            "language_code": "he",
+            "strong_number": 8081,
+            "source_entry_id": "nab",
+            "transliteration": "šemen",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8081"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29405,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29405,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29406,
+          "token_index": 5,
+          "surface": "כָּתִית֙",
+          "lemma_raw": "3795",
+          "morph_raw": "HAamsa",
+          "lexeme": {
+            "id": 7613,
+            "metadata": {},
+            "pos_code": "A",
+            "created_at": "2026-09-07T00:05:51.994347+00:00",
+            "lemma_text": "כָּתִית",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כתית",
+            "language_code": "he",
+            "strong_number": 3795,
+            "source_entry_id": "gad",
+            "transliteration": "kātît",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3795"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "A",
+              "token_id": 29406,
+              "morph_code": "HAamsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "a",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29407,
+          "token_index": 6,
+          "surface": "רֶ֣בַע",
+          "lemma_raw": "7253",
+          "morph_raw": "HNcmsc",
+          "lexeme": {
+            "id": 11370,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:06:02.735792+00:00",
+            "lemma_text": "רֶ֫בַע",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "רבע",
+            "language_code": "he",
+            "strong_number": 7253,
+            "source_entry_id": "lrb",
+            "transliteration": "rebaʿ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "7253"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29407,
+              "morph_code": "HNcmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29408,
+          "token_index": 7,
+          "surface": "הַהִ֔ין",
+          "lemma_raw": "d/1969",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 5664,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:45.539815+00:00",
+            "lemma_text": "הִין",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "הין",
+            "language_code": "he",
+            "strong_number": 1969,
+            "source_entry_id": "daw",
+            "transliteration": "hîn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1969"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29408,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29408,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29409,
+          "token_index": 8,
+          "surface": "וְנֵ֕סֶךְ",
+          "lemma_raw": "c/5262",
+          "morph_raw": "HC/Ncmsa",
+          "lexeme": {
+            "id": 1580,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "נֶ֫סֶךְ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "נסך",
+            "language_code": "he",
+            "strong_number": 5262,
+            "source_entry_id": "iif",
+            "transliteration": "nesek",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "5262"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29409,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29409,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29410,
+          "token_index": 9,
+          "surface": "רְבִעִ֥ית",
+          "lemma_raw": "7253",
+          "morph_raw": "HAofsc",
+          "lexeme": {
+            "id": 11370,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:06:02.735792+00:00",
+            "lemma_text": "רֶ֫בַע",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "רבע",
+            "language_code": "he",
+            "strong_number": 7253,
+            "source_entry_id": "lrb",
+            "transliteration": "rebaʿ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "7253"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "A",
+              "token_id": 29410,
+              "morph_code": "HAofsc",
+              "state_code": "c",
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29411,
+          "token_index": 10,
+          "surface": "הַהִ֖ין",
+          "lemma_raw": "d/1969",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 5664,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:45.539815+00:00",
+            "lemma_text": "הִין",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "הין",
+            "language_code": "he",
+            "strong_number": 1969,
+            "source_entry_id": "daw",
+            "transliteration": "hîn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1969"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29411,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29411,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29412,
+          "token_index": 11,
+          "surface": "יָ֑יִן",
+          "lemma_raw": "3196",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 740,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יַ֫יִן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יין",
+            "language_code": "he",
+            "strong_number": 3196,
+            "source_entry_id": "fay",
+            "transliteration": "yayin",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3196"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29412,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29413,
+          "token_index": 12,
+          "surface": "לַכֶּ֖בֶשׂ",
+          "lemma_raw": "l/3532",
+          "morph_raw": "HRd/Ncmsa",
+          "lexeme": {
+            "id": 7325,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "כֶּ֫בֶשׂ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כבש",
+            "language_code": "he",
+            "strong_number": 3532,
+            "source_entry_id": "fou",
+            "transliteration": "kebeś",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3532"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29413,
+              "morph_code": "HRd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29413,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29414,
+          "token_index": 13,
+          "surface": "הָאֶחָֽד",
+          "lemma_raw": "d/259",
+          "morph_raw": "HTd/Acmsa",
+          "lexeme": {
+            "id": 429,
+            "metadata": {},
+            "pos_code": "A",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֶחָד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אחד",
+            "language_code": "he",
+            "strong_number": 259,
+            "source_entry_id": "aks",
+            "transliteration": "ʾeḥād",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "259"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29414,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "c",
+              "token_id": 29414,
+              "morph_code": "Acmsa",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "A",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.41",
+      "hebrew": "וְאֵת֙ הַכֶּ֣בֶשׂ הַשֵּׁנִ֔י תַּעֲשֶׂ֖ה בֵּ֣ין הָעַרְבָּ֑יִם כְּמִנְחַ֨ת הַבֹּ֤קֶר וּכְנִסְכָּהּ֙ תַּֽעֲשֶׂה־לָּ֔הּ לְרֵ֣יחַ נִיחֹ֔חַ אִשֶּׁ֖ה לַיהוָֽה׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.41",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29415,
+          "token_index": 1,
+          "surface": "וְאֵת֙",
+          "lemma_raw": "c/853",
+          "morph_raw": "HC/To",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29415,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29415,
+              "morph_code": "To",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29416,
+          "token_index": 2,
+          "surface": "הַכֶּ֣בֶשׂ",
+          "lemma_raw": "d/3532",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 7325,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "כֶּ֫בֶשׂ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כבש",
+            "language_code": "he",
+            "strong_number": 3532,
+            "source_entry_id": "fou",
+            "transliteration": "kebeś",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3532"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29416,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29416,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29417,
+          "token_index": 3,
+          "surface": "הַשֵּׁנִ֔י",
+          "lemma_raw": "d/8145",
+          "morph_raw": "HTd/Aomsa",
+          "lexeme": {
+            "id": 97,
+            "metadata": {},
+            "pos_code": "Ao",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שֵׁנִי",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שני",
+            "language_code": "he",
+            "strong_number": 8145,
+            "source_entry_id": "ncq",
+            "transliteration": "šēnî",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8145"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29417,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "o",
+              "token_id": 29417,
+              "morph_code": "Aomsa",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "A",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29418,
+          "token_index": 4,
+          "surface": "תַּעֲשֶׂ֖ה",
+          "lemma_raw": "6213 a",
+          "morph_raw": "HVqi2ms",
+          "lexeme": {
+            "id": 1481,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עָשָׂה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עשה",
+            "language_code": "he",
+            "strong_number": 6213,
+            "source_entry_id": "jxj",
+            "transliteration": "ʿāśâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6213a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29418,
+              "morph_code": "HVqi2ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "2",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29419,
+          "token_index": 5,
+          "surface": "בֵּ֣ין",
+          "lemma_raw": "996",
+          "morph_raw": "HR",
+          "lexeme": {
+            "id": 447,
+            "metadata": {},
+            "pos_code": "R",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֵּין",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בין",
+            "language_code": "he",
+            "strong_number": 996,
+            "source_entry_id": "bnz",
+            "transliteration": "bên",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "996"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29419,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29420,
+          "token_index": 6,
+          "surface": "הָעַרְבָּ֑יִם",
+          "lemma_raw": "d/6153",
+          "morph_raw": "HTd/Ncmda",
+          "lexeme": {
+            "id": 720,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עֶ֫רֶב",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ערב",
+            "language_code": "he",
+            "strong_number": 6153,
+            "source_entry_id": "jum",
+            "transliteration": "ʿereb",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6153"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29420,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29420,
+              "morph_code": "Ncmda",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "d",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29421,
+          "token_index": 7,
+          "surface": "כְּמִנְחַ֨ת",
+          "lemma_raw": "k/4503",
+          "morph_raw": "HR/Ncfsc",
+          "lexeme": {
+            "id": 57,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "מִנְחָה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "מנחה",
+            "language_code": "he",
+            "strong_number": 4503,
+            "source_entry_id": "hdc",
+            "transliteration": "minḥâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "4503"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29421,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29421,
+              "morph_code": "Ncfsc",
+              "state_code": "c",
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29422,
+          "token_index": 8,
+          "surface": "הַבֹּ֤קֶר",
+          "lemma_raw": "d/1242",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 774,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֹּ֫קֶר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בקר",
+            "language_code": "he",
+            "strong_number": 1242,
+            "source_entry_id": "bxm",
+            "transliteration": "bōqer",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1242"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29422,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29422,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29423,
+          "token_index": 9,
+          "surface": "וּכְנִסְכָּהּ֙",
+          "lemma_raw": "c/k/5262",
+          "morph_raw": "HC/R/Ncmsc/Sp3fs",
+          "lexeme": {
+            "id": 1580,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "נֶ֫סֶךְ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "נסך",
+            "language_code": "he",
+            "strong_number": 5262,
+            "source_entry_id": "iif",
+            "transliteration": "nesek",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "5262"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29423,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29423,
+              "morph_code": "R",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29423,
+              "morph_code": "Ncmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 3,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29423,
+              "morph_code": "Sp3fs",
+              "state_code": null,
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 4,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29424,
+          "token_index": 10,
+          "surface": "תַּֽעֲשֶׂה",
+          "lemma_raw": "6213 a",
+          "morph_raw": "HVqi2ms",
+          "lexeme": {
+            "id": 1481,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עָשָׂה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עשה",
+            "language_code": "he",
+            "strong_number": 6213,
+            "source_entry_id": "jxj",
+            "transliteration": "ʿāśâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6213a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29424,
+              "morph_code": "HVqi2ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "2",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29425,
+          "token_index": 11,
+          "surface": "לָּ֔הּ",
+          "lemma_raw": "l",
+          "morph_raw": "HR/Sp3fs",
+          "lexeme": null,
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29425,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29425,
+              "morph_code": "Sp3fs",
+              "state_code": null,
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29426,
+          "token_index": 12,
+          "surface": "לְרֵ֣יחַ",
+          "lemma_raw": "l/7381",
+          "morph_raw": "HR/Ncmsc",
+          "lexeme": {
+            "id": 931,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "רֵיחַ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ריח",
+            "language_code": "he",
+            "strong_number": 7381,
+            "source_entry_id": "lwl",
+            "transliteration": "rêaḥ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "7381"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29426,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29426,
+              "morph_code": "Ncmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29427,
+          "token_index": 13,
+          "surface": "נִיחֹ֔חַ",
+          "lemma_raw": "5207",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 604,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "נִיחֹחַ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ניחח",
+            "language_code": "he",
+            "strong_number": 5207,
+            "source_entry_id": "igb",
+            "transliteration": "nîḥōaḥ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "5207"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29427,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29428,
+          "token_index": 14,
+          "surface": "אִשֶּׁ֖ה",
+          "lemma_raw": "801",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 4448,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:05:43.366625+00:00",
+            "lemma_text": "אִשֶּׁה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אשה",
+            "language_code": "he",
+            "strong_number": 801,
+            "source_entry_id": "bfm",
+            "transliteration": "ʾiššeh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "801"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29428,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29429,
+          "token_index": 15,
+          "surface": "לַיהוָֽה",
+          "lemma_raw": "l/3068",
+          "morph_raw": "HR/Np",
+          "lexeme": {
+            "id": 1595,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יהוה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יהוה",
+            "language_code": "he",
+            "strong_number": 3068,
+            "source_entry_id": "evt",
+            "transliteration": "yhwh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3068"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29429,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29429,
+              "morph_code": "Np",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.42",
+      "hebrew": "עֹלַ֤ת תָּמִיד֙ לְדֹרֹ֣תֵיכֶ֔ם פֶּ֥תַח אֹֽהֶל־מוֹעֵ֖ד לִפְנֵ֣י יְהוָ֑ה אֲשֶׁ֨ר אִוָּעֵ֤ד לָכֶם֙ שָׁ֔מָּה לְדַבֵּ֥ר אֵלֶ֖יךָ שָֽׁם׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.42",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29430,
+          "token_index": 1,
+          "surface": "עֹלַ֤ת",
+          "lemma_raw": "5930 a",
+          "morph_raw": "HNcfsc",
+          "lexeme": {
+            "id": 491,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "עֹלָה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "עלה",
+            "language_code": "he",
+            "strong_number": 5930,
+            "source_entry_id": "jky",
+            "transliteration": "ʿōlâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "5930a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29430,
+              "morph_code": "HNcfsc",
+              "state_code": "c",
+              "gender_code": "f",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29431,
+          "token_index": 2,
+          "surface": "תָּמִיד֙",
+          "lemma_raw": "8548",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 12752,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-07T00:06:06.75716+00:00",
+            "lemma_text": "תָּמִיד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "תמיד",
+            "language_code": "he",
+            "strong_number": 8548,
+            "source_entry_id": "ntr",
+            "transliteration": "tāmîd",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8548"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29431,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29432,
+          "token_index": 3,
+          "surface": "לְדֹרֹ֣תֵיכֶ֔ם",
+          "lemma_raw": "l/1755",
+          "morph_raw": "HR/Ncmpc/Sp2mp",
+          "lexeme": {
+            "id": 1053,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "דּוֹר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "דור",
+            "language_code": "he",
+            "strong_number": 1755,
+            "source_entry_id": "csp",
+            "transliteration": "dôr",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1755"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29432,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29432,
+              "morph_code": "Ncmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29432,
+              "morph_code": "Sp2mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "2",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 3,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29433,
+          "token_index": 4,
+          "surface": "פֶּ֥תַח",
+          "lemma_raw": "6607",
+          "morph_raw": "HNcmsc",
+          "lexeme": {
+            "id": 837,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "פֶּ֫תַח",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "פתח",
+            "language_code": "he",
+            "strong_number": 6607,
+            "source_entry_id": "knq",
+            "transliteration": "petaḥ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6607"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29433,
+              "morph_code": "HNcmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29434,
+          "token_index": 5,
+          "surface": "אֹֽהֶל",
+          "lemma_raw": "168",
+          "morph_raw": "HNcmsc",
+          "lexeme": {
+            "id": 816,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֹ֫הֶל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אהל",
+            "language_code": "he",
+            "strong_number": 168,
+            "source_entry_id": "agx",
+            "transliteration": "ʾōhel",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "168"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29434,
+              "morph_code": "HNcmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29435,
+          "token_index": 6,
+          "surface": "מוֹעֵ֖ד",
+          "lemma_raw": "4150",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 1407,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "מוֹעֵד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "מועד",
+            "language_code": "he",
+            "strong_number": 4150,
+            "source_entry_id": "gpd",
+            "transliteration": "môʿēd",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "4150"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29435,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29436,
+          "token_index": 7,
+          "surface": "לִפְנֵ֣י",
+          "lemma_raw": "l/6440",
+          "morph_raw": "HR/Ncbpc",
+          "lexeme": {
+            "id": 976,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "פָּנֶה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "פנה",
+            "language_code": "he",
+            "strong_number": 6440,
+            "source_entry_id": "kgr",
+            "transliteration": "pāneh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6440"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29436,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29436,
+              "morph_code": "Ncbpc",
+              "state_code": "c",
+              "gender_code": "b",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29437,
+          "token_index": 8,
+          "surface": "יְהוָ֑ה",
+          "lemma_raw": "3068",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 1595,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יהוה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יהוה",
+            "language_code": "he",
+            "strong_number": 3068,
+            "source_entry_id": "evt",
+            "transliteration": "yhwh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3068"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29437,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29438,
+          "token_index": 9,
+          "surface": "אֲשֶׁ֨ר",
+          "lemma_raw": "834 a",
+          "morph_raw": "HTr",
+          "lexeme": {
+            "id": 1602,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֲשֶׁר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אשר",
+            "language_code": "he",
+            "strong_number": 834,
+            "source_entry_id": "bgz",
+            "transliteration": "ʾăšer",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "834a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29438,
+              "morph_code": "HTr",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "r",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29439,
+          "token_index": 10,
+          "surface": "אִוָּעֵ֤ד",
+          "lemma_raw": "3259",
+          "morph_raw": "HVNi1cs",
+          "lexeme": {
+            "id": 7044,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "יָעַד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יעד",
+            "language_code": "he",
+            "strong_number": 3259,
+            "source_entry_id": "fdo",
+            "transliteration": "yāʿad",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3259"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29439,
+              "morph_code": "HVNi1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "N",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29440,
+          "token_index": 11,
+          "surface": "לָכֶם֙",
+          "lemma_raw": "l",
+          "morph_raw": "HR/Sp2mp",
+          "lexeme": null,
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29440,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29440,
+              "morph_code": "Sp2mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "2",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29441,
+          "token_index": 12,
+          "surface": "שָׁ֔מָּה",
+          "lemma_raw": "8033",
+          "morph_raw": "HD/Sd",
+          "lexeme": {
+            "id": 338,
+            "metadata": {},
+            "pos_code": "D",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שָׁם",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שם",
+            "language_code": "he",
+            "strong_number": 8033,
+            "source_entry_id": "myh",
+            "transliteration": "šām",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8033"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "D",
+              "token_id": 29441,
+              "morph_code": "HD",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29441,
+              "morph_code": "Sd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29442,
+          "token_index": 13,
+          "surface": "לְדַבֵּ֥ר",
+          "lemma_raw": "l/1696",
+          "morph_raw": "HR/Vpc",
+          "lexeme": {
+            "id": 1468,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "דָבַר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "דבר",
+            "language_code": "he",
+            "strong_number": 1696,
+            "source_entry_id": "cqj",
+            "transliteration": "dābar",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1696"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29442,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29442,
+              "morph_code": "Vpc",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "p",
+              "verb_conjugation_code": "c"
+            }
+          ]
+        },
+        {
+          "token_id": 29443,
+          "token_index": 14,
+          "surface": "אֵלֶ֖יךָ",
+          "lemma_raw": "413",
+          "morph_raw": "HR/Sp2ms",
+          "lexeme": {
+            "id": 1683,
+            "metadata": {},
+            "pos_code": "R",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֶל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אל",
+            "language_code": "he",
+            "strong_number": 413,
+            "source_entry_id": "aqs",
+            "transliteration": "ʾel",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "413"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29443,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29443,
+              "morph_code": "Sp2ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "2",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29444,
+          "token_index": 15,
+          "surface": "שָֽׁם",
+          "lemma_raw": "8033",
+          "morph_raw": "HD",
+          "lexeme": {
+            "id": 338,
+            "metadata": {},
+            "pos_code": "D",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שָׁם",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שם",
+            "language_code": "he",
+            "strong_number": 8033,
+            "source_entry_id": "myh",
+            "transliteration": "šām",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8033"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "D",
+              "token_id": 29444,
+              "morph_code": "HD",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.43",
+      "hebrew": "וְנֹעַדְתִּ֥י שָׁ֖מָּה לִבְנֵ֣י יִשְׂרָאֵ֑ל וְנִקְדַּ֖שׁ בִּכְבֹדִֽי׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.43",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29445,
+          "token_index": 1,
+          "surface": "וְנֹעַדְתִּ֥י",
+          "lemma_raw": "c/3259",
+          "morph_raw": "HC/VNq1cs",
+          "lexeme": {
+            "id": 7044,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "יָעַד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יעד",
+            "language_code": "he",
+            "strong_number": 3259,
+            "source_entry_id": "fdo",
+            "transliteration": "yāʿad",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3259"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29445,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29445,
+              "morph_code": "VNq1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "N",
+              "verb_conjugation_code": "q"
+            }
+          ]
+        },
+        {
+          "token_id": 29446,
+          "token_index": 2,
+          "surface": "שָׁ֖מָּה",
+          "lemma_raw": "8033",
+          "morph_raw": "HD/Sd",
+          "lexeme": {
+            "id": 338,
+            "metadata": {},
+            "pos_code": "D",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שָׁם",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שם",
+            "language_code": "he",
+            "strong_number": 8033,
+            "source_entry_id": "myh",
+            "transliteration": "šām",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8033"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "D",
+              "token_id": 29446,
+              "morph_code": "HD",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29446,
+              "morph_code": "Sd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29447,
+          "token_index": 3,
+          "surface": "לִבְנֵ֣י",
+          "lemma_raw": "l/1121 a",
+          "morph_raw": "HR/Ncmpc",
+          "lexeme": {
+            "id": 605,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֵּן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בן",
+            "language_code": "he",
+            "strong_number": 1121,
+            "source_entry_id": "bss",
+            "transliteration": "bēn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1121a"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29447,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29447,
+              "morph_code": "Ncmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29448,
+          "token_index": 4,
+          "surface": "יִשְׂרָאֵ֑ל",
+          "lemma_raw": "3478",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 33,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יִשְׂרָאֵל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ישראל",
+            "language_code": "he",
+            "strong_number": 3478,
+            "source_entry_id": "fmf",
+            "transliteration": "yiśrāʾēl",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3478"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29448,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29449,
+          "token_index": 5,
+          "surface": "וְנִקְדַּ֖שׁ",
+          "lemma_raw": "c/6942",
+          "morph_raw": "HC/VNq3ms",
+          "lexeme": {
+            "id": 269,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "קָדַשׁ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "קדש",
+            "language_code": "he",
+            "strong_number": 6942,
+            "source_entry_id": "lds",
+            "transliteration": "qādaš",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6942"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29449,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29449,
+              "morph_code": "VNq3ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "3",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "N",
+              "verb_conjugation_code": "q"
+            }
+          ]
+        },
+        {
+          "token_id": 29450,
+          "token_index": 6,
+          "surface": "בִּכְבֹדִֽי",
+          "lemma_raw": "b/3519",
+          "morph_raw": "HR/Ncbsc/Sp1cs",
+          "lexeme": {
+            "id": 1105,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "כָּבוֹד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כבוד",
+            "language_code": "he",
+            "strong_number": 3519,
+            "source_entry_id": "foc",
+            "transliteration": "kābôd",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3519"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29450,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29450,
+              "morph_code": "Ncbsc",
+              "state_code": "c",
+              "gender_code": "b",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29450,
+              "morph_code": "Sp1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 3,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.44",
+      "hebrew": "וְקִדַּשְׁתִּ֛י אֶת־אֹ֥הֶל מוֹעֵ֖ד וְאֶת־הַמִּזְבֵּ֑חַ וְאֶת־אַהֲרֹ֧ן וְאֶת־בָּנָ֛יו אֲקַדֵּ֖שׁ לְכַהֵ֥ן לִֽי׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.44",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29451,
+          "token_index": 1,
+          "surface": "וְקִדַּשְׁתִּ֛י",
+          "lemma_raw": "c/6942",
+          "morph_raw": "HC/Vpq1cs",
+          "lexeme": {
+            "id": 269,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "קָדַשׁ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "קדש",
+            "language_code": "he",
+            "strong_number": 6942,
+            "source_entry_id": "lds",
+            "transliteration": "qādaš",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6942"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29451,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29451,
+              "morph_code": "Vpq1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "p",
+              "verb_conjugation_code": "q"
+            }
+          ]
+        },
+        {
+          "token_id": 29452,
+          "token_index": 2,
+          "surface": "אֶת",
+          "lemma_raw": "853",
+          "morph_raw": "HTo",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29452,
+              "morph_code": "HTo",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29453,
+          "token_index": 3,
+          "surface": "אֹ֥הֶל",
+          "lemma_raw": "168",
+          "morph_raw": "HNcmsc",
+          "lexeme": {
+            "id": 816,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֹ֫הֶל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אהל",
+            "language_code": "he",
+            "strong_number": 168,
+            "source_entry_id": "agx",
+            "transliteration": "ʾōhel",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "168"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29453,
+              "morph_code": "HNcmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29454,
+          "token_index": 4,
+          "surface": "מוֹעֵ֖ד",
+          "lemma_raw": "4150",
+          "morph_raw": "HNcmsa",
+          "lexeme": {
+            "id": 1407,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "מוֹעֵד",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "מועד",
+            "language_code": "he",
+            "strong_number": 4150,
+            "source_entry_id": "gpd",
+            "transliteration": "môʿēd",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "4150"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29454,
+              "morph_code": "HNcmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29455,
+          "token_index": 5,
+          "surface": "וְאֶת",
+          "lemma_raw": "c/853",
+          "morph_raw": "HC/To",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29455,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29455,
+              "morph_code": "To",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29456,
+          "token_index": 6,
+          "surface": "הַמִּזְבֵּ֑חַ",
+          "lemma_raw": "d/4196",
+          "morph_raw": "HTd/Ncmsa",
+          "lexeme": {
+            "id": 1514,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "מִזְבֵּחַ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "מזבח",
+            "language_code": "he",
+            "strong_number": 4196,
+            "source_entry_id": "gqv",
+            "transliteration": "mizbēaḥ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "4196"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "T",
+              "token_id": 29456,
+              "morph_code": "HTd",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "d",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29456,
+              "morph_code": "Ncmsa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29457,
+          "token_index": 7,
+          "surface": "וְאֶת",
+          "lemma_raw": "c/853",
+          "morph_raw": "HC/To",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29457,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29457,
+              "morph_code": "To",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29458,
+          "token_index": 8,
+          "surface": "אַהֲרֹ֧ן",
+          "lemma_raw": "175",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 3798,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-07T00:05:41.202376+00:00",
+            "lemma_text": "אַהֲרֹן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אהרן",
+            "language_code": "he",
+            "strong_number": 175,
+            "source_entry_id": "ahd",
+            "transliteration": "ʾahărōn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "175"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29458,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29459,
+          "token_index": 9,
+          "surface": "וְאֶת",
+          "lemma_raw": "c/853",
+          "morph_raw": "HC/To",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29459,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29459,
+              "morph_code": "To",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29460,
+          "token_index": 10,
+          "surface": "בָּנָ֛יו",
+          "lemma_raw": "1121 a",
+          "morph_raw": "HNcmpc/Sp3ms",
+          "lexeme": {
+            "id": 605,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֵּן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בן",
+            "language_code": "he",
+            "strong_number": 1121,
+            "source_entry_id": "bss",
+            "transliteration": "bēn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1121a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29460,
+              "morph_code": "HNcmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29460,
+              "morph_code": "Sp3ms",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29461,
+          "token_index": 11,
+          "surface": "אֲקַדֵּ֖שׁ",
+          "lemma_raw": "6942",
+          "morph_raw": "HVpi1cs",
+          "lexeme": {
+            "id": 269,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "קָדַשׁ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "קדש",
+            "language_code": "he",
+            "strong_number": 6942,
+            "source_entry_id": "lds",
+            "transliteration": "qādaš",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "6942"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29461,
+              "morph_code": "HVpi1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "p",
+              "verb_conjugation_code": "i"
+            }
+          ]
+        },
+        {
+          "token_id": 29462,
+          "token_index": 12,
+          "surface": "לְכַהֵ֥ן",
+          "lemma_raw": "l/3547",
+          "morph_raw": "HR/Vpc",
+          "lexeme": {
+            "id": 7341,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-07T00:05:49.877516+00:00",
+            "lemma_text": "כָּהַן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כהן",
+            "language_code": "he",
+            "strong_number": 3547,
+            "source_entry_id": "fpk",
+            "transliteration": "kāhan",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3547"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29462,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29462,
+              "morph_code": "Vpc",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "p",
+              "verb_conjugation_code": "c"
+            }
+          ]
+        },
+        {
+          "token_id": 29463,
+          "token_index": 13,
+          "surface": "לִֽי",
+          "lemma_raw": "l",
+          "morph_raw": "HR/Sp1cs",
+          "lexeme": null,
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29463,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29463,
+              "morph_code": "Sp1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.45",
+      "hebrew": "וְשָׁ֣כַנְתִּ֔י בְּת֖וֹךְ בְּנֵ֣י יִשְׂרָאֵ֑ל וְהָיִ֥יתִי לָהֶ֖ם לֵאלֹהִֽים׃",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.45",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29464,
+          "token_index": 1,
+          "surface": "וְשָׁ֣כַנְתִּ֔י",
+          "lemma_raw": "c/7931",
+          "morph_raw": "HC/Vqq1cs",
+          "lexeme": {
+            "id": 693,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שָׁכַן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שכן",
+            "language_code": "he",
+            "strong_number": 7931,
+            "source_entry_id": "muf",
+            "transliteration": "šākan",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "7931"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29464,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29464,
+              "morph_code": "Vqq1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "q"
+            }
+          ]
+        },
+        {
+          "token_id": 29465,
+          "token_index": 2,
+          "surface": "בְּת֖וֹךְ",
+          "lemma_raw": "b/8432",
+          "morph_raw": "HR/Ncmsc",
+          "lexeme": {
+            "id": 204,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "תָּ֫וֶךְ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "תוך",
+            "language_code": "he",
+            "strong_number": 8432,
+            "source_entry_id": "npi",
+            "transliteration": "tāwek",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8432"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29465,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29465,
+              "morph_code": "Ncmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29466,
+          "token_index": 3,
+          "surface": "בְּנֵ֣י",
+          "lemma_raw": "1121 a",
+          "morph_raw": "HNcmpc",
+          "lexeme": {
+            "id": 605,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "בֵּן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "בן",
+            "language_code": "he",
+            "strong_number": 1121,
+            "source_entry_id": "bss",
+            "transliteration": "bēn",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1121a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29466,
+              "morph_code": "HNcmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29467,
+          "token_index": 4,
+          "surface": "יִשְׂרָאֵ֑ל",
+          "lemma_raw": "3478",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 33,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יִשְׂרָאֵל",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ישראל",
+            "language_code": "he",
+            "strong_number": 3478,
+            "source_entry_id": "fmf",
+            "transliteration": "yiśrāʾēl",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3478"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29467,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29468,
+          "token_index": 5,
+          "surface": "וְהָיִ֥יתִי",
+          "lemma_raw": "c/1961",
+          "morph_raw": "HC/Vqq1cs",
+          "lexeme": {
+            "id": 1019,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "הָיָה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "היה",
+            "language_code": "he",
+            "strong_number": 1961,
+            "source_entry_id": "daq",
+            "transliteration": "hāyâ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "1961"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29468,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29468,
+              "morph_code": "Vqq1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "q"
+            }
+          ]
+        },
+        {
+          "token_id": 29469,
+          "token_index": 6,
+          "surface": "לָהֶ֖ם",
+          "lemma_raw": "l",
+          "morph_raw": "HR/Sp3mp",
+          "lexeme": null,
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "R",
+              "token_id": 29469,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29469,
+              "morph_code": "Sp3mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29470,
+          "token_index": 7,
+          "surface": "לֵאלֹהִֽים",
+          "lemma_raw": "l/430",
+          "morph_raw": "HR/Ncmpa",
+          "lexeme": {
+            "id": 298,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֱלֹהִים",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אלהים",
+            "language_code": "he",
+            "strong_number": 430,
+            "source_entry_id": "arn",
+            "transliteration": "ʾĕlōhîm",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "430"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29470,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29470,
+              "morph_code": "Ncmpa",
+              "state_code": "a",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "Exod.29.46",
+      "hebrew": "וְיָדְע֗וּ כִּ֣י אֲנִ֤י יְהוָה֙ אֱלֹ֣הֵיהֶ֔ם אֲשֶׁ֨ר הוֹצֵ֧אתִי אֹתָ֛ם מֵאֶ֥רֶץ מִצְרַ֖יִם לְשָׁכְנִ֣י בְתוֹכָ֑ם אֲנִ֖י יְהוָ֥ה אֱלֹהֵיהֶֽם׃פ ",
+      "textual_notes": [],
+      "mapped_refs": [
+        {
+          "system": "KJV",
+          "ref": "Exod.29.46",
+          "relation": "equivalent"
+        }
+      ],
+      "tokens": [
+        {
+          "token_id": 29471,
+          "token_index": 1,
+          "surface": "וְיָדְע֗וּ",
+          "lemma_raw": "c/3045",
+          "morph_raw": "HC/Vqq3cp",
+          "lexeme": {
+            "id": 540,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יָדַע",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ידע",
+            "language_code": "he",
+            "strong_number": 3045,
+            "source_entry_id": "euy",
+            "transliteration": "yādaʿ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3045"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "C",
+              "token_id": 29471,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29471,
+              "morph_code": "Vqq3cp",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "p",
+              "person_code": "3",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "q"
+            }
+          ]
+        },
+        {
+          "token_id": 29472,
+          "token_index": 2,
+          "surface": "כִּ֣י",
+          "lemma_raw": "3588 a",
+          "morph_raw": "HC",
+          "lexeme": {
+            "id": 332,
+            "metadata": {},
+            "pos_code": "C",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "כִּי",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "כי",
+            "language_code": "he",
+            "strong_number": 3588,
+            "source_entry_id": "frf",
+            "transliteration": "kî",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3588a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "C",
+              "token_id": 29472,
+              "morph_code": "HC",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29473,
+          "token_index": 3,
+          "surface": "אֲנִ֤י",
+          "lemma_raw": "589",
+          "morph_raw": "HPp1cs",
+          "lexeme": {
+            "id": 214,
+            "metadata": {},
+            "pos_code": "Pp",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֲנִי",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אני",
+            "language_code": "he",
+            "strong_number": 589,
+            "source_entry_id": "axn",
+            "transliteration": "ʾănî",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "589"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "P",
+              "token_id": 29473,
+              "morph_code": "HPp1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29474,
+          "token_index": 4,
+          "surface": "יְהוָה֙",
+          "lemma_raw": "3068",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 1595,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יהוה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יהוה",
+            "language_code": "he",
+            "strong_number": 3068,
+            "source_entry_id": "evt",
+            "transliteration": "yhwh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3068"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29474,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29475,
+          "token_index": 5,
+          "surface": "אֱלֹ֣הֵיהֶ֔ם",
+          "lemma_raw": "430",
+          "morph_raw": "HNcmpc/Sp3mp",
+          "lexeme": {
+            "id": 298,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֱלֹהִים",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אלהים",
+            "language_code": "he",
+            "strong_number": 430,
+            "source_entry_id": "arn",
+            "transliteration": "ʾĕlōhîm",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "430"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29475,
+              "morph_code": "HNcmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29475,
+              "morph_code": "Sp3mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29476,
+          "token_index": 6,
+          "surface": "אֲשֶׁ֨ר",
+          "lemma_raw": "834 a",
+          "morph_raw": "HTr",
+          "lexeme": {
+            "id": 1602,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֲשֶׁר",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אשר",
+            "language_code": "he",
+            "strong_number": 834,
+            "source_entry_id": "bgz",
+            "transliteration": "ʾăšer",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "834a"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29476,
+              "morph_code": "HTr",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "r",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29477,
+          "token_index": 7,
+          "surface": "הוֹצֵ֧אתִי",
+          "lemma_raw": "3318",
+          "morph_raw": "HVhp1cs",
+          "lexeme": {
+            "id": 1430,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יָצָא",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יצא",
+            "language_code": "he",
+            "strong_number": 3318,
+            "source_entry_id": "fga",
+            "transliteration": "yāṣāʾ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3318"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29477,
+              "morph_code": "HVhp1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": "h",
+              "verb_conjugation_code": "p"
+            }
+          ]
+        },
+        {
+          "token_id": 29478,
+          "token_index": 8,
+          "surface": "אֹתָ֛ם",
+          "lemma_raw": "853",
+          "morph_raw": "HTo/Sp3mp",
+          "lexeme": {
+            "id": 1117,
+            "metadata": {},
+            "pos_code": "T",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֵת",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "את",
+            "language_code": "he",
+            "strong_number": 853,
+            "source_entry_id": "bhu",
+            "transliteration": "ʾēt",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "853"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "T",
+              "token_id": 29478,
+              "morph_code": "HTo",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "o",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29478,
+              "morph_code": "Sp3mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29479,
+          "token_index": 9,
+          "surface": "מֵאֶ֥רֶץ",
+          "lemma_raw": "m/776",
+          "morph_raw": "HR/Ncbsc",
+          "lexeme": {
+            "id": 1523,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֶ֫רֶץ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "ארץ",
+            "language_code": "he",
+            "strong_number": 776,
+            "source_entry_id": "bep",
+            "transliteration": "ʾereṣ",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "776"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29479,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29479,
+              "morph_code": "Ncbsc",
+              "state_code": "c",
+              "gender_code": "b",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29480,
+          "token_index": 10,
+          "surface": "מִצְרַ֖יִם",
+          "lemma_raw": "4714",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 993,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "מִצְרַ֫יִם",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "מצרים",
+            "language_code": "he",
+            "strong_number": 4714,
+            "source_entry_id": "hlv",
+            "transliteration": "miṣrayim",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "4714"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29480,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29481,
+          "token_index": 11,
+          "surface": "לְשָׁכְנִ֣י",
+          "lemma_raw": "l/7931",
+          "morph_raw": "HR/Vqc/Sp1cs",
+          "lexeme": {
+            "id": 693,
+            "metadata": {},
+            "pos_code": "V",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "שָׁכַן",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "שכן",
+            "language_code": "he",
+            "strong_number": 7931,
+            "source_entry_id": "muf",
+            "transliteration": "šākan",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "7931"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29481,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "V",
+              "token_id": 29481,
+              "morph_code": "Vqc",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": "q",
+              "verb_conjugation_code": "c"
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29481,
+              "morph_code": "Sp1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 3,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29482,
+          "token_index": 12,
+          "surface": "בְתוֹכָ֑ם",
+          "lemma_raw": "b/8432",
+          "morph_raw": "HR/Ncmsc/Sp3mp",
+          "lexeme": {
+            "id": 204,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "תָּ֫וֶךְ",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "תוך",
+            "language_code": "he",
+            "strong_number": 8432,
+            "source_entry_id": "npi",
+            "transliteration": "tāwek",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "8432"
+          },
+          "morph_segments": [
+            {
+              "is_main": false,
+              "pos_code": "R",
+              "token_id": 29482,
+              "morph_code": "HR",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": null,
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29482,
+              "morph_code": "Ncmsc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "s",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29482,
+              "morph_code": "Sp3mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 3,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29483,
+          "token_index": 13,
+          "surface": "אֲנִ֖י",
+          "lemma_raw": "589",
+          "morph_raw": "HPp1cs",
+          "lexeme": {
+            "id": 214,
+            "metadata": {},
+            "pos_code": "Pp",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֲנִי",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אני",
+            "language_code": "he",
+            "strong_number": 589,
+            "source_entry_id": "axn",
+            "transliteration": "ʾănî",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "589"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "P",
+              "token_id": 29483,
+              "morph_code": "HPp1cs",
+              "state_code": null,
+              "gender_code": "c",
+              "number_code": "s",
+              "person_code": "1",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29484,
+          "token_index": 14,
+          "surface": "יְהוָ֥ה",
+          "lemma_raw": "3068",
+          "morph_raw": "HNp",
+          "lexeme": {
+            "id": 1595,
+            "metadata": {},
+            "pos_code": "Np",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "יהוה",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "יהוה",
+            "language_code": "he",
+            "strong_number": 3068,
+            "source_entry_id": "evt",
+            "transliteration": "yhwh",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "3068"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29484,
+              "morph_code": "HNp",
+              "state_code": null,
+              "gender_code": null,
+              "number_code": null,
+              "person_code": null,
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        },
+        {
+          "token_id": 29485,
+          "token_index": 15,
+          "surface": "אֱלֹהֵיהֶֽם",
+          "lemma_raw": "430",
+          "morph_raw": "HNcmpc/Sp3mp",
+          "lexeme": {
+            "id": 298,
+            "metadata": {},
+            "pos_code": "N",
+            "created_at": "2026-09-06T15:42:43.249572+00:00",
+            "lemma_text": "אֱלֹהִים",
+            "updated_at": "2026-09-07T00:10:21.028195+00:00",
+            "lemma_search": "אלהים",
+            "language_code": "he",
+            "strong_number": 430,
+            "source_entry_id": "arn",
+            "transliteration": "ʾĕlōhîm",
+            "lexicon_source_id": 1,
+            "source_lexeme_key": "430"
+          },
+          "morph_segments": [
+            {
+              "is_main": true,
+              "pos_code": "N",
+              "token_id": 29485,
+              "morph_code": "HNcmpc",
+              "state_code": "c",
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": null,
+              "subtype_code": "c",
+              "language_code": "H",
+              "segment_index": 1,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            },
+            {
+              "is_main": false,
+              "pos_code": "S",
+              "token_id": 29485,
+              "morph_code": "Sp3mp",
+              "state_code": null,
+              "gender_code": "m",
+              "number_code": "p",
+              "person_code": "3",
+              "subtype_code": "p",
+              "language_code": "H",
+              "segment_index": 2,
+              "verb_stem_code": null,
+              "verb_conjugation_code": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
