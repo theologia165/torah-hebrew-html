@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0-audio-quality",
+  "run_id": "140-20261224-r1",
+  "status": "CONTENT_REVIEW_PENDING",
+  "machine_status": "PASS",
+  "content_status": "PENDING_OR_FAILED",
+  "AUDIO_VERIFICATION_COMPLETE": false,
+  "input_sha256": "8334387e871ecd88e653abd0feb7d7409ae37339d6b6f813dc5d3b69dd94bd77",
+  "manifest_sha256": "1d666d404391f9370870309b261ed5aade2cdc98ff9000c415ee41127f0fb91a",
+  "manifest_path": "ver3/runs/140-20261224-r1/audio/audio_manifest.json",
+  "source": {
+    "parsha": "Tetzaveh",
+    "aliyah": "7",
+    "base": "Tetzaveh-7",
+    "audio_base": "Tetzaveh-7",
+    "labels_base": "tetzaveh-7",
+    "audio_url": "https://raw.githubusercontent.com/rneiss/PocketTorah/8a23287221dd535966ee9914de9a03e71769a469/data/audio/Tetzaveh-7.mp3",
+    "labels_url": "https://raw.githubusercontent.com/rneiss/PocketTorah/8a23287221dd535966ee9914de9a03e71769a469/data/torah/labels/tetzaveh-7.txt",
+    "audio_sha256": "5fce880199c10788d58a4447fa5562e6f7b07908a03d0ad99499383398f86bf9",
+    "labels_sha256": "de649192d9ac8623e915dbabf27d8d7f0b3ef37d8fe999af6ffae5c77aa28ee5",
+    "pockettorah_commit": "8a23287221dd535966ee9914de9a03e71769a469",
+    "source_file": "Tetzaveh-7_source.mp3",
+    "source_duration": 156.787,
+    "label_count": 131,
+    "word_count": 131,
+    "out_of_audio_label_count": 0
+  },
+  "current_input_covered": true,
+  "register_sha256": "417230bea644c3db4efb7346a3b41021a881c5faa13e2cab52883031c0117ac0",
+  "review_path": "ver3/runs/140-20261224-r1/audio-content-review.json",
+  "review_sha256": null,
+  "matched_incidents": [],
+  "regression_tests": "python ver3/scripts/test_audio_quality.py && python ver3/scripts/test_audio_primary_module.py && python ver3/scripts/test_audio_fallback_policy.py",
+  "blocking_refs": [],
+  "pending_refs": [
+    "30:1",
+    "30:2",
+    "30:3",
+    "30:4",
+    "30:5",
+    "30:6",
+    "30:7",
+    "30:8",
+    "30:9",
+    "30:10"
+  ],
+  "failed_refs": [],
+  "verses": [
+    {
+      "ref": "30:1",
+      "osis_ref": "Exodus.30.1",
+      "r1_sha256": "26f065edc89196dc4569716efec176d67fb476a590e01f7789f9aa9c8d545cf4",
+      "r2_sha256": "f6fb510b56d71385532d1eccabf9090c17e02f1355ddbbbd49566d8d67a906fb",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_1_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_1_r2.mp3",
+      "boundary_start": 0.0,
+      "boundary_end": 9.927604,
+      "boundary_start_meta": {
+        "candidate": 0.0,
+        "refined": 0.0,
+        "method": "first_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 9.927604,
+        "refined": 9.927604,
+        "method": "next_word_onset"
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:2",
+      "osis_ref": "Exodus.30.2",
+      "r1_sha256": "abe754ab8c37c6164aa1995b132b3b5b42c33884fb22d2c898c1ecab03769b7e",
+      "r2_sha256": "77593c3333bbe19e56a5172d4dc9c42d6c53a4abbff17e07e8b74c22d3555f4b",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_2_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_2_r2.mp3",
+      "boundary_start": 9.927604,
+      "boundary_end": 22.4253,
+      "boundary_start_meta": {
+        "candidate": 9.927604,
+        "refined": 9.927604,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 22.10355,
+        "refined": 22.4253,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 22.2803,
+          "nearest_silence_end": 22.4253,
+          "distance_to_silence_end": -0.32175000000000153
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:3",
+      "osis_ref": "Exodus.30.3",
+      "r1_sha256": "c8961fa06c3b3c4875f883bf5f0b02f1690032186f4fa38228c643ae917285bd",
+      "r2_sha256": "0182aebd72093dd2186fc3efac9da63673e7c400610271fa86218712dafd164f",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_3_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_3_r2.mp3",
+      "boundary_start": 22.4253,
+      "boundary_end": 40.435292,
+      "boundary_start_meta": {
+        "candidate": 22.10355,
+        "refined": 22.4253,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 22.2803,
+          "nearest_silence_end": 22.4253,
+          "distance_to_silence_end": -0.32175000000000153
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 40.435292,
+        "refined": 40.435292,
+        "method": "next_word_onset"
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:4",
+      "osis_ref": "Exodus.30.4",
+      "r1_sha256": "265f2e833ca1753ccf3c1c6763438bd4d41cb0f4c478cd1f8ff36e6988c85ad7",
+      "r2_sha256": "02d6d5c66cca4f77d7fb540908be16a588d1c3fe340f84c28924c7e5c915cc13",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_4_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_4_r2.mp3",
+      "boundary_start": 40.435292,
+      "boundary_end": 64.9624,
+      "boundary_start_meta": {
+        "candidate": 40.435292,
+        "refined": 40.435292,
+        "method": "next_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 64.38418,
+        "refined": 64.9624,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 64.8354,
+          "nearest_silence_end": 64.9624,
+          "distance_to_silence_end": -0.5782200000000017
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:5",
+      "osis_ref": "Exodus.30.5",
+      "r1_sha256": "bbd3b14dedf67da4f76d54a904fd4b56a74851ce8a5e570f7249f4ae9426f5f2",
+      "r2_sha256": "90ab9fc9bbff839b53c08d942e47531a2fe425002bdfc2d35c4c5cda7ab60bd9",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_5_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_5_r2.mp3",
+      "boundary_start": 64.9624,
+      "boundary_end": 72.3573,
+      "boundary_start_meta": {
+        "candidate": 64.38418,
+        "refined": 64.9624,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 64.8354,
+          "nearest_silence_end": 64.9624,
+          "distance_to_silence_end": -0.5782200000000017
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 71.926864,
+        "refined": 72.3573,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 72.2522,
+          "nearest_silence_end": 72.3573,
+          "distance_to_silence_end": -0.43043600000000026
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:6",
+      "osis_ref": "Exodus.30.6",
+      "r1_sha256": "9b0104f8c63ad5aed4cbbf93de46dcb0847fd314247bffb83ce14c034f25237a",
+      "r2_sha256": "e5caa4d6f252b598fa8b81f34ececdce85ffb60bf5e997234e4494eb6234424f",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_6_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_6_r2.mp3",
+      "boundary_start": 72.3573,
+      "boundary_end": 91.4934,
+      "boundary_start_meta": {
+        "candidate": 71.926864,
+        "refined": 72.3573,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 72.2522,
+          "nearest_silence_end": 72.3573,
+          "distance_to_silence_end": -0.43043600000000026
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 90.989323,
+        "refined": 91.4934,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 91.3951,
+          "nearest_silence_end": 91.4934,
+          "distance_to_silence_end": -0.5040769999999952
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:7",
+      "osis_ref": "Exodus.30.7",
+      "r1_sha256": "fd9f674603ca42b2f6eaa437b637c29e6d46670a1134615e3faa6083730a04fe",
+      "r2_sha256": "fe24258d06697295781848c5bdf00c9bb425941c41aacce3db314f7620ab8e59",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_7_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_7_r2.mp3",
+      "boundary_start": 91.4934,
+      "boundary_end": 105.88,
+      "boundary_start_meta": {
+        "candidate": 90.989323,
+        "refined": 91.4934,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 91.3951,
+          "nearest_silence_end": 91.4934,
+          "distance_to_silence_end": -0.5040769999999952
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 105.571454,
+        "refined": 105.88,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 105.772,
+          "nearest_silence_end": 105.88,
+          "distance_to_silence_end": -0.30854599999999266
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:8",
+      "osis_ref": "Exodus.30.8",
+      "r1_sha256": "6a00414c98bac739f0f22635f30fdcff350205d7dd508357556cdf1caecadab5",
+      "r2_sha256": "dd5eb1fa6bb8c6ce917e46d6cebefa9f763635f5bf962803b580017e9a452f6d",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_8_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_8_r2.mp3",
+      "boundary_start": 105.88,
+      "boundary_end": 120.898,
+      "boundary_start_meta": {
+        "candidate": 105.571454,
+        "refined": 105.88,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 105.772,
+          "nearest_silence_end": 105.88,
+          "distance_to_silence_end": -0.30854599999999266
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 120.517098,
+        "refined": 120.898,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 120.807,
+          "nearest_silence_end": 120.898,
+          "distance_to_silence_end": -0.38090199999999186
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:9",
+      "osis_ref": "Exodus.30.9",
+      "r1_sha256": "20de25dc366d0f8e687c42575d107265ee1488517172c8229ab174685646772f",
+      "r2_sha256": "468887ab5cfd1990e18065f0e46222914303f498e51c70ea59f4b172db05515b",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_9_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_9_r2.mp3",
+      "boundary_start": 120.898,
+      "boundary_end": 133.675,
+      "boundary_start_meta": {
+        "candidate": 120.517098,
+        "refined": 120.898,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 120.807,
+          "nearest_silence_end": 120.898,
+          "distance_to_silence_end": -0.38090199999999186
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 133.394509,
+        "refined": 133.675,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 133.553,
+          "nearest_silence_end": 133.675,
+          "distance_to_silence_end": -0.28049100000001204
+        }
+      },
+      "content_status": "PENDING",
+      "findings": []
+    },
+    {
+      "ref": "30:10",
+      "osis_ref": "Exodus.30.10",
+      "r1_sha256": "dd80a031db5ed7ae07e688c897b4ae27fa2218b11b579e6e5a430e0e83ff9bae",
+      "r2_sha256": "08247fe303ba91b996daff83c930b062e38dd85180ffe8eaa23fa9757d8b269f",
+      "r1": "ver3/runs/140-20261224-r1/audio/140_10_r1.mp3",
+      "r2": "ver3/runs/140-20261224-r1/audio/140_10_r2.mp3",
+      "boundary_start": 133.675,
+      "boundary_end": 156.787,
+      "boundary_start_meta": {
+        "candidate": 133.394509,
+        "refined": 133.675,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 133.553,
+          "nearest_silence_end": 133.675,
+          "distance_to_silence_end": -0.28049100000001204
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 156.787,
+        "refined": 156.787,
+        "method": "source_end"
+      },
+      "content_status": "PENDING",
+      "findings": []
+    }
+  ],
+  "machine_output": "PASS: AUDIO acceptance implemented=10 failed=0 pockettorah=10 open_bible=0 ai=0 MAPPING=PASS SIGNAL=PASS SPEED=PASS_FOR_IMPLEMENTED MODEL_AUDIO=PENDING\n",
+  "next_action": "REVIEW_AUDIO_CONTENT"
+}
