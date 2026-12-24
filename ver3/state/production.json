@@ -12,11 +12,11 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "139",
-    "run_id": "139-20261223-r1",
-    "page_id": "43f8aa46-08ae-81f3-ab65-d4ef811e48c4",
-    "page_url": "https://app.notion.com/p/139-29-38-46-43f8aa4608ae81f3ab65d4ef811e48c4",
-    "completed_at": "2026-12-23T13:22:20.788Z",
+    "sequence": "140",
+    "run_id": "140-20261224-r1",
+    "page_id": "4408aa46-08ae-8132-8812-de25ae329cbd",
+    "page_url": "https://app.notion.com/p/140-30-1-10-4408aa4608ae81328812de25ae329cbd",
+    "completed_at": "2026-12-24T13:23:30Z",
     "audio_boundary": {
       "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
@@ -25,43 +25,43 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "29:38/head",
+          "edge": "30:1/head",
           "status": "FAIL",
-          "reason": "Beginning word וְזֶה is heard but initial וְזֶה אֲשֶׁר תַּעֲשֶׂה is incomplete"
+          "reason": "initial word missing before וְעָשִׂיתָ"
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "67d4090c8fceaf785e08591324738c195f27f11cb5f54136dbfb5600bc9c2642",
+      "finalization_sha256": "5dca256eb2c1402c1fd91a1e141c013f9ae38aa977adbc578f9d35c4e0ada949",
       "disclosed_in_email": true
     },
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "status": "PASS",
-    "verse_count": 9,
-    "token_count": 106,
-    "reading_token_count": 106,
+    "verse_count": 10,
+    "token_count": 131,
+    "reading_token_count": 131,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a2a310b193a9894",
-    "gmail_subject": "139｜出エジプト記29:38–46",
+    "gmail_message_id": "1a2a8380a6628089",
+    "gmail_subject": "140｜出エジプト記30:1–10",
     "gmail_sent_verified": true
   },
   "mode": "ver3-production",
   "model_audio_default": false,
   "next_passage": {
-    "parasha": "Tetzaveh",
-    "parasha_jp": "テツァヴェ",
-    "aliyah": 7,
+    "parasha": "KiTisa",
+    "parasha_jp": "キ・ティサ",
+    "aliyah": 1,
     "book": "Exodus",
     "chapter": 30,
-    "end_chapter": 30,
-    "start_verse": 1,
-    "end_verse": 10,
-    "display": "テツァヴェ｜第7アリヤー｜出エジプト記30:1–10"
+    "end_chapter": 31,
+    "start_verse": 11,
+    "end_verse": 17,
+    "display": "キ・ティサ｜第1アリヤー｜出エジプト記30:11–31:17"
   },
-  "next_sequence": "140",
+  "next_sequence": "141",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
