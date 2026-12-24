@@ -1,0 +1,41 @@
+{
+  "run_id": "140-20261224-r1",
+  "input_sha256": "8334387e871ecd88e653abd0feb7d7409ae37339d6b6f813dc5d3b69dd94bd77",
+  "manifest_sha256": "1d666d404391f9370870309b261ed5aade2cdc98ff9000c415ee41127f0fb91a",
+  "audio_sha256": {
+    "30:1": "f6fb510b56d71385532d1eccabf9090c17e02f1355ddbbbd49566d8d67a906fb",
+    "30:2": "77593c3333bbe19e56a5172d4dc9c42d6c53a4abbff17e07e8b74c22d3555f4b",
+    "30:3": "0182aebd72093dd2186fc3efac9da63673e7c400610271fa86218712dafd164f",
+    "30:4": "02d6d5c66cca4f77d7fb540908be16a588d1c3fe340f84c28924c7e5c915cc13",
+    "30:5": "90ab9fc9bbff839b53c08d942e47531a2fe425002bdfc2d35c4c5cda7ab60bd9",
+    "30:6": "e5caa4d6f252b598fa8b81f34ececdce85ffb60bf5e997234e4494eb6234424f",
+    "30:7": "fe24258d06697295781848c5bdf00c9bb425941c41aacce3db314f7620ab8e59",
+    "30:8": "dd5eb1fa6bb8c6ce917e46d6cebefa9f763635f5bf962803b580017e9a452f6d",
+    "30:9": "468887ab5cfd1990e18065f0e46222914303f498e51c70ea59f4b172db05515b",
+    "30:10": "08247fe303ba91b996daff83c930b062e38dd85180ffe8eaa23fa9757d8b269f"
+  },
+  "observations": [
+    {
+      "id": "30:1/head/context",
+      "ref": "30:1",
+      "side": "context",
+      "audio_sha256": "5fce880199c10788d58a4447fa5562e6f7b07908a03d0ad99499383398f86bf9",
+      "start": 0,
+      "end": 6.0,
+      "cut_seconds": 0.0,
+      "source_cut_seconds": 0.0,
+      "expected": "וְעָשִׂיתָ מִזְבֵּחַ מִקְטַר",
+      "other_edge": "",
+      "expected_order": "other_edge then expected",
+      "cache_key": "72ce52e7110c18a9813dd55aa6ad44003b49c6e57feda7f811c522e56885c134",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְעָשִׂיתָ מִזְבֵּחַ מִקְטַר",
+        "evidence": "The clip begins clearly with the expected words וְעָשִׂיתָ מִזְבֵּחַ מִקְטַר.",
+        "request_id": 5,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}

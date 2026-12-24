@@ -143,13 +143,34 @@
     },
     {
       "id": 5,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 6.0,
       "reserved_usd": 0.02226,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "72ce52e7110c18a9813dd55aa6ad44003b49c6e57feda7f811c522e56885c134"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_847c992491bb43a3b51f229ea87a7f40",
+      "usage": {
+        "prompt_tokens": 357,
+        "completion_tokens": 91,
+        "total_tokens": 448,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 60,
+          "text_tokens": 297,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 91
+        }
+      },
+      "actual_usd": 0.0035725
     }
   ],
   "cache": {
@@ -294,9 +315,11 @@
       "suggested_cut_seconds": null
     },
     "72ce52e7110c18a9813dd55aa6ad44003b49c6e57feda7f811c522e56885c134": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְעָשִׂיתָ מִזְבֵּחַ מִקְטַר",
+      "evidence": "The clip begins clearly with the expected words וְעָשִׂיתָ מִזְבֵּחַ מִקְטַר.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     }
   }
 }
