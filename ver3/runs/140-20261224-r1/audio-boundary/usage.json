@@ -140,6 +140,16 @@
         }
       },
       "actual_usd": 0.0049055
+    },
+    {
+      "id": 5,
+      "status": "RESERVED",
+      "audio_seconds": 6.0,
+      "reserved_usd": 0.02226,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "72ce52e7110c18a9813dd55aa6ad44003b49c6e57feda7f811c522e56885c134"
+      ]
     }
   ],
   "cache": {
@@ -282,6 +292,11 @@
       "evidence": "The clip ends with קָֽדָשִׁים הוּא לַיהוָֽה as expected.",
       "request_id": 4,
       "suggested_cut_seconds": null
+    },
+    "72ce52e7110c18a9813dd55aa6ad44003b49c6e57feda7f811c522e56885c134": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
