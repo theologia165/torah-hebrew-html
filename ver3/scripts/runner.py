@@ -165,6 +165,37 @@ def main():
                 (audio/'audio_manifest.json').write_text(
                     json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
                 print('PARTIAL: fallback pipeline failed; continuing media delivery')
+        # Retry short slowdowns from the original clip, keeping the original
+        # target and inspection limits. Never trim, pad or overwrite r1.
+        from audio.processing import duration, speed_mp3
+        from verify_audio import MAX_DURATION_ERROR
+        for v in manifest['verses']:
+            if v['r2_duration_error'] <= MAX_DURATION_ERROR:
+                continue
+            target = v['r2_theoretical_duration']
+            measured = v['r2_duration']
+            if not 0 < target - measured <= 0.25 or v['atempo'] >= 1:
+                continue
+            output = audio / v['r2']
+            trial = output.with_suffix('.retry.mp3')
+            factor = v['atempo']
+            try:
+                for _ in range(3):
+                    factor *= measured / target
+                    if not 0.25 <= factor <= 1:
+                        break
+                    speed_mp3(audio / v['r1'], factor, trial)
+                    measured = duration(trial)
+                    if abs(measured - target) <= MAX_DURATION_ERROR:
+                        trial.replace(output)
+                        v.update(r2_duration=measured, r2_duration_error=abs(measured-target),
+                                 r2_wps=v['word_count']/measured, encoder_atempo=factor)
+                        (audio/'audio_manifest.json').write_text(
+                            json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+                        print('Retimed', v['ref'], measured, 'target', target)
+                        break
+            finally:
+                trial.unlink(missing_ok=True)
         from audio_quality import inspect_audio
         from audio.quality import quarantine
         quality = inspect_audio(run)
