@@ -12,11 +12,11 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "sequence": "140",
-    "run_id": "140-20261224-r1",
-    "page_id": "4408aa46-08ae-8132-8812-de25ae329cbd",
-    "page_url": "https://app.notion.com/p/140-30-1-10-4408aa4608ae81328812de25ae329cbd",
-    "completed_at": "2026-12-24T13:23:30Z",
+    "run_id": "141-20261225-r1",
+    "sequence": "141",
+    "page_id": "4428aa46-08ae-8165-abc2-c3d7a9d01f7f",
+    "page_url": "https://app.notion.com/p/141-30-11-31-17-4428aa4608ae8165abc2c3d7a9d01f7f",
+    "completed_at": "2026-12-26T08:35:48Z",
     "audio_boundary": {
       "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
@@ -25,27 +25,237 @@
       "repair_attempted": false,
       "unresolved": [
         {
-          "edge": "30:1/head",
+          "edge": "30:30/head",
           "status": "FAIL",
-          "reason": "initial word missing before וְעָשִׂיתָ"
+          "reason": "The beginning is expected to be 'וְאֶת אַהֲרֹן וְאֶת' but the recording includes an extra word 'פָּנָ' indicating it does not match the expected edge exactly."
+        },
+        {
+          "edge": "30:33/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:34/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:34/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:35/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:35/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:36/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:36/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:37/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:37/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:38/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "30:38/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:1/whole",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:2/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:2/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:3/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:3/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:4/whole",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:5/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:5/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:6/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:6/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:7/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:7/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:8/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:8/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:9/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:9/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:10/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:10/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:11/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:11/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:12/whole",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:13/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:13/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:14/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:14/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:15/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:15/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:16/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:16/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:17/head",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
+        },
+        {
+          "edge": "31:17/tail",
+          "status": "UNCERTAIN",
+          "reason": "BOUNDARY_BUDGET_LIMIT"
         }
       ],
       "workflow_notes": [],
       "email_disclosure_required": true,
-      "finalization_sha256": "5dca256eb2c1402c1fd91a1e141c013f9ae38aa977adbc578f9d35c4e0ada949",
+      "finalization_sha256": "24cfd33b40de42b4f0a523b06e00e873892451d04a9d47ce093c163585e6c416",
       "disclosed_in_email": true
     },
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
     "audio_content_verified": false,
     "status": "PASS",
-    "verse_count": 10,
-    "token_count": 131,
-    "reading_token_count": 131,
+    "verse_count": 45,
+    "token_count": 550,
+    "reading_token_count": 550,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a2a8380a6628089",
-    "gmail_subject": "140｜出エジプト記30:1–10",
+    "gmail_message_id": "1a2b17d958f2503d",
+    "gmail_subject": "141｜出エジプト記30:11–31:17",
     "gmail_sent_verified": true
   },
   "mode": "ver3-production",
@@ -53,15 +263,15 @@
   "next_passage": {
     "parasha": "KiTisa",
     "parasha_jp": "キ・ティサ",
-    "aliyah": 1,
+    "aliyah": 2,
     "book": "Exodus",
-    "chapter": 30,
-    "end_chapter": 31,
-    "start_verse": 11,
-    "end_verse": 17,
-    "display": "キ・ティサ｜第1アリヤー｜出エジプト記30:11–31:17"
+    "chapter": 31,
+    "end_chapter": 33,
+    "start_verse": 18,
+    "end_verse": 11,
+    "display": "キ・ティサ｜第2アリヤー｜出エジプト記31:18–33:11"
   },
-  "next_sequence": "141",
+  "next_sequence": "142",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
