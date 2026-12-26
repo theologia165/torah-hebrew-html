@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0-audio-quality",
   "run_id": "141-20261225-r1",
-  "status": "BLOCKED",
-  "machine_status": "FAIL",
+  "status": "CONTENT_REVIEW_PENDING",
+  "machine_status": "PASS",
   "content_status": "PENDING_OR_FAILED",
   "AUDIO_VERIFICATION_COMPLETE": false,
   "input_sha256": "7ce3dcb806bc0e52e5303949612a69b93ba7bf36faa1af927848aa2bea281c71",
-  "manifest_sha256": "f8d5188c387be9b6f1ca28ec29e80ec55e41ea6da42163cf183e780128275754",
+  "manifest_sha256": "4e0c27001164f7adb725556a33a668942cacd7f9dba787dfece8a1a35d0d0ba5",
   "manifest_path": "ver3/runs/141-20261225-r1/audio/audio_manifest.json",
   "source": {
     "parsha": "Ki Tisa",
@@ -1082,7 +1082,7 @@
       "ref": "31:9",
       "osis_ref": "Exodus.31.9",
       "r1_sha256": "da459bf40658f71ddecb8dcbe488e7a71dbaf4f96de310a0dc30fa6f956f4475",
-      "r2_sha256": "c960a8644b550fa6eecd590524a195b260709005ddd55a98c602e6360549b78e",
+      "r2_sha256": "33606ba081573698236041cf847e648ed177a10e180a3df6e23e91f5f7a84305",
       "r1": "ver3/runs/141-20261225-r1/audio/141_31_9_r1.mp3",
       "r2": "ver3/runs/141-20261225-r1/audio/141_31_9_r2.mp3",
       "boundary_start": 402.531,
@@ -1352,6 +1352,6 @@
       "findings": []
     }
   ],
-  "machine_output": "FAIL: verse 31:9: corrected duration error 0.122855s > 0.09\n",
-  "next_action": "DIAGNOSE_AND_REPAIR_AUDIO"
+  "machine_output": "PASS: AUDIO acceptance implemented=45 failed=0 pockettorah=45 open_bible=0 ai=0 MAPPING=PASS SIGNAL=PASS SPEED=PASS_FOR_IMPLEMENTED MODEL_AUDIO=PENDING\n",
+  "next_action": "REVIEW_AUDIO_CONTENT"
 }
