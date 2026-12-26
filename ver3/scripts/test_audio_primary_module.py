@@ -197,6 +197,30 @@ def main():
         ], text=True, capture_output=True)
         assert verify.returncode == 0, verify.stderr
 
+        # An exhausted encoder retry is a per-verse processing failure. Keep
+        # the original clip, deliver the healthy verse, and do not create a
+        # false PASS or authorize substitution from another source.
+        from audio.processing import AudioDurationError, encode_normalized_mp3
+        def fail_one(r1, r2, *args):
+            if r1.name.endswith('_1_r1.mp3'):
+                raise AudioDurationError('fixture duration above tolerance')
+            return encode_normalized_mp3(r1, r2, *args)
+        partial_dir = root / 'partial'
+        with patch.object(pockettorah, 'resolve_source', return_value=dict(source_meta)), \
+                patch.object(pockettorah, 'get_bytes', side_effect=fixture_bytes), \
+                patch.object(pockettorah, 'detect_silences', return_value=[]), \
+                patch.object(pockettorah, 'encode_normalized_mp3', side_effect=fail_one):
+            partial = pockettorah.build(data, partial_dir)
+        assert partial['status'] == 'PARTIAL'
+        assert [item['ref'] for item in partial['verses']] == ['1:2']
+        assert partial['failed_verses'][0]['FAILURE_CODE'] == 'POCKETTORAH_DURATION_OUT_OF_TOLERANCE'
+        assert (partial_dir / '999_1_r1.mp3').is_file()
+        assert not (partial_dir / '999_1_r2.mp3').exists()
+        verified = subprocess.run([sys.executable,
+            str(Path(__file__).with_name('verify_audio.py')), str(partial_dir)],
+            text=True, capture_output=True)
+        assert verified.returncode == 0, verified.stderr
+
     # 136: incompatible labels must not abort independent-media delivery,
     # invent onsets, or become physical-missing/TTS failures.
     from audio.policy import choose_fallback

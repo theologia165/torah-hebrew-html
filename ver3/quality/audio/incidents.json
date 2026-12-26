@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0-audio-incident-register",
   "owner": "朝一トーラー 音声品質管理部",
-  "regression_command": "python ver3/scripts/test_audio_quality.py && python ver3/scripts/test_audio_primary_module.py && python ver3/scripts/test_audio_fallback_policy.py",
+  "regression_command": "python ver3/scripts/test_audio_speed.py && python ver3/scripts/test_audio_quality.py && python ver3/scripts/test_audio_primary_module.py && python ver3/scripts/test_audio_fallback_policy.py",
   "incidents": [
     {
       "id": "AUDIO-027-SPEED-STEP",
@@ -242,6 +242,30 @@
         "audio_base": "Tetzaveh-3"
       },
       "required_alignment": "SHARED_ANCHOR_28_43_O_VEGISHTAM"
+    },
+    {
+      "id": "AUDIO-141-ENCODER-DURATION",
+      "sequences": [
+        "141"
+      ],
+      "affected_refs_confirmed": [
+        "31:9"
+      ],
+      "symptom": "通常配信の機械検査が停止し、表紙工程とNotion配備・メール送信に進めなかった。31:9のr2実測長が理論長より0.122855秒短かった。",
+      "cause": "r1原音（6.138776秒、10語）から目標0.79306語/秒、名目atempo 0.486841769456で一度だけMP3生成していた。ffmpeg atempo連結による実測12.486531秒に対し理論長12.609386427秒。実音声を再測定してencoder係数を調整する処理が生成経路に存在せず、0.090秒の独立検査で拒否された。音源欠落・境界決定・本文の問題とは別。",
+      "evidence_level": "ORIGINAL_R1_HASH_AND_REPRODUCED_ENCODER_OUTPUT",
+      "evidence": [
+        "Actions 51789851514 / job 160108421141: failure after JSON2_COMPOSED; ver3/runs/141-20261225-r1/audio-quality.json at 96116d491: FAIL: verse 31:9: corrected duration error 0.122855s > 0.09",
+        "r1 SHA256 da459bf40658f71ddecb8dcbe488e7a71dbaf4f96de310a0dc30fa6f956f4475; original nominal atempo=0.486841769456; local ffmpeg 7.1.6 reproduced measured 12.486531s exactly",
+        "Recovery b8359a4a5: runner-only short-slowdown retry; actual encoder_atempo=0.48209838610916916, 12.617143s, error 0.007756573s; r1 hash unchanged",
+        "Actions 51922109450 and 51922650031: Notion 45 HTML/45 audio/cover PASS; completion and Gmail Sent proof verified, Midrash Lab sync 51922650028 success",
+        "Shared implementation offline regression on the original r1 bytes reproduced first-pass failure and accepted the second encode; tests also cover long output, bounds, no acceleration, preserved r1, stable cached retry, measured verifier and per-verse PARTIAL on exhaustion"
+      ],
+      "failure_code": "POCKETTORAH_DURATION_OUT_OF_TOLERANCE",
+      "implementation_status": "SHARED_MEASURED_SPEED_CORRECTION_IMPLEMENTED",
+      "verification_status": "LOCAL_ORIGINAL_R1_REPRODUCTION_AND_REGRESSION_PASS",
+      "regression": "test_audio_speed.py: fixed 141 input hash and measured target; deterministic short/long output, bounded retry exhaustion, natural-speed copy, cached resume and independent WPS/duration validation. test_audio_primary_module.py: only affected verse is excluded when exhausted, healthy audio and r1 retained, PARTIAL verification.",
+      "remaining": "30:30/head extra-word suspicion and 42 unreviewed edges due to the approved boundary budget are unrelated content/boundary observations and remain disclosed. No full-content PASS claim or additional listening/API request. Completed 141 media and state remain unchanged."
     }
   ],
   "excluded_incidents": [

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-import json,sys
+import json,math,sys
 from pathlib import Path
 
-from audio.processing import MAX_ATEMPO, TARGET_WPS, duration
-
-MAX_DURATION_ERROR=0.090; MAX_WPS_ERROR=0.020
+from audio.processing import (MAX_ATEMPO, MIN_ATEMPO, TARGET_WPS, duration,
+                              MAX_DURATION_ERROR, MAX_WPS_ERROR)
 def fail(msg):print(f'FAIL: {msg}',file=sys.stderr);raise SystemExit(1)
 def probe(path):
     try:return duration(path)
@@ -50,11 +49,19 @@ def main():
         d1=probe(out/v['r1']); d2=probe(out/v['r2'])
         if abs(d1-v['r1_duration'])>0.01:fail(f'verse {ref}: r1 manifest duration drift')
         if abs(d2-v['r2_duration'])>0.01:fail(f'verse {ref}: r2 manifest duration drift')
-        if v['r2_duration_error']>MAX_DURATION_ERROR:fail(f"verse {ref}: corrected duration error {v['r2_duration_error']:.6f}s > {MAX_DURATION_ERROR}")
+        if not all(math.isfinite(n) and n > 0 for n in (d1,d2,v['word_count'])):fail(f'verse {ref}: invalid duration or word count')
+        if not MIN_ATEMPO<=v['atempo']<=MAX_ATEMPO:fail(f'verse {ref}: atempo outside slowdown-only range')
+        if not MIN_ATEMPO<=v.get('encoder_atempo',v['atempo'])<=MAX_ATEMPO:fail(f'verse {ref}: encoder atempo outside slowdown-only range')
+        target=d1/v['atempo']
+        measured_error=abs(d2-target)
+        if abs(target-v['r2_theoretical_duration'])>0.01:fail(f'verse {ref}: theoretical duration manifest drift')
+        if not math.isfinite(v['r2_duration_error']) or abs(measured_error-v['r2_duration_error'])>0.01:fail(f'verse {ref}: duration error manifest drift')
+        if measured_error>MAX_DURATION_ERROR:fail(f"verse {ref}: corrected duration error {measured_error:.6f}s > {MAX_DURATION_ERROR}")
         # The target is now an upper bound: slow source verses remain at
         # natural speed; only faster verses may be slowed down.
-        if v['r2_wps'] > TARGET_WPS + MAX_WPS_ERROR:fail(f"verse {ref}: r2 WPS {v['r2_wps']:.6f} exceeds target ceiling {TARGET_WPS}")
-        if not 0.25<=v['atempo']<=MAX_ATEMPO:fail(f'verse {ref}: atempo outside slowdown-only range')
+        measured_wps=v['word_count']/d2
+        if not math.isfinite(v['r2_wps']) or abs(measured_wps-v['r2_wps'])>0.001:fail(f'verse {ref}: WPS manifest drift')
+        if measured_wps > TARGET_WPS + MAX_WPS_ERROR:fail(f"verse {ref}: r2 WPS {measured_wps:.6f} exceeds target ceiling {TARGET_WPS}")
         if v['mean_volume_db']<-55.0:fail(f'verse {ref}: mean volume too low')
         scope=v.get('boundary_scope','POCKETTORAH_CONTINUOUS')
         if previous_end is not None and scope==previous_scope=='POCKETTORAH_CONTINUOUS' and abs(v['boundary_start']-previous_end)>0.001:fail(f'verse {ref}: non-shared adjacent boundary')

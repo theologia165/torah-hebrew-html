@@ -79,6 +79,7 @@ jobs:
       - name: Validate Python and browser script syntax
         run: |
           python -m compileall -q ver3/scripts
+          python ver3/scripts/test_audio_speed.py
           python ver3/scripts/test_audio_primary_module.py
           python ver3/scripts/test_audio_fallback_policy.py
           python ver3/scripts/test_audio_quality.py

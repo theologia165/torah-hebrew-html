@@ -11,11 +11,13 @@ from pathlib import Path
 
 from audio.processing import (
     MAX_ATEMPO,
+    MIN_ATEMPO,
+    AudioDurationError,
+    encode_normalized_mp3,
     TARGET_WPS,
     duration,
     normalized_atempo,
     mean_volume_db,
-    speed_mp3,
     split_mp3,
 )
 
@@ -427,7 +429,7 @@ def build(data, output):
         r1_duration = duration(r1)
         source_wps = len(verse_data['words']) / r1_duration
         factor, speed_cap_applied = normalized_atempo(source_wps)
-        if not 0.25 <= factor <= MAX_ATEMPO:
+        if not MIN_ATEMPO <= factor <= MAX_ATEMPO:
             for path in (r1, r2):
                 path.unlink(missing_ok=True)
             failed.append(_failed_record(
@@ -435,12 +437,19 @@ def build(data, output):
                 'MAPPING_CONFIRMED', 'POCKETTORAH_ATEMPO_OUT_OF_RANGE',
                 f'unreasonable slowdown factor={factor:.6f}'))
             continue
-        speed_mp3(r1, factor, r2)
-        r2_duration = duration(r2)
-        theoretical = r1_duration / factor
         mean_db = mean_volume_db(r1)
         if mean_db < -55.0:
             fail(f'SIGNAL: verse {chapter}:{verse} mean volume too low')
+        try:
+            speed = encode_normalized_mp3(r1, r2, len(verse_data['words']), r1_duration, factor)
+        except AudioDurationError as error:
+            # Preserve r1 as evidence. Do not publish an invalid r2 or
+            # authorize a new source for an encoder failure.
+            r2.unlink(missing_ok=True)
+            failed.append(_failed_record(
+                chapter, verse, len(verse_data['words']), 'PASS', 'FAILED',
+                'MAPPING_CONFIRMED', 'POCKETTORAH_DURATION_OUT_OF_TOLERANCE', str(error)))
+            continue
         records.append({
             'chapter': chapter,
             'verse': verse,
@@ -459,10 +468,7 @@ def build(data, output):
             'atempo': factor,
             'speed_cap_applied': speed_cap_applied,
             'r2': r2.name,
-            'r2_duration': r2_duration,
-            'r2_theoretical_duration': theoretical,
-            'r2_duration_error': abs(r2_duration - theoretical),
-            'r2_wps': len(verse_data['words']) / r2_duration,
+            **speed,
             'mean_volume_db': mean_db,
             'MAPPING_STATUS': 'PASS',
             'SIGNAL_STATUS': 'PASS',
