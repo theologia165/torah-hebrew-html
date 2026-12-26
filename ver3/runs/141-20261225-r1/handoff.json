@@ -2,70 +2,24 @@
   "schema_version": "1.0-work-handoff",
   "run_id": "141-20261225-r1",
   "sequence": "141",
-  "phase": "AUDIO_BOUNDARY",
+  "phase": "IMAGE",
   "status": "WAITING_FOR_WORK",
-  "next_action": "REVIEW_AUDIO_BOUNDARIES",
+  "next_action": "GENERATE_QA_AND_UPLOAD_COVER",
   "stage_spec": {
-    "path": "ver3/spec/audio-boundary.md",
-    "sha256": "f6c62e8846ea96daeab0a90d73b9bb63c3379aae81c3f02ac6a7c00b32fda902"
+    "path": "ver3/spec/image-handoff.md",
+    "sha256": "3649b45ab77e5edf6e928e5b448c3cd1e5be96054f5f40171d24ab9de48df09b"
   },
   "required_inputs": [
-    "ver3/runs/141-20261225-r1/audio-boundary/report.json",
-    "ver3/runs/141-20261225-r1/audio-boundary/usage.json",
-    "ver3/runs/141-20261225-r1/audio-boundary/state.json",
-    "ver3/runs/141-20261225-r1/audio-boundary/decision-template.json"
+    "ver3/runs/141-20261225-r1/json2.json",
+    "ver3/config/image-master.json",
+    "ver3/config/parasha-image/index.json",
+    "ver3/runs/141-20261225-r1/cover-upload.json"
   ],
   "expected_outputs": [
-    "ver3/runs/141-20261225-r1/audio-boundary/decision.json"
+    "ver3/runs/141-20261225-r1/cover-ready.json"
   ],
   "research_input_policy": "Use only this RUN json1.1 for research; never read an older RUN json2/json3, Notion page, image, or email as research input.",
   "details": {
-    "phase": "REVIEW",
-    "problem_edges": [
-      "30:30/head",
-      "30:33/tail",
-      "30:34/head",
-      "30:34/tail",
-      "30:35/head",
-      "30:35/tail",
-      "30:36/head",
-      "30:36/tail",
-      "30:37/head",
-      "30:37/tail",
-      "30:38/head",
-      "30:38/tail",
-      "31:1/whole",
-      "31:2/head",
-      "31:2/tail",
-      "31:3/head",
-      "31:3/tail",
-      "31:4/whole",
-      "31:5/head",
-      "31:5/tail",
-      "31:6/head",
-      "31:6/tail",
-      "31:7/head",
-      "31:7/tail",
-      "31:8/head",
-      "31:8/tail",
-      "31:9/head",
-      "31:9/tail",
-      "31:10/head",
-      "31:10/tail",
-      "31:11/head",
-      "31:11/tail",
-      "31:12/whole",
-      "31:13/head",
-      "31:13/tail",
-      "31:14/head",
-      "31:14/tail",
-      "31:15/head",
-      "31:15/tail",
-      "31:16/head",
-      "31:16/tail",
-      "31:17/head",
-      "31:17/tail"
-    ],
-    "delivery_policy": "Unresolved audio is delivered with email disclosure; no PASS fabrication."
+    "cover_ticket_status": "ISSUED_CURRENT"
   }
 }
