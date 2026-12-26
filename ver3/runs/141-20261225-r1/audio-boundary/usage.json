@@ -219,7 +219,7 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05345,
       "model": "gpt-audio-1.5",
@@ -230,7 +230,28 @@
         "67a14903cee63b7537e43e3abe13ce621d01c875c1c6728145c60e1da59df326",
         "939fe1f8ea5eca7dc34b33f2146ba24ca54976b6f413031e5a29792c5dc40dc2",
         "fbb1f90a7b17000c33eb425adccfe7a238a94417e65d9c11b2fc9e1c4f796285"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_da174677ee984e73bb62b487ca698526",
+      "usage": {
+        "prompt_tokens": 971,
+        "completion_tokens": 313,
+        "total_tokens": 1284,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 734,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 313
+        }
+      },
+      "actual_usd": 0.012549
     }
   ],
   "cache": {
@@ -487,34 +508,256 @@
       "suggested_cut_seconds": null
     },
     "5f5651d55e7cb28760b9121bfbc90750bb960b75a340a955f78689c08185ca0b": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אֹתָם לְכַהֵן לִי",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "31c9eab3e8c7b884b661dcccf94562c71a2a3b89f83c22f32a76a87a81020d4c": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְאֶל בְּנֵי יִשְׂרָאֵל",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "69642c548d8b79e9c7dec87e044698abe0471ae29006cf4a48ee234e9a7c52f5": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "זֶה לִי לְדֹרֹתֵיכֶם",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "67a14903cee63b7537e43e3abe13ce621d01c875c1c6728145c60e1da59df326": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "עַל בְּשַׂר אָדָם",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "939fe1f8ea5eca7dc34b33f2146ba24ca54976b6f413031e5a29792c5dc40dc2": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "קֹדֶשׁ יִהְיֶה לָכֶם",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "fbb1f90a7b17000c33eb425adccfe7a238a94417e65d9c11b2fc9e1c4f796285": {
+      "status": "PASS",
+      "heard": "אִישׁ אֲשֶׁר יִרְקַח",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
+    },
+    "c9f5038ba864c93e73beaf7957aa1391691e6ed71a5b198e85083c38ec519928": {
       "status": "UNCERTAIN",
       "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "8cecb3a53b2be9258345a62ecbf0876461b2269c82a464c8c89a2cb41f0450d8": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "30cbcb19058f99b24057b723dff092c5d9fbb46c2feb0df47d65ec68359e973d": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "c14e9d515e0b65cd2543a9fc5f3c14b0cf165f62421b17ef8086ae41d8f711e0": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "7418ec4ef9fae2ca068389999371dbe7c5b5b140a435076a538e535cdc5b2045": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "96dca8c146ca6ad313f23f21d523ce34e3d7c9c22e57972d72e31ba869b691d5": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "97847a05fd65821e7a1c7cf1b24d03cc9ad02fe664d66c435d59d19101e6ba18": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "ef1387d6e38bd2c3a1115ccd0433b66e25464e07dcf058c5c3b6cf72da80e9d3": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "2d4bddbf4fa511999ae60c867601ae609b45c27ad40d4c92817b81a346d488b5": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "3ce296680add0d0650dc239177bfa2b3f54c31ca474813165e77d2f64a46b8b5": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "d7a68bd6fbf0cb114af4e4edef3d6643d13d71d930b20e38c1e32d2d96675eda": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "499de6d02699f3d27c4ae9f8332318fe1b6724d01d9da15084af8516d0320f72": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "5e3e2fe7079002a84615eb95988514558dfbf4bbaf22941911e22d694badde52": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "6a7c721e33d32c7ec6cd99c72fe1acb64f77235ace9c82f5c60a97d7ca0c7028": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "2664c8d4dba007f7e42c0f386507f64d76c51fa8587d4f4201d912aabfd1bcc4": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "5e4b28f5a9a731d64fc1fe3b6a3ed7ed9f16053a04fcffb18e559e036aa66d68": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "3135950af6116940977fd6c9f19e4ff7627c7ede6890fb64874dd1f996b9898c": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "8148d82d54fbd921ee3fe91ba26b0b204776cf710e2a27da3ccd0c3db28341d7": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "4983ad93533e4244e44c1cfecb988a3f3f37e74b96cd8cdf3f83197aab4b20c4": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "60fdf2a7d4be0b5a8de8c93c1a45c668b184e7a7f1a6efdbe7565ecafe1cc5ac": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "bd1eda7fd0f353ab678d416a2e69d551e09f55f61cc765e3a276cfe44a62d748": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "61c4a0cdc566f5b5a3f0ae6f21fbc4b3bd1b1930ddd533190e08d248ccfc252f": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "a52249d132f3a5ae92549b003dd13339f58ebbe53759d67ac8eb8575b86fece7": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "7ecb32214dda963b8ae70609b4e1418bbd2312cb87268b985dc07f090736850d": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "5d6fc9f48ebf37c39ec3d6c05d2f7815e3aa0f995e6c0cc3af62d7c7957cd53e": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "6b571cb65258783050acd19db74e6558352682a50f175ee4bb2321edd00c872e": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "a45d5c7d5003235a6e8b915123de42fda8c038d54e1df268f9de995e3219ebbb": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "bf66fc618506de4ac527114b89656250e6aa1ec881ac3e619a893990da44623f": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "317f163b6346144a8021ea340a252b09b3b146f04daa8e7e5c2ca9d8d9cb169d": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "7828e6e7ec22639b6205926444cb2b6beac67b142e8dfa1ba5024137d9e30591": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "9d323627232460a69a59963c9d62af64ba9f70a9f9d576756de35c8348e8dad2": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "cf5871a1ea87bb640e5de59ba88a146187533e9041427cbf3cf93c3311e06c7d": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "3cc3dc64da97aff4c040ae80d88d28ec651b40594f44be537049b6ba90de3966": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "c0ca71ce7e633bcaf931ce156f140f4591dba418db02827a7cbfd4cf5b6e678a": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "bb0fde680edb828e04ed6c815f5806084e3b8645a54ba5142d36f5e5c66bc7d3": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "f272e2296518b682915ec4c33134a5b714ecf22f40754f6a91f4f8982edd02de": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "caa716ef81bad94453616b9f31c387210bb54eafb9d949c8df700158047f8563": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "96289cb5bbf57635bbc64fd5a1d3fd0f740eb1d55a2efa1172090b642b570cf9": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "7a10ece2009415de5328b6fdca145c7f8a218a62e6b5265e2ad848e598381ec5": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "435883ceb51062a50623b0e9bcda99039a5fa417e66aac81796ae0bab89e7897": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "809b194c3368e1941207201f3ee331c96b4ab78fa9d233602f555fda0a8c660b": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
+    },
+    "8a410156522fa523f105d21664f8b17a27e789c7d12d4d4ed5c19140ca135a76": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "BOUNDARY_BUDGET_LIMIT"
     }
   }
 }
