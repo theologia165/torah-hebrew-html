@@ -17,7 +17,8 @@
     "イトロ": "ver3/config/parasha-image/yitro.json",
     "ミシュパティム": "ver3/config/parasha-image/mishpatim.json",
     "テルマ": "ver3/config/parasha-image/terumah.json",
-    "テツァヴェ": "ver3/config/parasha-image/tetzaveh.json"
+    "テツァヴェ": "ver3/config/parasha-image/tetzaveh.json",
+    "キ・ティサ": "ver3/config/parasha-image/ki-tisa.json"
   },
   "lookup_rule": "Resolve the exact Japanese parasha name from the current run. Do not guess a slug. If the exact name is absent, ChatGPT creates a new abstract parasha profile from the GLOBAL IMAGE MASTER before image generation, saves it under ver3/config/parasha-image/, and adds the exact Japanese name here. Existing profiles are not automatically overwritten during production runs."
 }
