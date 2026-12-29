@@ -72,13 +72,34 @@
     },
     {
       "id": 3,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 6.0,
       "reserved_usd": 0.0222225,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "af718ca4bb32c2f4fcb039b11d3ae4393828808972dfe206e3f80216b6eb3e00"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_fd1320277ff54e878c4134a39e553e5b",
+      "usage": {
+        "prompt_tokens": 349,
+        "completion_tokens": 60,
+        "total_tokens": 409,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 60,
+          "text_tokens": 289,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 60
+        }
+      },
+      "actual_usd": 0.0032425
     }
   ],
   "cache": {
@@ -146,9 +167,11 @@
       "suggested_cut_seconds": null
     },
     "af718ca4bb32c2f4fcb039b11d3ae4393828808972dfe206e3f80216b6eb3e00": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וַיֹּאמֶר מֹשֶׁה אֶל",
+      "evidence": "clear articulation of vayomer moshe el at the start",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     }
   }
 }
