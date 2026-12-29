@@ -39,7 +39,7 @@
     },
     {
       "id": 2,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.0,
       "reserved_usd": 0.0327825,
       "model": "gpt-audio-1.5",
@@ -47,7 +47,28 @@
         "2c8c9901a518507915a16979e137b004937680839348308127b0fa55392c860a",
         "53ac21792fc7df89087ffb5ea1fe903f22e73f53bde66d7f44a5c3df49393d98",
         "ca7253ab3e6d2436e7da2ef9b907b7f5170d69112ffa3ccc8de48bb99e523fde"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_d5e9c596969440c586fe95fff8787641",
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 167,
+        "total_tokens": 751,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 118,
+          "text_tokens": 466,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 167
+        }
+      },
+      "actual_usd": 0.006611
     }
   ],
   "cache": {
@@ -94,19 +115,25 @@
       "suggested_cut_seconds": null
     },
     "2c8c9901a518507915a16979e137b004937680839348308127b0fa55392c860a": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "אַל תַּעֲלֵנוּ מִזֶּה",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     },
     "53ac21792fc7df89087ffb5ea1fe903f22e73f53bde66d7f44a5c3df49393d98": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וּבַמֶּה יִוָּדַע אֵפוֹא",
+      "evidence": "The beginning words are clearly audible and match the expected phrase.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     },
     "ca7253ab3e6d2436e7da2ef9b907b7f5170d69112ffa3ccc8de48bb99e523fde": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "עַל פְּנֵי הָאֲדָמָה",
+      "evidence": "The ending words are clearly audible and match the expected phrase.",
+      "request_id": 2,
+      "suggested_cut_seconds": null
     }
   }
 }
