@@ -50,8 +50,11 @@ def json3(j,c,routes,audio_by_ref,media_status=None,audio_meta_by_ref=None):
         _,ch,n=raw['ref'].split('.')
         audio=audio_by_ref.get(raw['ref'])
         if audio: assert audio.endswith('_r2.mp3'), 'Only physical per-verse study-speed MP3 is deliverable'
-        assert route['mode']=='GITHUB_PAGES', 'Ver.3 only embeds GitHub Pages URLs'
-        assert route['url'].startswith('https://theologia165.github.io/torah-hebrew-html/ver3-public/')
+        if route['mode']=='MIDRASH_LAB':
+            assert route['url']==f'https://midrashlab.com/torah/{req["sequence"]}#{raw["ref"]}'
+        else:
+            assert route['mode']=='GITHUB_PAGES', 'Unsupported verse route'
+            assert route['url'].startswith('https://theologia165.github.io/torah-hebrew-html/ver3-public/')
         embed={'object':'block','type':'embed','embed':{'url':route['url'],'caption':[]}}
         verse_handoff.append({'ref':raw['ref'],'tokens':[{'token_id':t['id'],'token_index':t['token_index'],'surface':t['surface'],'ja':g['ja']} for t,g in zip(raw['tokens'],v['glosses'])]})
         detail=[]
@@ -194,10 +197,13 @@ def assert_audio_audit(payload, expected_count):
     return actual
 
 def main():
-    run=Path(sys.argv[1]); token=os.environ['NOTION_TOKEN']; parent=os.environ['NOTION_PARENT_PAGE_ID']
+    run=Path(sys.argv[1])
+    direct=sys.argv[2:]==['--midrash']
+    if not direct:
+        token=os.environ['NOTION_TOKEN']; parent=os.environ['NOTION_PARENT_PAGE_ID']
     j=json.loads((run/'json1.json').read_text()); c=json.loads((run/'json2.json').read_text()); validate(j,c)
     req=dict(j['request']);
-    if len(sys.argv)>2:
+    if len(sys.argv)>2 and not direct:
         repair=json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
         req.update(repair)
     seq=req['sequence']; routes=[]; audio_by_ref={}; audio_meta_by_ref={}
@@ -221,13 +227,13 @@ def main():
         print(f'REPAIR_FALSE_PASS: JSON3 audio blocks={actual_audio} media_status={declared_audio} delivery={audited_audio}')
         state.update(status='PARTIAL',operation='REPAIR_FALSE_PASS_AUDIO_AUDIT')
         checkpoint()
-    if state.get('page_id'):
+    if state.get('page_id') and not direct:
         prior_payload=json.loads((run/'json3.json').read_text())
         assert all('url' in b['embed'] and b['embed']['url'].startswith('https://theologia165.github.io/torah-hebrew-html/ver3-public/')
                    for b in prior_payload['children'] if b['type']=='embed'), 'LEGACY_PARTIAL_DELIVERY: reconcile attachments explicitly before resume'
     try:
         # Page ID is persisted before append; a retry resumes this exact run instead of duplicating it.
-        if not state.get('page_id'):
+        if not direct and not state.get('page_id'):
             wanted=f'{seq}｜{req["passage"]["display"].split("｜")[-1]}{req.get("title_suffix", "")}'
             existing=[b for b in children(parent,token) if b['type']=='child_page' and b['child_page']['title']==wanted]
             target=req.get('update_page_id')
@@ -235,7 +241,12 @@ def main():
                 assert len(existing)==1 and existing[0]['id'].replace('-','')==target.replace('-',''), 'UPDATE_TARGET_MISMATCH'
             else:
                 assert not existing, 'SKIP_EXISTING_PAGE: reconcile prior production run; do not duplicate'
-        if req.get('audio_only_repair'):
+        if direct:
+            assert req['mode']=='publish' and req['run_id']==run.name
+            assert not req.get('update_page_id') and not req.get('audio_only_repair')
+            routes=[{'ref':ref, 'mode':'MIDRASH_LAB',
+                     'url':f'https://midrashlab.com/torah/{seq}#{ref}'} for ref in req['refs']]
+        elif req.get('audio_only_repair'):
             routes=json.loads((run/'original-routes.json').read_text())
             assert [route['ref'] for route in routes]==req['refs'], 'Existing HTML routes differ'
         else:
@@ -256,11 +267,15 @@ def main():
         media_status={'audio_status':manifest.get('status','PASS'),'audio_implemented_count':len(audio_by_ref),
           'audio_expected_count':len(req['refs']),'missing_audio_refs':missing_audio_refs,
           'audio_failures':manifest.get('failed_verses',[]),'html_status':'PASS','html_implemented_count':len(routes),
-          'missing_html_refs':[],'pages_status':'PASS',
+          'missing_html_refs':[],'pages_status':'NATIVE_MIDRASH' if direct else 'PASS',
           'ai_generated_audio_refs':[ref for ref,v in audio_meta_by_ref.items() if v.get('audio_origin')=='OPENAI_TTS'],
           'open_bible_audio_refs':[ref for ref,v in audio_meta_by_ref.items() if v.get('audio_origin')=='OPEN_BIBLE']}
         payload=json3(j,c,routes,audio_by_ref,media_status,audio_meta_by_ref)
         assert_audio_audit(payload,len(audio_by_ref))
+        if direct:
+            from midrash_output import export_reading
+            export_reading(run,req,payload,state)
+            return
         if req.get('update_page_id'):
             # Explicit update: preserve the page and all non-media blocks.
             page_id=req['update_page_id']
