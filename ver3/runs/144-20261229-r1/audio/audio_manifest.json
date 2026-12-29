@@ -1,0 +1,438 @@
+{
+  "schema_version": "audio-1.3",
+  "status": "PASS",
+  "sequence": "144",
+  "passage": {
+    "parasha": "KiTisa",
+    "parasha_jp": "キ・ティサ",
+    "aliyah": 4,
+    "book": "Exodus",
+    "chapter": 33,
+    "end_chapter": 33,
+    "start_verse": 17,
+    "end_verse": 23,
+    "display": "キ・ティサ｜第4アリヤー｜出エジプト記33:17–23"
+  },
+  "expected_refs": [
+    "33:17",
+    "33:18",
+    "33:19",
+    "33:20",
+    "33:21",
+    "33:22",
+    "33:23"
+  ],
+  "source": {
+    "parsha": "Ki Tisa",
+    "aliyah": "4",
+    "base": "Ki Tisa-4",
+    "audio_base": "KiTisa-4",
+    "labels_base": "Ki Tisa-4",
+    "audio_url": "https://raw.githubusercontent.com/rneiss/PocketTorah/8a23287221dd535966ee9914de9a03e71769a469/data/audio/KiTisa-4.mp3",
+    "labels_url": "https://raw.githubusercontent.com/rneiss/PocketTorah/8a23287221dd535966ee9914de9a03e71769a469/data/torah/labels/Ki%20Tisa-4.txt",
+    "audio_sha256": "2db4fa43a4231a281daa63811324c61dd33d64ad0eea3a27fe3436ebf4a1a7de",
+    "labels_sha256": "aa727a2801a3badf2e34e623ae650278485efbeddec72551df6b2ae9bfd3cd4b",
+    "pockettorah_commit": "8a23287221dd535966ee9914de9a03e71769a469",
+    "source_file": "KiTisa-4_source.mp3",
+    "source_duration": 92.4995,
+    "label_count": 80,
+    "word_count": 80,
+    "out_of_audio_label_count": 0
+  },
+  "qa": {
+    "MAPPING_CONFIRMED": true,
+    "SIGNAL_CHECKED": true,
+    "MODEL_AUDIO_CHECKED": false,
+    "AUDIO_DELIVERY_COMPLETE": true,
+    "AUDIO_VERIFICATION_COMPLETE": false,
+    "target_wps": 0.79306,
+    "max_atempo": 1.0,
+    "speed_policy": "SLOWDOWN_ONLY_NO_ACCELERATION",
+    "boundary_rule": "PocketTorah next-word onset is refined to the end of a detected inter-verse silence when the onset is inside the interval or within the alignment window immediately before silence; otherwise the onset remains the boundary. Audio speed is slowdown-only with max_atempo=1.0."
+  },
+  "verses": [
+    {
+      "chapter": 33,
+      "verse": 17,
+      "ref": "33:17",
+      "word_count": 17,
+      "boundary_start": 0.0,
+      "boundary_end": 19.0134,
+      "boundary_start_meta": {
+        "candidate": 0.0,
+        "refined": 0.0,
+        "method": "first_word_onset"
+      },
+      "boundary_end_meta": {
+        "candidate": 18.53477,
+        "refined": 19.0134,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 18.827,
+          "nearest_silence_end": 19.0134,
+          "distance_to_silence_end": -0.478629999999999
+        }
+      },
+      "r1": "144_17_r1.mp3",
+      "r1_duration": 19.043265,
+      "source_wps": 0.8927040609895414,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 0.8883795141705884,
+      "atempo": 0.8883795141705884,
+      "speed_cap_applied": false,
+      "r2": "144_17_r2.mp3",
+      "r2_duration": 21.420408,
+      "r2_theoretical_duration": 21.43595692633596,
+      "r2_duration_error": 0.015548926335963387,
+      "r2_wps": 0.7936356767807597,
+      "encoder_atempo": 0.8883795141705884,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 0.8883795141705884,
+          "duration": 21.420408
+        }
+      ],
+      "mean_volume_db": -15.0,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    },
+    {
+      "chapter": 33,
+      "verse": 18,
+      "ref": "33:18",
+      "word_count": 5,
+      "boundary_start": 19.0134,
+      "boundary_end": 23.8465,
+      "boundary_start_meta": {
+        "candidate": 18.53477,
+        "refined": 19.0134,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 18.827,
+          "nearest_silence_end": 19.0134,
+          "distance_to_silence_end": -0.478629999999999
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 23.559113,
+        "refined": 23.8465,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 23.6082,
+          "nearest_silence_end": 23.8465,
+          "distance_to_silence_end": -0.28738699999999895
+        }
+      },
+      "r1": "144_18_r1.mp3",
+      "r1_duration": 4.884898,
+      "source_wps": 1.023562825672102,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 0.7748034415759999,
+      "atempo": 0.7748034415759999,
+      "speed_cap_applied": false,
+      "r2": "144_18_r2.mp3",
+      "r2_duration": 6.243265,
+      "r2_theoretical_duration": 6.304693213628226,
+      "r2_duration_error": 0.06142821362822559,
+      "r2_wps": 0.800863009979554,
+      "encoder_atempo": 0.7748034415759999,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 0.7748034415759999,
+          "duration": 6.243265
+        }
+      ],
+      "mean_volume_db": -14.8,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    },
+    {
+      "chapter": 33,
+      "verse": 19,
+      "ref": "33:19",
+      "word_count": 19,
+      "boundary_start": 23.8465,
+      "boundary_end": 46.0452,
+      "boundary_start_meta": {
+        "candidate": 23.559113,
+        "refined": 23.8465,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 23.6082,
+          "nearest_silence_end": 23.8465,
+          "distance_to_silence_end": -0.28738699999999895
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 45.68454,
+        "refined": 46.0452,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 45.9364,
+          "nearest_silence_end": 46.0452,
+          "distance_to_silence_end": -0.36066000000000287
+        }
+      },
+      "r1": "144_19_r1.mp3",
+      "r1_duration": 22.230204,
+      "source_wps": 0.8546930113641782,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 0.92788871496,
+      "atempo": 0.92788871496,
+      "speed_cap_applied": false,
+      "r2": "144_19_r2.mp3",
+      "r2_duration": 23.954286,
+      "r2_theoretical_duration": 23.957834211787254,
+      "r2_duration_error": 0.003548211787254729,
+      "r2_wps": 0.7931774714554214,
+      "encoder_atempo": 0.92788871496,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 0.92788871496,
+          "duration": 23.954286
+        }
+      ],
+      "mean_volume_db": -15.5,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    },
+    {
+      "chapter": 33,
+      "verse": 20,
+      "ref": "33:20",
+      "word_count": 11,
+      "boundary_start": 46.0452,
+      "boundary_end": 58.402,
+      "boundary_start_meta": {
+        "candidate": 45.68454,
+        "refined": 46.0452,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 45.9364,
+          "nearest_silence_end": 46.0452,
+          "distance_to_silence_end": -0.36066000000000287
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 58.063767,
+        "refined": 58.402,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 58.2141,
+          "nearest_silence_end": 58.402,
+          "distance_to_silence_end": -0.33823300000000245
+        }
+      },
+      "r1": "144_20_r1.mp3",
+      "r1_duration": 12.408163,
+      "source_wps": 0.8865131768497884,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 0.8945834317072726,
+      "atempo": 0.8945834317072726,
+      "speed_cap_applied": false,
+      "r2": "144_20_r2.mp3",
+      "r2_duration": 13.844898,
+      "r2_theoretical_duration": 13.870325069982096,
+      "r2_duration_error": 0.02542706998209532,
+      "r2_wps": 0.7945165070916376,
+      "encoder_atempo": 0.8945834317072726,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 0.8945834317072726,
+          "duration": 13.844898
+        }
+      ],
+      "mean_volume_db": -15.7,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    },
+    {
+      "chapter": 33,
+      "verse": 21,
+      "ref": "33:21",
+      "word_count": 8,
+      "boundary_start": 58.402,
+      "boundary_end": 67.8252,
+      "boundary_start_meta": {
+        "candidate": 58.063767,
+        "refined": 58.402,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 58.2141,
+          "nearest_silence_end": 58.402,
+          "distance_to_silence_end": -0.33823300000000245
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 67.437488,
+        "refined": 67.8252,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 67.6459,
+          "nearest_silence_end": 67.8252,
+          "distance_to_silence_end": -0.3877119999999934
+        }
+      },
+      "r1": "144_21_r1.mp3",
+      "r1_duration": 9.456327,
+      "source_wps": 0.8459944331451313,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 0.9374293363274999,
+      "atempo": 0.9374293363274999,
+      "speed_cap_applied": false,
+      "r2": "144_21_r2.mp3",
+      "r2_duration": 10.083265,
+      "r2_theoretical_duration": 10.08750914180516,
+      "r2_duration_error": 0.004244141805159529,
+      "r2_wps": 0.7933938064704239,
+      "encoder_atempo": 0.9374293363274999,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 0.9374293363274999,
+          "duration": 10.083265
+        }
+      ],
+      "mean_volume_db": -15.5,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    },
+    {
+      "chapter": 33,
+      "verse": 22,
+      "ref": "33:22",
+      "word_count": 11,
+      "boundary_start": 67.8252,
+      "boundary_end": 82.4373,
+      "boundary_start_meta": {
+        "candidate": 67.437488,
+        "refined": 67.8252,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 67.6459,
+          "nearest_silence_end": 67.8252,
+          "distance_to_silence_end": -0.3877119999999934
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 82.038908,
+        "refined": 82.4373,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 82.2562,
+          "nearest_silence_end": 82.4373,
+          "distance_to_silence_end": -0.398391999999987
+        }
+      },
+      "r1": "144_22_r1.mp3",
+      "r1_duration": 14.654694,
+      "source_wps": 0.7506127388262083,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 1.0565501476036363,
+      "atempo": 1.0,
+      "speed_cap_applied": true,
+      "r2": "144_22_r2.mp3",
+      "r2_duration": 14.654694,
+      "r2_theoretical_duration": 14.654694,
+      "r2_duration_error": 0.0,
+      "r2_wps": 0.7506127388262083,
+      "encoder_atempo": 1.0,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 1.0,
+          "duration": 14.654694
+        }
+      ],
+      "mean_volume_db": -15.2,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    },
+    {
+      "chapter": 33,
+      "verse": 23,
+      "ref": "33:23",
+      "word_count": 9,
+      "boundary_start": 82.4373,
+      "boundary_end": 92.4995,
+      "boundary_start_meta": {
+        "candidate": 82.038908,
+        "refined": 82.4373,
+        "method": "next_word_onset_refined_to_silence_end",
+        "signal": {
+          "nearest_silence_start": 82.2562,
+          "nearest_silence_end": 82.4373,
+          "distance_to_silence_end": -0.398391999999987
+        }
+      },
+      "boundary_end_meta": {
+        "candidate": 92.4995,
+        "refined": 92.4995,
+        "method": "source_end"
+      },
+      "r1": "144_23_r1.mp3",
+      "r1_duration": 10.109388,
+      "source_wps": 0.890261606340562,
+      "target_wps": 0.79306,
+      "max_atempo": 1.0,
+      "requested_atempo": 0.8908168052533332,
+      "atempo": 0.8908168052533332,
+      "speed_cap_applied": false,
+      "r2": "144_23_r2.mp3",
+      "r2_duration": 11.31102,
+      "r2_theoretical_duration": 11.348447784530805,
+      "r2_duration_error": 0.03742778453080575,
+      "r2_wps": 0.7956842088511912,
+      "encoder_atempo": 0.8908168052533332,
+      "encoder_attempts": [
+        {
+          "encoder_atempo": 0.8908168052533332,
+          "duration": 11.31102
+        }
+      ],
+      "mean_volume_db": -15.2,
+      "MAPPING_STATUS": "PASS",
+      "SIGNAL_STATUS": "PASS",
+      "MODEL_AUDIO_STATUS": "NOT_RUN",
+      "HIGHEST_VERIFIED_STAGE": "SIGNAL_CHECKED",
+      "DELIVERY_STATUS": "READY",
+      "LIMITATION_REASON": "",
+      "audio_origin": "POCKETTORAH"
+    }
+  ],
+  "failed_verses": []
+}
