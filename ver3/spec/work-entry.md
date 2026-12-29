@@ -1,5 +1,12 @@
 # Work entry｜朝一トーラーVer.3
 
+## 2026-12-29決裁　Midrash Lab向け公開（旧Notion前提より優先）
+2026-12-31 22時（JST）の制作から新規出力先はMidrash Labのみ。年内もNotion失敗時は同じRUNのままMidrash Lab向けに再検証し、Notionの再作成や更新を必須としない。過去ページは保存する。本文・語ID・三層研究・音声・画像の品質条件と本人への既存通知、学習履歴・会員権限は維持する。
+新規の通常requestは切替後に output="midrashlab" とする。年内でもNotion障害なら同経路を選択できる。既存requestやJSON1は書き換えず、runnerの日時判定と移行用フォールバックを使う。Midrash Lab本番の同番号とrun_idを確認し、既公開なら重複登録・再送をしない。
+delivery.destination=midrashlab の場合、page_id は torah-NNN、page_url は https://midrashlab.com/torah/NNN 。deliveryのPASSは取り込み用データの検証完了。本人宛ては制作完了・サイト反映確認中と書き、Notionのリンクや未確認の公開完了を記さない。件名にはjson3.title、リンクにはMidrash Labの上記URLを使う。completionとlast_completedはdeliveryの識別子をそのまま使用。配信証明・音声残件・同時更新の条件は従来どおり。切替後、production.jsonの旧Notion出力設定は過去情報として扱う。
+production.jsonの更新によりsync-torah.ymlが起動する。必ずそのpushの同期結果（本文・音声の取り込みと表紙の再読）および本番のtorah_documentsとcontentsのrun_id・公開・節数・音声数を突合する。制作のPASSと実際の公開を区別する。不一致は既存のver3/midrash/request.jsonで対象sequencesのみ同期を再開し、作り直さず、未解決時は担当と先生に報告。翌朝メールは別判定。
+
+
 これは定期実行時にWorkが最初に読む短い入口である。詳細仕様を最初から一括で読まず、当該RUNの`handoff.json`が指定するstage specとrequired inputsだけを読む。
 
 ## 不変の責任分界
