@@ -171,6 +171,7 @@ def main():
         from audio.manifest import write_json_atomic
         manifest_path = audio/'audio_manifest.json'
         manifest = json.loads(manifest_path.read_text())
+        exhausted = []
         for v in manifest['verses']:
             try:
                 if retry_cached_speed(audio, v):
@@ -178,10 +179,16 @@ def main():
                     print('Retimed', v['ref'], v['r2_duration'], 'target',
                           v['r2_theoretical_duration'])
             except AudioDurationError as error:
-                # Keep the prior evidence; independent inspection must reject it.
+                if r['mode'] != 'publish':
+                    raise
+                exhausted.append({'ref': v['ref'], 'findings': ['CACHED_DURATION_RETRY_EXHAUSTED']})
                 print(f'Unresolved cached duration for {v["ref"]}: {error}', file=sys.stderr)
         from audio_quality import inspect_audio
         from audio.quality import quarantine
+        if exhausted:
+            # Preserve the evidence and reverify every retained verse below.
+            quarantine(run, {'blocking_refs': [row['ref'] for row in exhausted],
+                             'verses': exhausted})
         quality = inspect_audio(run)
         if quality['machine_status'] != 'PASS':
             raise RuntimeError('Audio machine inspection failed; see audio-quality.json')
