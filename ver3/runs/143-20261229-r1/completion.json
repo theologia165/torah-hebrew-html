@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0-work-completion",
+  "run_id": "143-20261229-r1",
+  "sequence": "143",
+  "page_id": "4458aa46-08ae-819e-b0c4-df16f936068a",
+  "page_url": "https://app.notion.com/p/143-33-12-16-4458aa4608ae819eb0c4df16f936068a",
+  "completed_at": "2026-12-29T04:16:26Z",
+  "delivery_status": "PASS",
+  "gmail": {
+    "message_id": "1a2c0037170b9964",
+    "subject": "143｜出エジプト記33:12–16",
+    "sent_verified": true
+  },
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "33:12/head",
+        "status": "FAIL",
+        "reason": "The clip starts with 'אָמֵן' before 'וַיֹּאמֶר', missing 'מֹשֶׁה אֶל' at the beginning."
+      },
+      {
+        "edge": "33:13/tail",
+        "status": "FAIL",
+        "reason": "The clip includes 'כִּי' which is not part of the expected ending phrase."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "0d183b1e53e6ddc4433f77a1a8168b50b921e7105a2794fa69ce5c025061006c",
+    "disclosed_in_email": true
+  }
+}
