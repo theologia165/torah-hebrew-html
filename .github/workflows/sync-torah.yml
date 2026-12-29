@@ -24,11 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install requests pillow
-      - name: Import completed text and audio, then copy Notion covers
+      - run: python -m pip install requests pillow boto3
+      - name: Import completed reading and verify the original R2 cover
         env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: asaichi-torah-images
         run: |
           if git diff --quiet HEAD^ HEAD -- ver3/midrash/request.json; then
             python ver3/midrash/sync.py
