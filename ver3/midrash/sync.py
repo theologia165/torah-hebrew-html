@@ -3,7 +3,7 @@ import hashlib, io, json, os, re, sys, time
 from pathlib import Path
 from urllib.parse import urlsplit
 import requests
-from PIL import Image, ImageOps
+from PIL import Image
 
 API = "https://midrash-membership.onrender.com/api/"
 BASE = Path(__file__).parent
@@ -27,59 +27,34 @@ def lab(path, data, headers):
     check(r.status_code==200, "Lab HTTP "+str(r.status_code))
     return r.json()
 
-def notion(path, params=None):
-    time.sleep(.37)
-    for _ in range(4):
-        r = requests.get("https://api.notion.com/v1/"+path,params=params,
-            headers={"Notion-Version":"2026-03-11","Authorization":"Bearer "+os.environ["NOTION_TOKEN"]},timeout=25)
-        if r.status_code!=429:
-            check(r.ok,"Notion HTTP "+str(r.status_code))
-            return r.json()
-        time.sleep(int(r.headers.get("Retry-After","5")))
-    raise ValueError("rate limit")
-
-def index():
-    pages = {}
-    params = {"page_size":100}
-    while True:
-        result = notion("blocks/"+os.environ["NOTION_PARENT_PAGE_ID"]+"/children",params)
-        for block in result["results"]:
-            m = re.match(r"^(\d{3})｜",block.get("child_page",{}).get("title","").strip())
-            if m:
-                check(m[1] not in pages,"duplicate "+m[1])
-                pages[m[1]] = block["id"]
-        if not result["has_more"]:
-            return pages
-        params["start_cursor"] = result["next_cursor"]
-
-def jpeg(data):
+def read_cover(seq, run):
+    import boto3, subprocess
+    from botocore.config import Config
+    check(bool(re.fullmatch(r"[0-9]{3}-[a-z0-9][a-z0-9-]{0,79}",run)) and run[:3]==seq, "run mismatch")
+    # The sparse checkout excludes media. Read only the committed QA receipt.
+    receipt = json.loads(subprocess.check_output(
+        ["git","show",f"HEAD:ver3/runs/{run}/cover-ready.json"]))
+    key = f"covers/{run}/cover.jpg"
+    check(receipt.get("status")=="PASS" and receipt.get("object_key")==key
+          and receipt.get("run_id")==run, "unverified cover")
+    endpoint = urlsplit(os.environ["R2_ENDPOINT"])
+    check(endpoint.scheme=="https" and (endpoint.hostname or "").endswith(".r2.cloudflarestorage.com"), "invalid R2 endpoint")
+    client=boto3.client("s3", endpoint_url="https://"+endpoint.netloc,
+          aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
+          aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
+          region_name="auto", config=Config(signature_version="s3v4",retries={"max_attempts":1}))
+    data=client.get_object(Bucket=os.environ["R2_BUCKET"],Key=key)["Body"].read(10485761)
+    check(len(data)<=10485760 and hashlib.sha256(data).hexdigest()==receipt["sha256"], "cover integrity")
     with Image.open(io.BytesIO(data)) as im:
-        check(im.width*im.height <= 30000000,"dimensions")
-        im.load()
-        if im.format=="JPEG" and data.endswith(b"\xff\xd9"):
-            return data
-        out = io.BytesIO()
-        ImageOps.exif_transpose(im).convert("RGB").save(out,"JPEG",quality=95)
-        return out.getvalue()
+        check(im.size==(1200,630) and im.format=="JPEG","cover dimensions")
+        im.verify()
+    return data
 
-def copy(seq, page):
-    doc = notion("pages/"+page)
-    title = "".join(t["plain_text"] for p in doc["properties"].values() if p["type"]=="title" for t in p["title"])
-    check(title.strip().startswith(seq+"｜"),"title mismatch")
-    cover = doc.get("cover")
-    if not cover:
-        print(seq,"NO COVER")
-        return False
-    url = cover[cover["type"]]["url"]
-    check(urlsplit(url).scheme=="https","invalid link")
-    with requests.get(url,stream=True,timeout=35) as r:
-        check(r.ok,"image HTTP "+str(r.status_code))
-        data = r.raw.read(10485761,decode_content=True)
-    check(len(data)<=10485760,"image too large")
-    data = jpeg(data)
-    result = lab("torah/"+seq+"/cover",data,{"Content-Type":"image/jpeg","X-Notion-Page":page.replace("-","")})
+def copy(seq, run):
+    data = read_cover(seq,run)
+    result = lab("torah/"+seq+"/cover",data,{"Content-Type":"image/jpeg","X-Torah-Run":run})
     check(result["sequence"]==seq and result["sha256"]==hashlib.sha256(data).hexdigest(),"readback mismatch")
-    print(seq,"verified",flush=True)
+    print(seq,"R2 cover verified",flush=True)
     return True
 
 def main():
@@ -94,18 +69,25 @@ def main():
             break
     else:
         raise ValueError("production marker not visible yet")
-    pages = {seq:last["page_id"]}
+    runs = {seq:last["run_id"]}
     targets = [seq]
     if "--request" in sys.argv:
         targets = json.loads((BASE/"request.json").read_text())["sequences"]
         check(all(re.fullmatch("[0-9]{3}",s) and "001"<=s<=seq for s in targets),"range")
-        pages = index()
+        # Old requests may name several readings. Never guess among duplicate RUNs.
+        import subprocess
+        paths = subprocess.check_output(["git","ls-tree","-d","--name-only","HEAD:ver3/runs"],text=True).splitlines()
+        for s in targets:
+            if s!=seq:
+                candidates=[p for p in paths if p.startswith(s+"-")]
+                check(len(candidates)==1,"ambiguous historical run: "+s)
+                runs[s]=candidates[0]
         targets = list(dict.fromkeys([seq]+targets))
     failed, missing = [], []
     for s in targets:
         for attempt in range(3):
             try:
-                if not copy(s,pages[s]):
+                if not copy(s,runs[s]):
                     missing.append(s)
                 break
             except Exception as exc:
