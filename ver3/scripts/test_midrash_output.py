@@ -20,7 +20,7 @@ def test():
         (run/'cover-ready.json').write_text(json.dumps(receipt))
         media=dict(missing_audio_refs=[],audio_implemented_count=1,audio_failures=[],
                    ai_generated_audio_refs=[],open_bible_audio_refs=[])
-        payload=dict(run_id=rid,verses=[{'ref':'Exod.31.18'}],media_status=media)
+        payload=dict(run_id=rid,json1_sha256='1'*64,json2_sha256='2'*64,verses=[{'ref':'Exod.31.18'}],media_status=media)
         with patch('r2_cover.fetch',return_value=image):
             export_reading(run,req,payload,{})
             export_reading(run,req,payload,{})
