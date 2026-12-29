@@ -75,13 +75,34 @@
     },
     {
       "id": 3,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 3.999999999999999,
       "reserved_usd": 0.0189425,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "e027c2d13e1f4e956812f3db39cd0d4c82e96d1dc5c43384b7150996ff4df890"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_5a922061137b43e29a43a90a5cfb405f",
+      "usage": {
+        "prompt_tokens": 321,
+        "completion_tokens": 64,
+        "total_tokens": 385,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 39,
+          "text_tokens": 282,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 64
+        }
+      },
+      "actual_usd": 0.002593
     }
   ],
   "cache": {
@@ -170,9 +191,11 @@
       "suggested_cut_seconds": null
     },
     "e027c2d13e1f4e956812f3db39cd0d4c82e96d1dc5c43384b7150996ff4df890": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לֹא יֵרָאֽוּ",
+      "evidence": "The ending phrase לֹא יֵרָאֽוּ is clearly audible at the tail.",
+      "request_id": 3,
+      "suggested_cut_seconds": null
     }
   }
 }
