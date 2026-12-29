@@ -89,7 +89,9 @@ jobs:
           python ver3/scripts/test_handoff_contract.py
           python ver3/scripts/test_citation_readback.py
           node --check ver3/templates/search.js
-      - name: Neon JSON1 → JSON1.1 → ChatGPT JSON2 → Notion JSON3
+      - name: Neon JSON1 → JSON1.1 → ChatGPT JSON2 → Midrash Lab JSON3
+        # A release-only push runs the full offline tests without replaying the current reading.
+        if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[torah-release-only]')
         env:
           AUDIO_QUALITY_RUN_ID: ${{ inputs.audio_quality_run_id }}
           PUSH_BEFORE: ${{ github.event.before }}
