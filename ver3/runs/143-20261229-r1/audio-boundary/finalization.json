@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "143-20261229-r1",
+  "input_sha256": "7bd0dffdc0e25e05278801b45ae6f1ea36992f87162ff121cde54e83a53c0588",
+  "manifest_sha256": "c0cab7a95f6cf8bac12adb7f9dc44cdc0b6bf0bd82b48364351ec86871ad384a",
+  "audio_sha256": {
+    "33:12": "f9df3daa1fffbdde6178ec521b8c4a144523d6e9994eab9781ea339c2de285ec",
+    "33:13": "1b4f8360b8f70f725f32a887b3f1901c96c75991ca37ac40241eb93278fee6dd",
+    "33:14": "15fc1b3d6b9757ec48cdc3c155ba186e326d5e6e28ad9b82a10f04af60769542",
+    "33:15": "08db8912dda67f603936d6cef44bfc0c0e054d23a97bc39973a06eba20c58d59",
+    "33:16": "32782924b11625780b7b404f9dbe0e73abcbf5b5229e02ce6fe7a81be2627522"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "33:12/head",
+      "status": "FAIL",
+      "reason": "The clip starts with 'אָמֵן' before 'וַיֹּאמֶר', missing 'מֹשֶׁה אֶל' at the beginning."
+    },
+    {
+      "edge": "33:13/tail",
+      "status": "FAIL",
+      "reason": "The clip includes 'כִּי' which is not part of the expected ending phrase."
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "ChatGPT Work",
+  "reviewed_at": "2026-12-29T04:07:40Z",
+  "evidence": "全5節9観察を照合。33:12冒頭は初回אָמֵן混入疑いと原音0–6秒でのוַיֹּאמֶר מֹשֶׁה אֶל明瞭との報告が相反し、切断根拠なし。33:13末尾のכִּיは同節31290であり期待末尾3語も一致。残り7観察は一致。変更・修復なしで現行音声を配信し両判定をメール報告。",
+  "decision_sha256": "fda77e87e67b78b2287e8abebc5a34b0d0fdd6967d394992f2d5fd3dd0fb1151",
+  "usage_sha256": "594760b6747697550fc63e440a0b5395474e8ec26fe39b6ffd84ef3849c3f67b",
+  "report_sha256": "4ca6a8238c4661ca63e912e3c76a758fb17157cd27ad4ed5ee1a4b733f5d52a4",
+  "email_disclosure_required": true
+}
