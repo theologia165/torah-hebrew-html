@@ -223,8 +223,18 @@ def main():
             if not cover_ready.exists():
                 waiting_for_cover(run,'CURRENT')
                 print('WAITING_FOR_R2_COVER_READY: R2 upload completed but Work has not committed readiness'); return
-            cmd(sys.executable,'ver3/scripts/deliver.py',str(run))
-            last_successful_stage='NOTION_DELIVERY_AUDITED'
+            from midrash_output import direct_output
+            if direct_output(r):
+                cmd(sys.executable,'ver3/scripts/deliver.py',str(run),'--midrash')
+            else:
+                # During transition try the legacy output once, without making it a prerequisite.
+                try:
+                    subprocess.run([sys.executable,'ver3/scripts/deliver.py',str(run)],
+                                   check=True,timeout=480)
+                except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                    print('Legacy output incomplete; revalidate the same RUN for Midrash Lab')
+                    cmd(sys.executable,'ver3/scripts/deliver.py',str(run),'--midrash')
+            last_successful_stage='DELIVERY_PACKAGE_AUDITED'
             delivery=json.loads(state_path.read_text(encoding='utf-8'))
             ready_for_email(run,delivery)
     except Exception as error:
