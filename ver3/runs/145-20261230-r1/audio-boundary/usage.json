@@ -110,13 +110,34 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 6.0,
       "reserved_usd": 0.02222,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "9ca9a5c8c7e8eda835164b6266bab1c5637f90ae56cf23cab70e55123820da5e"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_a4e0c6951cec4ac2816e3610b644a9fa",
+      "usage": {
+        "prompt_tokens": 348,
+        "completion_tokens": 75,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 60,
+          "text_tokens": 288,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 75
+        }
+      },
+      "actual_usd": 0.00339
     }
   ],
   "cache": {
@@ -240,9 +261,11 @@
       "suggested_cut_seconds": null
     },
     "9ca9a5c8c7e8eda835164b6266bab1c5637f90ae56cf23cab70e55123820da5e": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וַיֹּאמֶר יְהוָה אֶל",
+      "evidence": "The clip begins clearly with וַיֹּאמֶר יְהוָה אֶל matching the expected edge words.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     }
   }
 }
