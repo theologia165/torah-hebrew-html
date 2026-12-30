@@ -12,29 +12,35 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "run_id": "144-20261229-r1",
-    "sequence": "144",
-    "page_id": "4458aa46-08ae-816d-bfc3-f0aeb659814e",
-    "page_url": "https://app.notion.com/p/144-33-17-23-4458aa4608ae816dbfc3f0aeb659814e",
-    "completed_at": "2026-12-29T13:24:59.940Z",
+    "run_id": "145-20261230-r1",
+    "sequence": "145",
+    "page_id": "4468aa46-08ae-8175-be93-d639261e87c3",
+    "page_url": "https://app.notion.com/p/145-34-1-9-4468aa4608ae8175be93d639261e87c3",
+    "completed_at": "2026-12-30T13:25:27.567Z",
     "status": "PASS",
-    "verse_count": 7,
+    "verse_count": 9,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a2c1f95fd9d309f",
-    "gmail_subject": "144｜出エジプト記33:17–23",
+    "gmail_message_id": "1a2c72023e67eef7",
+    "gmail_subject": "145｜出エジプト記34:1–9",
     "gmail_sent_verified": true,
     "audio_boundary": {
-      "status": "BOUNDARY_PASS",
+      "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
       "full_content_verified": false,
       "candidate_adopted": false,
       "repair_attempted": false,
-      "unresolved": [],
+      "unresolved": [
+        {
+          "edge": "34:1/head",
+          "status": "FAIL",
+          "reason": "The expected 'יְהוָה אֶל' was not heard, 'אֲדֹנָי' was used instead"
+        }
+      ],
       "workflow_notes": [],
-      "email_disclosure_required": false,
-      "finalization_sha256": "20175fe3c5af79c86bf7402310ca9fe85e9130f27c0c58af79b717638fc60d66",
+      "email_disclosure_required": true,
+      "finalization_sha256": "d562dbf943b6b304cac3719ceb9c286173acdac1306bdec867399d87d52c0e4e",
       "disclosed_in_email": true
     },
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
@@ -45,15 +51,15 @@
   "next_passage": {
     "parasha": "KiTisa",
     "parasha_jp": "キ・ティサ",
-    "aliyah": 5,
+    "aliyah": 6,
     "book": "Exodus",
     "chapter": 34,
     "end_chapter": 34,
-    "start_verse": 1,
-    "end_verse": 9,
-    "display": "キ・ティサ｜第5アリヤー｜出エジプト記34:1–9"
+    "start_verse": 10,
+    "end_verse": 26,
+    "display": "キ・ティサ｜第6アリヤー｜出エジプト記34:10–26"
   },
-  "next_sequence": "145",
+  "next_sequence": "146",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
