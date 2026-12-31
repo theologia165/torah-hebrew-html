@@ -147,7 +147,7 @@
     },
     {
       "id": 5,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05377,
       "model": "gpt-audio-1.5",
@@ -158,6 +158,39 @@
         "2052945f7a48276e37694226eab317c07a74c4a270406af0475342001e340e79",
         "100109225f48a377f18162ac5b270a94ab8f80cab77d7623118178f1d76956ad",
         "43a18da2744adba7e94ea629e1815d9212268bc5adf067529e7a6b6d19baf4cd"
+      ],
+      "http_status": 200,
+      "api_request_id": "req_7ac50b625a114576874079d2964d47a4",
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 339,
+        "total_tokens": 1374,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 798,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 339
+        }
+      },
+      "actual_usd": 0.012969
+    },
+    {
+      "id": 6,
+      "status": "RESERVED",
+      "audio_seconds": 12.0,
+      "reserved_usd": 0.0328125,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "4bc7b05dd174d7955387764be15b52496b39d43468407b886f964566724c90a6",
+        "e0f694879efe46e68c3c2fdbc777e88e143e516e16fa5743fa54353e50d774fc",
+        "f2ab3834a89eccd19cee735a1fd8dbb0a92e44fab5edffb4b1908c71c9574a86"
       ]
     }
   ],
@@ -331,31 +364,58 @@
       "suggested_cut_seconds": null
     },
     "e90d9bfad37c855bba39fc7c0586e99fc04b3593c5d9f53de58583a71b369736": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "הָאָסִיף תְּקוּפַת הַשָּׁנָה",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "cef33daa2726ed1c433e10b23081921f3a38f7b730a158fd980392417a0d7242": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "שָׁלֹשׁ פְּעָמִים בַּשָּׁנָה",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "90bc98df04a1eb7885852f61974a98fe2c207a4c56774bdded45dd5c286a9581": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "יְהוָה אֱלֹהֵי יִשְׂרָאֵל",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "2052945f7a48276e37694226eab317c07a74c4a270406af0475342001e340e79": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "כִּי אוֹרִישׁ גּוֹיִם",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
     },
     "100109225f48a377f18162ac5b270a94ab8f80cab77d7623118178f1d76956ad": {
+      "status": "PASS",
+      "heard": "שָׁלֹשׁ פְּעָמִים בַּשָּׁנָה",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
+    },
+    "43a18da2744adba7e94ea629e1815d9212268bc5adf067529e7a6b6d19baf4cd": {
+      "status": "PASS",
+      "heard": "לֹא תִשְׁחַט עַל",
+      "evidence": "The beginning words match the expected phrase clearly.",
+      "request_id": 5,
+      "suggested_cut_seconds": null
+    },
+    "4bc7b05dd174d7955387764be15b52496b39d43468407b886f964566724c90a6": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     },
-    "43a18da2744adba7e94ea629e1815d9212268bc5adf067529e7a6b6d19baf4cd": {
+    "e0f694879efe46e68c3c2fdbc777e88e143e516e16fa5743fa54353e50d774fc": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "f2ab3834a89eccd19cee735a1fd8dbb0a92e44fab5edffb4b1908c71c9574a86": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
