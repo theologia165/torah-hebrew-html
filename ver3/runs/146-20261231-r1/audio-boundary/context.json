@@ -1,0 +1,48 @@
+{
+  "run_id": "146-20261231-r1",
+  "input_sha256": "8bcb852ff52d1c03fb009d3b7970bbb6989ae7ff334e7af78c64bb63ef84dc81",
+  "manifest_sha256": "4db8d7a9811c7ac1c069031e9777be946ab8464a08359db5f3db1ed6d0d40c30",
+  "audio_sha256": {
+    "34:10": "c8a064d7551350456cb05dc12996a97573873dd799d35a857e72d4f81dff15a6",
+    "34:11": "cf50ba211f4b63c760cb4f8d3e9380e27116820ebe25e2bd3126d2d4cae7c8eb",
+    "34:12": "f1408ea7b8a484618aa139aa3ddf9f6215d91b541330fa2c2398a3ba381a2060",
+    "34:13": "3337c96aed02881f7d323c4d13e1a604d5d7e549b9a75f5666896d9dac425bd5",
+    "34:14": "5fd2f3348853d6df17e65f083a4ed068f6b1dd54a44ede7e02eeae1d5f7be843",
+    "34:15": "1e7803721eb9d93661d485676b8da09bb72505b357b350f6b8bcedb8107b2518",
+    "34:16": "b2e2755ce2c021eec8d66298069744d474863815f02acbc80fb691e255df5614",
+    "34:17": "16d1b1e44bac0d73604b61797be5d608754e29d1fc980b7b7506ac47f981733d",
+    "34:18": "1992ea38755d08308a5fada3eb1db37232182ef4b9bbf38c1209de645829c4d3",
+    "34:19": "eaef87f1a6cf8474e74ac97d11f954e63aab575491b2b0f0af01de89c91c1820",
+    "34:20": "e34d4f0171553a3191fcc16e947393aa5ab4e6928930c68c08b2160ab8ff92e9",
+    "34:21": "7fef496f01e6e963b2dcfb7a052ece3398d9aa3f8231c230ca5dae1d076fb919",
+    "34:22": "8972e6b7dd27c6f5642007508eb682ff6fc5271771e70b4fa89f4372062f8f18",
+    "34:23": "faa5196f152cf2821dd40dc16a2449a3c7fe14f4363607a8952538b78720fc5b",
+    "34:24": "23241fb7c3e40c7ccf61944f4521d369cccdfb62257c630349fc6fd7ff044156",
+    "34:25": "317f6189ae54ca7ff897f5fa8dffb6cbd47f53fdfd16e6aa494de7add4c7683a",
+    "34:26": "19de3b7d420acf30f9cb2f7b7a43764a92ccc8671c4ed8a490bab5b1fa92423d"
+  },
+  "observations": [
+    {
+      "id": "34:12/head/context",
+      "ref": "34:12",
+      "side": "context",
+      "audio_sha256": "344390cc67b1b1fe9d97eac1ebcaa28786fb6268f1e6c74bd49954d0add07182",
+      "start": 58.575,
+      "end": 70.575,
+      "cut_seconds": 6.0,
+      "source_cut_seconds": 64.575,
+      "expected": "הִשָּׁמֶר לְךָ פֶּן",
+      "other_edge": "וְהַפְּרִזִּי וְהַחִוִּי וְהַיְבוּסִֽי",
+      "expected_order": "other_edge then expected",
+      "cache_key": "ab7033d3e2fc4e21d2f50fcdcccff6cbba899e7f4333ee9ddf8b96cf183172a2",
+      "observation": {
+        "status": "PASS",
+        "heard": "וְהַפְּרִזִּי וְהַחִוִּי וְהַיְבוּסִי הִשָּׁמֶר לְךָ פֶּן",
+        "evidence": "Both the other_edge and expected phrases are clearly audible in the correct order.",
+        "request_id": 7,
+        "suggested_cut_seconds": null
+      }
+    }
+  ],
+  "note": "suggested_cut_seconds is local to the excerpt; add start for original-source seconds. Work must judge it."
+}

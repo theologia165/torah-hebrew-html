@@ -216,13 +216,34 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.0,
       "reserved_usd": 0.0320025,
       "model": "gpt-audio-1.5",
       "clip_keys": [
         "ab7033d3e2fc4e21d2f50fcdcccff6cbba899e7f4333ee9ddf8b96cf183172a2"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_74608cb75a1340c3bdf44354d7d70dc9",
+      "usage": {
+        "prompt_tokens": 444,
+        "completion_tokens": 95,
+        "total_tokens": 539,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 120,
+          "text_tokens": 324,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 95
+        }
+      },
+      "actual_usd": 0.0056
     }
   ],
   "cache": {
@@ -458,9 +479,11 @@
       "suggested_cut_seconds": null
     },
     "ab7033d3e2fc4e21d2f50fcdcccff6cbba899e7f4333ee9ddf8b96cf183172a2": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וְהַפְּרִזִּי וְהַחִוִּי וְהַיְבוּסִי הִשָּׁמֶר לְךָ פֶּן",
+      "evidence": "Both the other_edge and expected phrases are clearly audible in the correct order.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }
