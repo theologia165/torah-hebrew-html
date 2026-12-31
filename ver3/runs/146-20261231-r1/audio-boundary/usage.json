@@ -111,7 +111,7 @@
     },
     {
       "id": 4,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 24.0,
       "reserved_usd": 0.05371,
       "model": "gpt-audio-1.5",
@@ -122,6 +122,42 @@
         "c025b993426dce52152b9fa1a4551d4a48af011f77848f35013fcb94673db2e9",
         "9b5d7e1b18d79f6e3d20489017b6a0f618b1652d7af233f641b0c3801b672fd6",
         "14fb0307a6a3f36ee6de6566ef97328b1cc0cf1e41fd171c004228aca0e1df1c"
+      ],
+      "http_status": 200,
+      "api_request_id": "req_74b8b975a2724166aec6ea5f3ee0d8ad",
+      "usage": {
+        "prompt_tokens": 1029,
+        "completion_tokens": 354,
+        "total_tokens": 1383,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 237,
+          "text_tokens": 792,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 354
+        }
+      },
+      "actual_usd": 0.013104
+    },
+    {
+      "id": 5,
+      "status": "RESERVED",
+      "audio_seconds": 24.0,
+      "reserved_usd": 0.05377,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "e90d9bfad37c855bba39fc7c0586e99fc04b3593c5d9f53de58583a71b369736",
+        "cef33daa2726ed1c433e10b23081921f3a38f7b730a158fd980392417a0d7242",
+        "90bc98df04a1eb7885852f61974a98fe2c207a4c56774bdded45dd5c286a9581",
+        "2052945f7a48276e37694226eab317c07a74c4a270406af0475342001e340e79",
+        "100109225f48a377f18162ac5b270a94ab8f80cab77d7623118178f1d76956ad",
+        "43a18da2744adba7e94ea629e1815d9212268bc5adf067529e7a6b6d19baf4cd"
       ]
     }
   ],
@@ -253,31 +289,73 @@
       "suggested_cut_seconds": null
     },
     "d03303ec6f63fa98e1f0fc948281ddb61d0eb32f73f863ec803e03783dedc057": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "פֶּטֶר שׁוֹר וָשֶׂה",
+      "evidence": "All expected tail words are clearly audible at the end.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "753fea51b38c32564b1e7d443bcc1c242dcc4ad0bb6235c3e933c721e8427754": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "וּפֶטֶר חֲמוֹר תִּפְדֶּה",
+      "evidence": "The clip begins with the expected head words clearly pronounced.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "7ec51ab704834a73783fe867cc53093d317d80ee1128633499f2837c449c8646": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "יֵרָאוּ פָנַי רֵיקָם",
+      "evidence": "The expected ending words are clearly heard at the tail.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "c025b993426dce52152b9fa1a4551d4a48af011f77848f35013fcb94673db2e9": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "שֵׁשֶׁת יָמִים תַּעֲבֹד",
+      "evidence": "The clip starts with the expected head words clearly audible.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
     },
     "9b5d7e1b18d79f6e3d20489017b6a0f618b1652d7af233f641b0c3801b672fd6": {
+      "status": "PASS",
+      "heard": "בֶּחָרִישׁ וּבַקָּצִיר תִּשְׁבֹּת",
+      "evidence": "The expected tail words are clearly present at the end.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "14fb0307a6a3f36ee6de6566ef97328b1cc0cf1e41fd171c004228aca0e1df1c": {
+      "status": "PASS",
+      "heard": "וְחַג שָׁבֻעֹת תַּעֲשֶׂה",
+      "evidence": "The clip begins with the expected head words clearly pronounced.",
+      "request_id": 4,
+      "suggested_cut_seconds": null
+    },
+    "e90d9bfad37c855bba39fc7c0586e99fc04b3593c5d9f53de58583a71b369736": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     },
-    "14fb0307a6a3f36ee6de6566ef97328b1cc0cf1e41fd171c004228aca0e1df1c": {
+    "cef33daa2726ed1c433e10b23081921f3a38f7b730a158fd980392417a0d7242": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "90bc98df04a1eb7885852f61974a98fe2c207a4c56774bdded45dd5c286a9581": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "2052945f7a48276e37694226eab317c07a74c4a270406af0475342001e340e79": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "100109225f48a377f18162ac5b270a94ab8f80cab77d7623118178f1d76956ad": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+    },
+    "43a18da2744adba7e94ea629e1815d9212268bc5adf067529e7a6b6d19baf4cd": {
       "status": "UNCERTAIN",
       "heard": "",
       "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
