@@ -183,7 +183,7 @@
     },
     {
       "id": 6,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.0,
       "reserved_usd": 0.0328125,
       "model": "gpt-audio-1.5",
@@ -191,7 +191,28 @@
         "4bc7b05dd174d7955387764be15b52496b39d43468407b886f964566724c90a6",
         "e0f694879efe46e68c3c2fdbc777e88e143e516e16fa5743fa54353e50d774fc",
         "f2ab3834a89eccd19cee735a1fd8dbb0a92e44fab5edffb4b1908c71c9574a86"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_a1abf9060c9e4dcca272f44062fa1ccd",
+      "usage": {
+        "prompt_tokens": 586,
+        "completion_tokens": 173,
+        "total_tokens": 759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 118,
+          "text_tokens": 468,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 173
+        }
+      },
+      "actual_usd": 0.006676
     }
   ],
   "cache": {
@@ -406,19 +427,25 @@
       "suggested_cut_seconds": null
     },
     "4bc7b05dd174d7955387764be15b52496b39d43468407b886f964566724c90a6": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "זֶבַח חַג הַפָּסַח",
+      "evidence": "The ending words match the expected phrase clearly.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "e0f694879efe46e68c3c2fdbc777e88e143e516e16fa5743fa54353e50d774fc": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "רֵאשִׁית בִּכּוּרֵי אַדְמָתְךָ",
+      "evidence": "The beginning words are clearly audible and match the expected phrase.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     },
     "f2ab3834a89eccd19cee735a1fd8dbb0a92e44fab5edffb4b1908c71c9574a86": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "גְּדִי בַּחֲלֵב אִמּוֹ",
+      "evidence": "The ending words are clearly audible and match the expected phrase.",
+      "request_id": 6,
+      "suggested_cut_seconds": null
     }
   }
 }
