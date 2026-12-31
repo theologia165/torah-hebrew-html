@@ -1,0 +1,41 @@
+{
+  "run_id": "146-20261231-r1",
+  "destination": "midrashlab",
+  "scope": "IMPORT_PACKAGE",
+  "status": "PASS",
+  "page_id": "torah-146",
+  "page_url": "https://midrashlab.com/torah/146",
+  "website_status": "AWAITING_IMPORT",
+  "verse_count": 17,
+  "json3_sha256": "c3ddc19f8cd285da927397ad4e8b22f4598eb5a61109627d6d77479fec053222",
+  "HTML_IMPLEMENTED_COUNT": 17,
+  "AUDIO_IMPLEMENTED_COUNT": 17,
+  "missing_audio_refs": [],
+  "missing_html_refs": [],
+  "failure_details": [],
+  "ai_generated_audio_refs": [],
+  "open_bible_audio_refs": [],
+  "cover": {
+    "status": "PASS",
+    "r2_object_key": "covers/146-20261231-r1/cover.jpg",
+    "sha256": "b3aaf4d3ea5dd1337f800bc0585888d42623b5393cee0fd21f2578eee5d83b5e",
+    "byte_size": 512506
+  },
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "34:12/head",
+        "status": "FAIL",
+        "reason": "The clip starts with 'הִשָּׁמֶר לְךָ' but the expected includes 'פֶּן' which is not heard."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "eb8c7c021e0ab571e918061e794068da48b45aee9916b9e07586f3a403aa2c29"
+  }
+}
