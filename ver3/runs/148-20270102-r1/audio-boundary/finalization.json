@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0-boundary-finalization",
+  "run_id": "148-20270102-r1",
+  "input_sha256": "812c3422623cec4244eb345664edff2011722f3c46310638275b8e919bdf1326",
+  "manifest_sha256": "7188c0461f8a0f3816725bdf1a45cdbd744d6a8eb4c8fc364efb5ee8096f5da1",
+  "audio_sha256": {
+    "35:1": "b1378dd2b0b130860c80e1f48d142a0c75c1d5d9f1de2e62024020228932938a",
+    "35:2": "8e6e7846911261abdfe4b15db0ce1a5dd4d55f3f70d2022499b52375441afec6",
+    "35:3": "e635a8843eb9732f5ace3c45a1ab2a3390694fb7d6e3b1ef1ef2382477a54a34",
+    "35:4": "033dd4d5689f17413eca4bd2a287f7a248fbddec7b20d04ca5afa9838e85a2d8",
+    "35:5": "2c95bf83b1956b1b2a85c59a16a3388639a865d00b492fcc6fd4c6b5f1ba87ec",
+    "35:6": "37117d00d4b702db17f5990177f3653356e0e961bb21ea1602e37f87b70bf5ca",
+    "35:7": "089698a787b6fc2b681359cb5508e3d5c9195a4d6ecbcbb7d55695ccacae1c47",
+    "35:8": "12b1889c8dc6dcf033dae39ba15621366925eb234a8001eab1022ca9b3d88587",
+    "35:9": "30e669c739d05b2b5d89b481bea58308f9a213322d73722aab4bcc8ef009340d",
+    "35:10": "ce121b3a81c18090f7f5e7db039fb8cbffe9917c46a1b4cd93277a13a8343a02",
+    "35:11": "07380e5390d2a4c7ae93ca7fda227ae4a3d0861b3333166e62f44d62773538c8",
+    "35:12": "670a4d61a7e8e330f671b0f01b7d6ac07396c27509e9947445e09d46c78a4480",
+    "35:13": "a60fa2d3cad45bff7f3a9e838a62f5fde9df6036f5d81742ec608002d2c17411",
+    "35:14": "c23244fb8874601b0b6c1425764110964e12832a7ea1109309ddc0423b6f45ce",
+    "35:15": "a4d5c97604d3d0cb21fb1d12f2551ecaa75be045f70e09f7361bd4c90bbbacda",
+    "35:16": "d1f20c79b49cbe802a4030d6098ceb1177c6bbbe96dceeaa2970ebcb0445c8b0",
+    "35:17": "e02a6dbb8c21f0f6ddc8cede7dc5dbb8f2c15a7db74615a23fad0336bdecb7b4",
+    "35:18": "ac14df64d70fcced069459982fb97f5b644882aa4b01f0fe1543b132e855c397",
+    "35:19": "2c305ee9ef61a3b56f37de406392f2caef6d662ab4b40417cf6fa2001ae532e6",
+    "35:20": "4b85f1210b1709b25cc093e5fc8b2ce842394a8f84f904e3fcc9fbd42d0b3c68"
+  },
+  "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+  "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+  "full_content_verified": false,
+  "delivery_allowed": true,
+  "candidate_adopted": false,
+  "repair_attempted": false,
+  "unresolved": [
+    {
+      "edge": "35:1/head",
+      "status": "FAIL",
+      "reason": "The word אֶת is missing at the beginning edge."
+    }
+  ],
+  "missing_audio_refs": [],
+  "workflow_notes": [],
+  "reviewer": "Work",
+  "reviewed_at": "2027-01-02T15:10:24.225Z",
+  "evidence": "20節39観察すべてを再確認（38 PASS・35:1/head FAIL、欠落音声0）。唯一の詳査35:1/head/contextは原音0–6秒、source_cut_seconds=0、期待「וַיַּקְהֵל מֹשֶׁה אֶת」と同じ3語が明瞭で音の欠落なし（PASS）。元音声の切り出しは0秒で、配信用4秒の初回観察には最初の2語が含まれる。第三語が4秒以降となった可能性が高く、境界の移動・修復を支持する根拠なし。初回4秒判定自体はFAILのまま、原音詳査では第三語まで確認した事実と区別して記録・メール開示。20節の現行音声を維持し、修復0回。初回+詳査の予約見積0.3828115208 USD、残額で追加要求を行わない。全内容検品を保証しない。",
+  "decision_sha256": "e79ce4989525c5bde3159d2cb3efe22792a33f9b117b88a68e3eb6ab9fadb99e",
+  "usage_sha256": "281abc0678542873fb7ce6d6634d85b928f8c89b79ba1cd4b51428b530dc219f",
+  "report_sha256": "ca20a53ca0b3fe1c1a6709ac2e9247e4a0b9a533e78de22fe210ecf560887391",
+  "email_disclosure_required": true
+}
