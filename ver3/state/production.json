@@ -12,29 +12,35 @@
   },
   "ketiv_qere_rule": "ケティーブとケレーがDBに併存する場合は、JSON1・JSON1.1に両方の語ID・本文・分解情報を保持し、HTMLには「ケティーブ」「ケレー」のラベル付きで両方を表示する。朗読用テキスト・音声語数照合・速度計算にはケレーのみを用い、ケティーブを重複して読まない。",
   "last_completed": {
-    "run_id": "147-20270101-r1",
-    "sequence": "147",
-    "page_id": "torah-147",
-    "page_url": "https://midrashlab.com/torah/147",
-    "completed_at": "2027-01-01T13:29:14Z",
+    "run_id": "148-20270102-r1",
+    "sequence": "148",
+    "page_id": "torah-148",
+    "page_url": "https://midrashlab.com/torah/148",
+    "completed_at": "2027-01-02T15:22:45.430Z",
     "status": "PASS",
-    "verse_count": 9,
+    "verse_count": 20,
     "WORK_JSON2_QUALITY": "PASS",
     "image_status": "PASS",
     "cover_status": "PASS",
-    "gmail_message_id": "1a2d1701944cd068",
-    "gmail_subject": "147｜出エジプト記34:27–35",
+    "gmail_message_id": "1a2d6fe615e3f0fe",
+    "gmail_subject": "148｜出エジプト記35:1–20",
     "gmail_sent_verified": true,
     "audio_boundary": {
-      "status": "BOUNDARY_PASS",
+      "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
       "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
       "full_content_verified": false,
       "candidate_adopted": false,
       "repair_attempted": false,
-      "unresolved": [],
+      "unresolved": [
+        {
+          "edge": "35:1/head",
+          "status": "FAIL",
+          "reason": "The word אֶת is missing at the beginning edge."
+        }
+      ],
       "workflow_notes": [],
-      "email_disclosure_required": false,
-      "finalization_sha256": "4fa96157e8caa17f22d329c8d5af2d62022a86e97213f982557b7e0b1be81e0c",
+      "email_disclosure_required": true,
+      "finalization_sha256": "540214f33c7867d7d09060ab65035d9dc603ebdf22a121a504fa519197218001",
       "disclosed_in_email": true
     },
     "audio_quality_status": "CONTENT_REVIEW_PENDING",
@@ -45,15 +51,15 @@
   "next_passage": {
     "parasha": "Vayakhel",
     "parasha_jp": "ヴァヤクヘル",
-    "aliyah": 1,
+    "aliyah": 2,
     "book": "Exodus",
     "chapter": 35,
     "end_chapter": 35,
-    "start_verse": 1,
-    "end_verse": 20,
-    "display": "ヴァヤクヘル｜第1アリヤー｜出エジプト記35:1–20"
+    "start_verse": 21,
+    "end_verse": 29,
+    "display": "ヴァヤクヘル｜第2アリヤー｜出エジプト記35:21–29"
   },
-  "next_sequence": "148",
+  "next_sequence": "149",
   "notion_api_version": "2026-03-11",
   "notion_output_rule": {
     "show_development_labels": false,
