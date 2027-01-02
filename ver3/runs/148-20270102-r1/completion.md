@@ -36,3 +36,12 @@
 - Actions 53313705759 success。固定ソース照合・全223語完全比較PASS。再出力commit cec549c4、JSON1 `76ce013559cbc041d5dad3f81001bbf4fc539b146514ba0ab78c728a30d4d53e`、JSON1.1 `3ed7069e46a9fa3fde126c69f04396e25dcaf848c2ec2236d9014e99107179a9`。既存の保全blobは維持。
 - WORK_JSON2_QUALITY=PASS。修復後の同一RUN JSON1.1を用い、20節223 tokenのID・順序・表層・lemma・形態と日本語逐語訳を全件照合。lexeme nullの4語（32221,32228,32095,32171）は前置詞＋代名詞接尾辞で、形態から意味確定。空欄・lookup miss・仮文・同文反復なし。形態原注記と語彙分類の差（32494）は出35:6の本文研究に明記し、原ソースは不変。20節私訳・節固有の詳説とデボーショナル各20、4チャンク、アリヤー研究4論点（文学、ラビ、物質文化、教父）を個別に監査。出典は実際に取得内容・該当箇所を照合、本文独自分析は空配列。デボーショナル出典空配列。日本語段落先頭・禁止表現を確認。
 - 本番の `python ver3/scripts/validate_json2.py ver3/runs/148-20270102-r1` 実JSON2でSTRUCTURE_PASS（20節）。構造検証と意味品質は別判定。過去RUNの研究・画像・メールの再利用なし。次はActionsで音声境界・表紙工程へ進む。
+
+## 制作・本人通知・本番公開の復旧確定
+
+- 確認日時 2027-01-02T15:25:34.918Z。制作・公開・送信・定期稼働は独立判定。入力修復・JSON2品質監査は上記証明を維持。
+- 音声：Actions 53314763544、53315145306、53315480290 success。20節実装済み。39境界観察、38 PASS、35:1/head初回4秒は第三語 אֶת が聞き取れずFAIL。唯一の原音0–6秒の詳査で三語を確認、開始切り出し0秒、音欠落なし、修復0回・現行20音声維持。初回FAILは未解決のまま、全内容検品はCONTENT_REVIEW_PENDING。予約見積0.3828115208 USD、8要求、上限内。メールに明示済み。
+- 表紙：当日入力三層のみ、fresh生成1回、本文忠実性・主題構図・可視人体・文字を独立監査。採用JPEG 1200×630、383690 bytes、SHA256 00624e74ff630674aaaa97dcc892f7a82cf097c5114bc217967789e86b1a0c1c。R2直接PUT 200、cover-ready.json commit 6256955ea83da4bc7af284f834fc3e061c83738e。Actions 53316468579 success、R2再取得・SHA一致、delivery PASS（IMPORT_PACKAGE）、表示20・音声20・欠落0。
+- 本人通知：唯一のSent確認済み、Gmail 1a2d6fe615e3f0fe、件名「148｜出エジプト記35:1–20」、JPEG添付383690 bytes・SENT/INBOXラベル、サイト反映確認中の文言、境界未解決開示。completion.jsonとproductionを同一commit ff7a9fa6de9a0ff0a97ad468aec400c758880603、次番号149、第2アリヤー出35:21–29。最終Actions 53316953839 success、handoff COMPLETE/PASS/NONE。
+- 公開：同期Actions 53316953889 success（同じpush）。ログ「148 R2 cover verified」「Verified 1 missing [] failed []」。本番DBのtorah_documents・contents結合で同一run_id 148-20270102-r1、published=true、1行、JSON1/2/3各20節、audio_filenames 20。https://midrashlab.com/torah/148 。初見利用者としての画面実操作・本文/音声への到達と復帰はブラウザー許可が得られなかったため未確認。DB公開証明と別判定。閲覧権限は変更なし。追加メールなし。
+- 定期稼働：タスク6a9e47990450819199a13a91b5417790 enabled=true、active、次回2027-01-03 22:00 JST。停止・設定変更なし。朝一148の障害 TORAH-148-MORPH-3 resolved（private alerts.json 検証済み）。一般分解器の後続A識別の対応・候補全件の学術監査は別件、対象2語以外の既刊一括修正は行わない。次回149制作で全語の主部・言語照合を継続し、形態分解担当に一般化の可否・試験を引き継ぐ。画面実操作の確認は許可後の次回審査で実施。
