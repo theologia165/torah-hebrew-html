@@ -1,0 +1,41 @@
+{
+  "run_id": "148-20270102-r1",
+  "destination": "midrashlab",
+  "scope": "IMPORT_PACKAGE",
+  "status": "PASS",
+  "page_id": "torah-148",
+  "page_url": "https://midrashlab.com/torah/148",
+  "website_status": "AWAITING_IMPORT",
+  "verse_count": 20,
+  "json3_sha256": "b5634237891feb7f67816ada56b243b7963bcc955833f7fb790096b632d70a2c",
+  "HTML_IMPLEMENTED_COUNT": 20,
+  "AUDIO_IMPLEMENTED_COUNT": 20,
+  "missing_audio_refs": [],
+  "missing_html_refs": [],
+  "failure_details": [],
+  "ai_generated_audio_refs": [],
+  "open_bible_audio_refs": [],
+  "cover": {
+    "status": "PASS",
+    "r2_object_key": "covers/148-20270102-r1/cover.jpg",
+    "sha256": "00624e74ff630674aaaa97dcc892f7a82cf097c5114bc217967789e86b1a0c1c",
+    "byte_size": 383690
+  },
+  "audio_boundary": {
+    "status": "DELIVER_WITH_UNRESOLVED_BOUNDARIES",
+    "scope": "ALL_IMPLEMENTED_VERSE_HEADS_AND_TAILS_ONLY",
+    "full_content_verified": false,
+    "candidate_adopted": false,
+    "repair_attempted": false,
+    "unresolved": [
+      {
+        "edge": "35:1/head",
+        "status": "FAIL",
+        "reason": "The word אֶת is missing at the beginning edge."
+      }
+    ],
+    "workflow_notes": [],
+    "email_disclosure_required": true,
+    "finalization_sha256": "540214f33c7867d7d09060ab65035d9dc603ebdf22a121a504fa519197218001"
+  }
+}
