@@ -30,3 +30,9 @@
 - 2027-01-02 JST、本人「承認します。」。上記2語の派生形態のみを訂正し、同一RUNを固定ソースから再生成する限定例外。旧JSON1/JSON1.1を同一Git blobで `pre-morph-repair/` に保全。DB更新前の原本保存。
 
 - 保全commit 3b3d8f4dbde60e5acc1417d773f8002988d89198。本人承認対象のDB二語を旧行全フィールド・旧segment全フィールド一致条件で単一トランザクション更新。再読PASS、token2行とsegment4行以外変更なし。全223語の再生成候補は2語のみ差分、原文・ID・lemma・morph_raw・lexeme不変。旧digest `237c63b4128694f83d2886d8f3ccaa2e4d135d221f6211e668d5214ad11543d3`、期待新digest `76ce013559cbc041d5dad3f81001bbf4fc539b146514ba0ab78c728a30d4d53e`。固定ソースとNeonをActionsで再照合する148限定保全ガードを追加。実際の再取得PASSまでは意味監査を再開しない。
+
+## 再取得・JSON2意味監査
+
+- Actions 53313705759 success。固定ソース照合・全223語完全比較PASS。再出力commit cec549c4、JSON1 `76ce013559cbc041d5dad3f81001bbf4fc539b146514ba0ab78c728a30d4d53e`、JSON1.1 `3ed7069e46a9fa3fde126c69f04396e25dcaf848c2ec2236d9014e99107179a9`。既存の保全blobは維持。
+- WORK_JSON2_QUALITY=PASS。修復後の同一RUN JSON1.1を用い、20節223 tokenのID・順序・表層・lemma・形態と日本語逐語訳を全件照合。lexeme nullの4語（32221,32228,32095,32171）は前置詞＋代名詞接尾辞で、形態から意味確定。空欄・lookup miss・仮文・同文反復なし。形態原注記と語彙分類の差（32494）は出35:6の本文研究に明記し、原ソースは不変。20節私訳・節固有の詳説とデボーショナル各20、4チャンク、アリヤー研究4論点（文学、ラビ、物質文化、教父）を個別に監査。出典は実際に取得内容・該当箇所を照合、本文独自分析は空配列。デボーショナル出典空配列。日本語段落先頭・禁止表現を確認。
+- 本番の `python ver3/scripts/validate_json2.py ver3/runs/148-20270102-r1` 実JSON2でSTRUCTURE_PASS（20節）。構造検証と意味品質は別判定。過去RUNの研究・画像・メールの再利用なし。次はActionsで音声境界・表紙工程へ進む。
