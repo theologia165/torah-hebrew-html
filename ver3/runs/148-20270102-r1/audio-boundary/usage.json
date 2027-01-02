@@ -219,7 +219,7 @@
     },
     {
       "id": 7,
-      "status": "RESERVED",
+      "status": "OBSERVED",
       "audio_seconds": 12.000000000000002,
       "reserved_usd": 0.0328125,
       "model": "gpt-audio-1.5",
@@ -227,7 +227,28 @@
         "b792b87ba360ee26a43f206917786364cffd8e93632d8ccb73920748b86f4708",
         "b9157e307f95d78f2331b104cc1ef6eed3f4ebdab41471844006e0fd21318b20",
         "b096cff94b042ccf6acccd1c19371297e5eb587e4f76790a2ec5c229cf2652a0"
-      ]
+      ],
+      "http_status": 200,
+      "api_request_id": "req_cd81f92b1f70420d8734f73baeb1497e",
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 125,
+        "total_tokens": 717,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 118,
+          "text_tokens": 474,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": 125
+        }
+      },
+      "actual_usd": 0.006211
     }
   ],
   "cache": {
@@ -484,19 +505,25 @@
       "suggested_cut_seconds": null
     },
     "b792b87ba360ee26a43f206917786364cffd8e93632d8ccb73920748b86f4708": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "בגדי בניו לכהן",
+      "evidence": "The ending words match the expected phrase with minor pronunciation variation.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "b9157e307f95d78f2331b104cc1ef6eed3f4ebdab41471844006e0fd21318b20": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "ויצאו כל עדת",
+      "evidence": "The beginning words clearly match the expected phrase.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     },
     "b096cff94b042ccf6acccd1c19371297e5eb587e4f76790a2ec5c229cf2652a0": {
-      "status": "UNCERTAIN",
-      "heard": "",
-      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
+      "status": "PASS",
+      "heard": "לפני משה",
+      "evidence": "The ending words match the expected phrase.",
+      "request_id": 7,
+      "suggested_cut_seconds": null
     }
   }
 }
