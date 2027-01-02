@@ -249,6 +249,16 @@
         }
       },
       "actual_usd": 0.006211
+    },
+    {
+      "id": 8,
+      "status": "RESERVED",
+      "audio_seconds": 6.0,
+      "reserved_usd": 0.02223,
+      "model": "gpt-audio-1.5",
+      "clip_keys": [
+        "976d3dd62b2c3141d116291a2ccf9bb55c5a45d218d815ca203ccf5849dab261"
+      ]
     }
   ],
   "cache": {
@@ -524,6 +534,11 @@
       "evidence": "The ending words match the expected phrase.",
       "request_id": 7,
       "suggested_cut_seconds": null
+    },
+    "976d3dd62b2c3141d116291a2ccf9bb55c5a45d218d815ca203ccf5849dab261": {
+      "status": "UNCERTAIN",
+      "heard": "",
+      "evidence": "REQUEST_INTERRUPTED_OR_INCOMPLETE"
     }
   }
 }
