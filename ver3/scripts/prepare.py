@@ -74,15 +74,50 @@ def compact(j):
                                   **({'reading_role':v['layout']['words'][i]['reading_role']} if 'reading_role' in v['layout']['words'][i] else {})}
                                  for i,t in enumerate(v['tokens'])]} for v in j['verses']]}
 
+def approved_148_repair(dest):
+    # Owner-approved, one-run exception. Never apply to any other input.
+    if dest.name != '148-20270102-r1' or not (dest/'pre-morph-repair/json1.json').is_file():
+        return None
+    from copy import deepcopy
+    original=json.loads((dest/'pre-morph-repair/json1.json').read_text())
+    assert compact(original)==json.loads((dest/'pre-morph-repair/json1.1.json').read_text())
+    expected=deepcopy(original)
+    corrections={32219:('Exod.35.2','HTd/Aomsa','T','o','m'),
+                 32494:('Exod.35.6','HC/Acfsa','C','c','f')}
+    found=set()
+    for verse in expected['verses']:
+        for t in verse['tokens']:
+            if t['id'] not in corrections: continue
+            ref,raw,prefix,subtype,gender=corrections[t['id']]
+            assert verse['ref']==ref and t['morph_raw']==raw and t['main_pos_code']==prefix
+            assert t['language_code']=='H' and len(t['morph_segments'])==2
+            first,second=t['morph_segments']
+            assert first['is_main'] and first['pos_code']==prefix
+            assert not second['is_main'] and second['language_code']=='A' and second['pos_code']==subtype
+            t.update(main_pos_code='A',gender_code=gender,number_code='s',state_code='a')
+            first['is_main']=False
+            second.update(is_main=True,language_code='H',pos_code='A',subtype_code=subtype,
+                          gender_code=gender,number_code='s',state_code='a')
+            found.add(t['id'])
+    assert found==set(corrections) and sum(len(v['tokens']) for v in expected['verses'])==223
+    return original,expected
+
 def main():
     import psycopg
     from psycopg.rows import dict_row
     from psycopg.types.json import Jsonb
     request=json.loads(Path(sys.argv[1]).read_text()); validate_request(request)
     dest=Path('ver3/runs')/request['run_id']
+    repair=approved_148_repair(dest)
     if (dest/'json1.json').exists():
         j=json.loads((dest/'json1.json').read_text()); assert j['request']==request
-        save(dest/'json1.1.json',compact(j)); print('PASS: immutable JSON1 reused'); return
+        if repair:
+            original,expected=repair
+            assert j in (original,expected), '148 current JSON1 differs from approved inputs'
+            assert json.loads((dest/'json1.1.json').read_text())==compact(j)
+        if not repair or j==expected:
+            save(dest/'json1.1.json',compact(j)); print('PASS: immutable JSON1 reused'); return
+        # Re-export the same pinned source; compare every value before replacing.
     # No credentials are written into artifacts or logs.
     with psycopg.connect(os.environ['DATABASE_URL'],row_factory=dict_row) as conn:
         conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
@@ -128,7 +163,18 @@ def main():
             verses.append({'ref':ref,'reference_system':'WLC','layout':layout,'mapped_refs':mappings,'tokens':grouped[ref]})
         j={'schema_version':'3.0-json1','generated_by':'github-actions-neon','request':request,
            'source':dict(source, morphhb_commit=sha),'verses':verses}
-    save(dest/'json1.json',j); save(dest/'json1.1.json',compact(j))
+    if repair:
+        original,expected=repair
+        assert j==expected, '148 fresh Neon export has changes outside the two approved derived morphology records'
+        assert json.loads((dest/'json1.json').read_text())==original
+        assert json.loads((dest/'json1.1.json').read_text())==compact(original)
+        for name,value in [('json1.json',j),('json1.1.json',compact(j))]:
+            tmp=dest/(name+'.repair-tmp')
+            save(tmp,value)
+            tmp.replace(dest/name)
+        print('PASS: authorized 148 re-export; all 223 tokens compared; only two derived morphology records changed')
+    else:
+        save(dest/'json1.json',j); save(dest/'json1.1.json',compact(j))
     print(f'PASS: JSON1 -> JSON1.1: {len(verses)} verses; database bytes before layout={size}')
 
 if __name__=='__main__': main()

@@ -28,3 +28,5 @@
 ## 本人承認・原本保全
 
 - 2027-01-02 JST、本人「承認します。」。上記2語の派生形態のみを訂正し、同一RUNを固定ソースから再生成する限定例外。旧JSON1/JSON1.1を同一Git blobで `pre-morph-repair/` に保全。DB更新前の原本保存。
+
+- 保全commit 3b3d8f4dbde60e5acc1417d773f8002988d89198。本人承認対象のDB二語を旧行全フィールド・旧segment全フィールド一致条件で単一トランザクション更新。再読PASS、token2行とsegment4行以外変更なし。全223語の再生成候補は2語のみ差分、原文・ID・lemma・morph_raw・lexeme不変。旧digest `237c63b4128694f83d2886d8f3ccaa2e4d135d221f6211e668d5214ad11543d3`、期待新digest `76ce013559cbc041d5dad3f81001bbf4fc539b146514ba0ab78c728a30d4d53e`。固定ソースとNeonをActionsで再照合する148限定保全ガードを追加。実際の再取得PASSまでは意味監査を再開しない。
