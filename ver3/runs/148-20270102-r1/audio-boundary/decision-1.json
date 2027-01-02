@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0-work-boundary-decision",
+  "run_id": "148-20270102-r1",
+  "report_sha256": "ca20a53ca0b3fe1c1a6709ac2e9247e4a0b9a533e78de22fe210ecf560887391",
+  "action": "INSPECT_CONTEXT",
+  "reviewer": "Work",
+  "reviewed_at": "2027-01-02T15:07:34.857Z",
+  "evidence": "全20節39抜粋（35:9のみ全体）を確認。38 PASS、35:1/headのみFAIL、欠落音声0。35:1の冒頭4秒は最初の二語 וַיַּקְהֵל מֹשֶׁה が明瞭で第三語 אֶת が聞こえないとの観察。元境界は0秒（first_word_onset）で、冒頭二語が先頭からあるため実際の切断不良か、抜粋内側端で第三語が範囲外になったかを区別するため、この箇所だけ原音の前後文脈を一度詳査。35:2/4/6のhead等は最初の語が一致し、35:13/20のtailも末語が一致しており、内側の端や全語内容の保証とは区別。全節中央の内容PASSには昇格しない。",
+  "note": "初回詳査前、context rounds=0 repair rounds=0。残りの見積0.0394184792 USD、規定予算内でのみ詳査。上限到達や修復根拠なしならDELIVER_CURRENT。",
+  "edges": [
+    "35:1/head"
+  ]
+}
