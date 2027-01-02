@@ -14,3 +14,13 @@
 - 画像・音声・本人完成通知・サイト公開は未着手。既刊147は同run・published=true・本文9/音声9と前回sync成功を照合済み。148の既存RUN・Sent・本番行は事前に0件。
 - roles索引とy02全文をprivate GitHub mainから取得し見出しを照合。既読印と実際の内容、配信と学習内容を別確認する教訓を適用。PC/Vault接続は利用不可、学校演習の効果は本番効果と扱わない。
 - 定期タスクは有効・activeを照合し、停止・削除・変更なし。当該処理だけを隔離。next_run_time表示は実行中の当夜枠であり、未来表示への更新は未観察。翌日22時の日次規則を維持し、次回の稼働を記事完了と別に確認する。
+
+## 本人の再試行依頼後の再調査（2027-01-02T14:43:40.493Z）
+
+- 同一RUNを照合。production next_sequence=148、147が本番公開済み（9節・9音声）、148の本番行・Sentは0、Ver.3の並行Actionsなし。request/handoffは前回のまま。既存JSON1/JSON1.1は変更していない。
+- 根因確認：読み取り専用で `experiments/050-postgresql/import_morphhb.py` の `_parse_segment_fields` と `parse_morphology` を抽出。後続segmentの先頭Aもアラム語の言語識別符号と解釈していた。MorphHB公式仕様（https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html）は言語識別を形態文字列全体の先頭に付す。固定ソースの両語を照合（35:2 id02KDK、35:6 id02yHD）。実験050は読み取りのみ。
+- 全223語で現行分解器を再現した結果、保存されたsegmentと223/223一致。後続segmentのAが小文字の形容詞subtypeに続く場合は言語識別として除去しない修正案で再比較し、5回帰例PASS、変更は2語のみ（他221語のsegmentは同一）。出35:2 token32219、HTd/Aomsa：第1segment T/dの主部指定を解除、第2segmentを主部としてH/A/o/m/s/a。出35:6 token32494、HC/Acfsa：第1segment Cの主部指定を解除、第2segmentを主部としてH/A/c/f/s/a。Neon DTWorksの現在の2 token行と4 segment行を読み取り照合し、旧値の再現を確認。
+- 35:6の原コードAcfsa自体は基数の形容詞分類だが、同じ語のlexeme 8336bは名詞で亜麻布（BDB s.v. שֵׁשׁ、出35:6参照、https://www.blueletterbible.org/lexicon/h8336/lsb/wlc/0-3/）。修正案は機械分解の誤りだけを直し、生コードの学術的疑義は本文研究で明示する。原文、原コード、lemma、IDを変えない。
+- 同じ形のDB候補は形態segmentの読み取り集計で4,706 token（全体の学術監査は未実施、全件が同一原因と確定した数ではない）。過去記事・他箇所の一括修正は実施しない。Midrash Labのホバーは /api/hebrew/passage から現行Neonの形態を取得する実装なので、JSON2に訳注を足すだけでは表示上の根因が残る。
+- 修復案（未適用）：対象2 tokenに絞り、Neonの派生形態フィールド（tokens.main_pos_code/gender_code/number_code/state_code と morph_segmentsの主部・言語・品詞・subtype・性数状態）を旧値一致条件・単一トランザクションで訂正し、原値・差分を保存。固定ソース照合を行うActionsで修正後のJSON1/JSON1.1を再取得し、旧ファイルを履歴で保持した上で同じ148 RUNの入力を改訂する。本文/ID/lemma_raw/morph_raw/lexemeは不変と全件比較し、JSON1/JSON1.1のhashとhandoffを再確定。異常時は旧派生値へ戻す。既存の不変成果物の再生成はREADMEおよびprepare.saveの禁止事項に対する限定例外となるため本人決裁待ち。Workによる既存JSON1/1.1手修正はしない。承認されない場合は元RUNの保留を維持。承認後は同じCREATE_JSON2から再開。
+- 再試行の結果：根因再現・修正案の比較試験は成功。本番DB更新、JSON2、画像、音声、公開、メールは未実施。無変更Actions再実行なし。定期タスク active/enabled、次回2027-01-03 22:00 JST。停止・設定変更なし。y02全文/担当見出し、最新1/2日次と運用資料を再確認。表示と実際のデータの一致を判断基準に適用。次の確認は本人決裁後、または次回通常制作前。
