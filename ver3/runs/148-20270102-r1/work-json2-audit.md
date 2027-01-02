@@ -1,0 +1,3 @@
+WORK_JSON2_QUALITY=BLOCKED
+
+JSON2_QUALITY_BLOCKED: Exod.35.6 token32494。詳細は同一RUN completion.md。JSON2は提出しない。
